@@ -7,6 +7,7 @@ export type GalaxyScene = {
   setActiveProject(id: string | null): void;
   setHeld(held: boolean): void;
   screenPositions(): Float32Array;
+  screenPosition(starIndex: number): { x: number; y: number };
   flyTo(starIndex: number): Promise<void>;
   dispose(): void;
 };
@@ -183,7 +184,7 @@ export function createGalaxyScene(
     // Fit the tilted disc: narrow screens are limited by width, wide ones by height.
     const distance = Math.max(RADIUS / (half * camera.aspect), (RADIUS * Math.cos(TILT)) / half + RADIUS * Math.sin(TILT));
     home.set(0, -distance * Math.sin(TILT), distance * Math.cos(TILT));
-    uniforms.uScale.value = distance * ratio * Math.max(0.7, Math.min(1.3, height / 900));
+    uniforms.uScale.value = distance * ratio * Math.max(0.55, Math.min(1.3, Math.min(width, height) / 800));
     redraw();
   }
 
@@ -227,6 +228,12 @@ export function createGalaxyScene(
         out[i * 2 + 1] = ((1 - point.y) / 2) * height;
       }
       return out;
+    },
+    screenPosition(starIndex) {
+      galaxy.updateMatrixWorld();
+      camera.updateMatrixWorld();
+      point.fromArray(position, starIndex * 3).applyMatrix4(galaxy.matrixWorld).project(camera);
+      return { x: ((point.x + 1) / 2) * width, y: ((1 - point.y) / 2) * height };
     },
     flyTo(starIndex) {
       if (reducedMotion) return Promise.resolve();

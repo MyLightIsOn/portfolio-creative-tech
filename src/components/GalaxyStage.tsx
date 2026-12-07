@@ -1,67 +1,157 @@
 "use client";
 
+import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
+import { commitCount, formatDay, lastCommitLabel, summaryText } from "@/lib/format";
 import { layoutStars, timeAt } from "@/lib/layout";
+import { pickNearest } from "@/lib/pick";
 import { projects } from "@/lib/projects";
 import type { Dataset } from "@/lib/types";
 import { createGalaxyScene, type GalaxyScene } from "./galaxyScene";
+import { ProjectNav } from "./ProjectNav";
+import { StarCard, type Hover } from "./StarCard";
 
 const INTRO_MS = 4500;
-const dateFormat = new Intl.DateTimeFormat("en-US", {
-  month: "short",
-  day: "numeric",
-  year: "numeric",
-  timeZone: "America/Los_Angeles",
-});
+/** The intro plays once per visit, not again after returning from a case study. */
+let introSeen = false;
 
 export function GalaxyStage({ data }: { data: Dataset | null }) {
+  const router = useRouter();
   const canvas = useRef<HTMLCanvasElement>(null);
   const counter = useRef<HTMLParagraphElement>(null);
+  const label = useRef<HTMLParagraphElement>(null);
+  const scene = useRef<GalaxyScene | null>(null);
   const skip = useRef<() => void>(() => {});
   const [intro, setIntro] = useState(true);
+  const [active, setActive] = useState<string | null>(null);
+  const [hover, setHover] = useState<Hover | null>(null);
+  const [latest, setLatest] = useState<string | null>(null);
+  const [leaving, setLeaving] = useState(false);
   const stars = useMemo(() => (data ? layoutStars(data) : []), [data]);
 
   useEffect(() => {
     if (!data || stars.length === 0) return setIntro(false);
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    let scene: GalaxyScene;
+    let galaxy: GalaxyScene;
     try {
-      scene = createGalaxyScene(canvas.current!, stars, data, projects, { reducedMotion });
+      galaxy = createGalaxyScene(canvas.current!, stars, data, projects, { reducedMotion });
     } catch {
       return setIntro(false);
     }
+    scene.current = galaxy;
 
     let frame = 0;
     const finish = () => {
       cancelAnimationFrame(frame);
-      scene.setProgress(1);
+      introSeen = true;
+      galaxy.setProgress(1);
       setIntro(false);
     };
     skip.current = finish;
 
-    if (reducedMotion) finish();
+    if (reducedMotion || introSeen) finish();
     else {
       const start = performance.now();
       const step = (now: number) => {
         const p = Math.min(1, (now - start) / INTRO_MS);
-        scene.setProgress(p);
-        if (counter.current) counter.current.textContent = dateFormat.format(timeAt(stars, p) * 1000);
+        galaxy.setProgress(p);
+        if (counter.current) counter.current.textContent = formatDay(timeAt(stars, p));
         if (p < 1) frame = requestAnimationFrame(step);
-        else setIntro(false);
+        else finish();
       };
       frame = requestAnimationFrame(step);
     }
 
     return () => {
       cancelAnimationFrame(frame);
-      scene.dispose();
+      scene.current = null;
+      galaxy.dispose();
     };
   }, [data, stars]);
 
+  useEffect(() => scene.current?.setActiveProject(active), [active]);
+  useEffect(() => scene.current?.setHeld(hover !== null || leaving), [hover, leaving]);
+
+  // "last commit ..." follows the newest star as the galaxy turns.
+  useEffect(() => {
+    if (intro || !data || stars.length === 0) return;
+    const update = () => setLatest(lastCommitLabel(stars[stars.length - 1].time, data.generatedAt, new Date()));
+    update();
+    const timer = setInterval(update, 60_000);
+    let frame = 0;
+    const follow = () => {
+      const point = scene.current?.screenPosition(stars.length - 1);
+      const element = label.current;
+      if (point && element) {
+        const flip = point.x > window.innerWidth / 2;
+        element.style.transform = `translate(${point.x}px, ${point.y}px) translate(${flip ? "calc(-100% - 14px)" : "14px"}, -50%)`;
+        element.style.visibility = "visible";
+      }
+      frame = requestAnimationFrame(follow);
+    };
+    frame = requestAnimationFrame(follow);
+    return () => {
+      clearInterval(timer);
+      cancelAnimationFrame(frame);
+    };
+  }, [intro, data, stars]);
+
+  function showStarAt(event: React.PointerEvent, reach: number) {
+    if (!scene.current || leaving) return;
+    const positions = scene.current.screenPositions();
+    const index = pickNearest(positions, event.clientX, event.clientY, reach);
+    setHover(index === null ? null : { index, x: positions[index * 2], y: positions[index * 2 + 1] });
+  }
+
+  async function open(id: string) {
+    const href = `/work/${id}`;
+    const latestStar = stars.findLastIndex((star) => data?.repos[star.repo].project === id);
+    if (!scene.current || latestStar < 0 || window.matchMedia("(prefers-reduced-motion: reduce)").matches)
+      return router.push(href);
+    skip.current();
+    setActive(id);
+    setHover(null);
+    setLeaving(true);
+    scene.current.setHeld(true);
+    router.prefetch(href);
+    await scene.current.flyTo(latestStar);
+    router.push(href);
+  }
+
+  const repos = data ? [...data.repos].sort((a, b) => b.total - a.total) : [];
+  const hovered = hover && data ? stars[hover.index] : null;
+
   return (
     <>
-      <canvas ref={canvas} className="galaxy" aria-hidden="true" />
-      {intro && (
+      <canvas
+        ref={canvas}
+        className="galaxy"
+        aria-hidden="true"
+        onPointerMove={(e) => e.pointerType === "mouse" && showStarAt(e, 10)}
+        onPointerDown={(e) => e.pointerType !== "mouse" && (setActive(null), showStarAt(e, 18))}
+        onPointerLeave={(e) => e.pointerType === "mouse" && setHover(null)}
+      />
+      {hover && hovered && data && <StarCard repo={data.repos[hovered.repo]} time={hovered.time} x={hover.x} y={hover.y} />}
+      {latest && !intro && !leaving && !hover && (
+        <p ref={label} className="latest">
+          {latest}
+        </p>
+      )}
+      <ProjectNav active={active} onActive={setActive} onOpen={open} />
+      {data && (
+        <details className="about">
+          <summary>About this galaxy</summary>
+          <p>{summaryText(data)}</p>
+          <ul>
+            {repos.map((repo) => (
+              <li key={`${repo.owner}/${repo.name}`}>
+                <strong>{repo.name}</strong> {repo.languages.join(", ")} · {commitCount(repo.total)}
+              </li>
+            ))}
+          </ul>
+        </details>
+      )}
+      {intro && stars.length > 0 && (
         <>
           <p ref={counter} className="counter" aria-hidden="true" />
           <button type="button" className="skip" onClick={() => skip.current()}>
@@ -69,6 +159,7 @@ export function GalaxyStage({ data }: { data: Dataset | null }) {
           </button>
         </>
       )}
+      <div className={leaving ? "veil on" : "veil"} aria-hidden="true" />
     </>
   );
 }
