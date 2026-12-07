@@ -2,7 +2,7 @@ import type { Dataset } from "./types";
 
 export type Star = { x: number; y: number; z: number; t: number; repo: number; time: number };
 
-const TURNS = 2.5;
+const TURNS = 1.35;
 
 function hash(text: string): number {
   let h = 2166136261;
@@ -37,10 +37,10 @@ export function layoutStars(data: Dataset, timeZone = "America/Los_Angeles"): St
     const { owner, name } = data.repos[repo];
     const rng = mulberry32(hash(`${owner}/${name}:${time}`));
     const t = (days[i] - first) / span;
-    const r = 8 + 92 * t;
+    const r = 6 + 94 * Math.pow(t, 0.65);
     // Two arms; the arm depends on the day so a day's stars stay together.
     const angle = (days[i] % 2) * Math.PI + t * TURNS * 2 * Math.PI;
-    const spread = 4 + 0.12 * r;
+    const spread = 2 + 0.075 * r;
     return {
       x: r * Math.cos(angle) + gaussian(rng) * spread,
       y: r * Math.sin(angle) + gaussian(rng) * spread,
