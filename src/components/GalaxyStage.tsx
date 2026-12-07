@@ -27,18 +27,27 @@ export function GalaxyStage({ data }: { data: Dataset | null }) {
   const [hover, setHover] = useState<Hover | null>(null);
   const [latest, setLatest] = useState<string | null>(null);
   const [leaving, setLeaving] = useState(false);
+  const [still, setStill] = useState(false);
   const stars = useMemo(() => (data ? layoutStars(data) : []), [data]);
 
   useEffect(() => {
     if (!data || stars.length === 0) return setIntro(false);
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const element = canvas.current!;
+    const useStill = () => {
+      scene.current = null;
+      setStill(true);
+      setIntro(false);
+      setHover(null);
+    };
     let galaxy: GalaxyScene;
     try {
-      galaxy = createGalaxyScene(canvas.current!, stars, data, projects, { reducedMotion });
+      galaxy = createGalaxyScene(element, stars, data, projects, { reducedMotion });
     } catch {
-      return setIntro(false);
+      return useStill();
     }
     scene.current = galaxy;
+    element.addEventListener("webglcontextlost", useStill);
 
     let frame = 0;
     const finish = () => {
@@ -64,6 +73,7 @@ export function GalaxyStage({ data }: { data: Dataset | null }) {
 
     return () => {
       cancelAnimationFrame(frame);
+      element.removeEventListener("webglcontextlost", useStill);
       scene.current = null;
       galaxy.dispose();
     };
@@ -131,6 +141,12 @@ export function GalaxyStage({ data }: { data: Dataset | null }) {
         onPointerDown={(e) => e.pointerType !== "mouse" && (setActive(null), showStarAt(e, 18))}
         onPointerLeave={(e) => e.pointerType === "mouse" && setHover(null)}
       />
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      {still && <img className="still" src="/galaxy.svg" alt="" />}
+      <noscript>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img className="still" src="/galaxy.svg" alt="" />
+      </noscript>
       {hover && hovered && data && <StarCard repo={data.repos[hovered.repo]} time={hovered.time} x={hover.x} y={hover.y} />}
       {latest && !intro && !leaving && !hover && (
         <p ref={label} className="latest">

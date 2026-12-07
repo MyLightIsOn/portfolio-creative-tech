@@ -13,6 +13,8 @@ export function createGql(token: string, fetchImpl: typeof fetch = fetch): Gql {
   return async (query, variables) => {
     const response = await fetchImpl("https://api.github.com/graphql", {
       method: "POST",
+      // The whole dataset is cached instead (cached.ts), so its timestamp stays true.
+      cache: "no-store",
       headers: { Authorization: `bearer ${token}`, "User-Agent": "portfolio" },
       body: JSON.stringify({ query, variables }),
     });

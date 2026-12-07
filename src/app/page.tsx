@@ -1,11 +1,11 @@
 import { GalaxyStage } from "@/components/GalaxyStage";
-import { loadDataset } from "@/lib/load";
+import { getDataset } from "@/lib/cached";
 import { sampleDataset } from "@/lib/sample";
 
 export const revalidate = 3600;
 
 export default async function Home() {
-  const loaded = await loadDataset();
+  const loaded = await getDataset();
   const data = loaded ?? (process.env.NODE_ENV === "development" ? sampleDataset() : null);
 
   return (

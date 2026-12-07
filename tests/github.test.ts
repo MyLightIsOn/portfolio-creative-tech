@@ -12,6 +12,16 @@ it("throws on HTTP failure without leaking the token", async () => {
   expect(e.message).not.toContain("sekret");
 });
 
+it("never lets raw GitHub responses be cached", async () => {
+  let init: RequestInit | undefined;
+  const gql = createGql("t", async (_url, options) => {
+    init = options;
+    return new Response(JSON.stringify({ data: {} }));
+  });
+  await gql("{x}", {});
+  expect(init?.cache).toBe("no-store");
+});
+
 const commit = (oid: string) => ({ oid, authoredDate: "2026-01-01T00:00:00Z" });
 const page = <T>(nodes: T[], endCursor: string | null = null) => ({
   pageInfo: { hasNextPage: endCursor !== null, endCursor },
