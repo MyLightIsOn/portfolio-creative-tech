@@ -1,0 +1,53 @@
+import type { Dataset } from "./types";
+
+export type Star = { x: number; y: number; z: number; t: number; repo: number; time: number };
+
+const TURNS = 2.5;
+
+function hash(text: string): number {
+  let h = 2166136261;
+  for (let i = 0; i < text.length; i++) h = Math.imul(h ^ text.charCodeAt(i), 16777619);
+  return h >>> 0;
+}
+
+function mulberry32(seed: number): () => number {
+  return () => {
+    seed = (seed + 0x6d2b79f5) | 0;
+    let v = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+    v = (v + Math.imul(v ^ (v >>> 7), 61 | v)) ^ v;
+    return ((v ^ (v >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+function gaussian(rng: () => number): number {
+  return Math.sqrt(-2 * Math.log(1 - rng())) * Math.cos(2 * Math.PI * rng());
+}
+
+/** Stars in the same order as data.commits. The galaxy radius is about 100. */
+export function layoutStars(data: Dataset, timeZone = "America/Los_Angeles"): Star[] {
+  if (data.commits.length === 0) return [];
+  const format = new Intl.DateTimeFormat("en-CA", { timeZone, year: "numeric", month: "2-digit", day: "2-digit" });
+  const dayNumber = (seconds: number) => Date.parse(format.format(seconds * 1000)) / 86_400_000;
+
+  const days = data.commits.map(([, time]) => dayNumber(time));
+  const first = days[0];
+  const span = Math.max(1, days[days.length - 1] - first);
+
+  return data.commits.map(([repo, time], i) => {
+    const { owner, name } = data.repos[repo];
+    const rng = mulberry32(hash(`${owner}/${name}:${time}`));
+    const t = (days[i] - first) / span;
+    const r = 8 + 92 * t;
+    // Two arms; the arm depends on the day so a day's stars stay together.
+    const angle = (days[i] % 2) * Math.PI + t * TURNS * 2 * Math.PI;
+    const spread = 4 + 0.12 * r;
+    return {
+      x: r * Math.cos(angle) + gaussian(rng) * spread,
+      y: r * Math.sin(angle) + gaussian(rng) * spread,
+      z: gaussian(rng) * 3,
+      t,
+      repo,
+      time,
+    };
+  });
+}
