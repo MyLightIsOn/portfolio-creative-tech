@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { layoutStars } from "@/lib/layout";
+import { layoutStars, timeAt } from "@/lib/layout";
 import { projects } from "@/lib/projects";
 import type { Dataset } from "@/lib/types";
 import { createGalaxyScene, type GalaxyScene } from "./galaxyScene";
@@ -31,8 +31,6 @@ export function GalaxyStage({ data }: { data: Dataset | null }) {
       return setIntro(false);
     }
 
-    const first = stars[0].time;
-    const span = stars[stars.length - 1].time - first;
     let frame = 0;
     const finish = () => {
       cancelAnimationFrame(frame);
@@ -47,7 +45,7 @@ export function GalaxyStage({ data }: { data: Dataset | null }) {
       const step = (now: number) => {
         const p = Math.min(1, (now - start) / INTRO_MS);
         scene.setProgress(p);
-        if (counter.current) counter.current.textContent = dateFormat.format((first + span * p) * 1000);
+        if (counter.current) counter.current.textContent = dateFormat.format(timeAt(stars, p) * 1000);
         if (p < 1) frame = requestAnimationFrame(step);
         else setIntro(false);
       };

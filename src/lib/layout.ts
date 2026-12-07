@@ -30,13 +30,16 @@ export function layoutStars(data: Dataset, timeZone = "America/Los_Angeles"): St
   const dayNumber = (seconds: number) => Date.parse(format.format(seconds * 1000)) / 86_400_000;
 
   const days = data.commits.map(([, time]) => dayNumber(time));
-  const first = days[0];
-  const span = Math.max(1, days[days.length - 1] - first);
+  // Radius and lighting order follow how many commits came before each day,
+  // so every day's stars share one place and long breaks take no room.
+  const before: number[] = [];
+  days.forEach((day, i) => before.push(i > 0 && day === days[i - 1] ? before[i - 1] : i));
+  const span = Math.max(1, before[before.length - 1]);
 
   return data.commits.map(([repo, time], i) => {
     const { owner, name } = data.repos[repo];
     const rng = mulberry32(hash(`${owner}/${name}:${time}`));
-    const t = (days[i] - first) / span;
+    const t = before[i] / span;
     const r = 6 + 94 * Math.pow(t, 0.65);
     // Two arms; the arm depends on the day so a day's stars stay together.
     const angle = (days[i] % 2) * Math.PI + t * TURNS * 2 * Math.PI;
@@ -50,4 +53,16 @@ export function layoutStars(data: Dataset, timeZone = "America/Los_Angeles"): St
       time,
     };
   });
+}
+
+/** When the newest star visible at intro progress p was committed. */
+export function timeAt(stars: Star[], p: number): number {
+  let low = 0;
+  let high = stars.length - 1;
+  while (low < high) {
+    const middle = Math.ceil((low + high) / 2);
+    if (stars[middle].t <= p) low = middle;
+    else high = middle - 1;
+  }
+  return stars[low].time;
 }

@@ -1,4 +1,4 @@
-import { layoutStars, type Star } from "@/lib/layout";
+import { layoutStars, timeAt, type Star } from "@/lib/layout";
 import type { Dataset } from "@/lib/types";
 
 const data = (times: number[]): Dataset => ({
@@ -32,4 +32,16 @@ it("puts old stars nearer the center than new ones on average", () => {
   const s = layoutStars(data(Array.from({ length: 1000 }, (_, i) => base + i * day)));
   const r = (a: Star[]) => a.reduce((n, p) => n + Math.hypot(p.x, p.y), 0) / a.length;
   expect(r(s.slice(0, 200))).toBeLessThan(r(s.slice(-200)));
+});
+
+it("spaces days by commits made, so a long break takes no room", () => {
+  const s = layoutStars(data([base, base + day, base + 1000 * day]));
+  expect(s.map((p) => p.t)).toEqual([0, 0.5, 1]);
+});
+
+it("reports the date of the newest lit star", () => {
+  const s = layoutStars(data([base, base + day, base + 1000 * day]));
+  expect(timeAt(s, 0)).toBe(base);
+  expect(timeAt(s, 0.75)).toBe(base + day);
+  expect(timeAt(s, 1)).toBe(base + 1000 * day);
 });
