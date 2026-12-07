@@ -1,5 +1,10 @@
 import * as THREE from "three";
+import { EffectComposer } from "three/addons/postprocessing/EffectComposer.js";
+import { OutputPass } from "three/addons/postprocessing/OutputPass.js";
+import { RenderPass } from "three/addons/postprocessing/RenderPass.js";
+import { UnrealBloomPass } from "three/addons/postprocessing/UnrealBloomPass.js";
 import type { Star } from "@/lib/layout";
+import { starColor } from "@/lib/starColor";
 import type { Dataset, Project } from "@/lib/types";
 
 export type GalaxyScene = {
@@ -17,6 +22,7 @@ const TILT = THREE.MathUtils.degToRad(35);
 const FOV = 45;
 const RADIUS = 128;
 const SPIN = 0.012; // radians per second
+const BLOOM = { strength: 0.55, radius: 0.25, threshold: 0.35 };
 // Aim below the middle: perspective makes the near half of the disc look larger.
 const CENTER = new THREE.Vector3(0, -16, 0);
 
@@ -26,6 +32,8 @@ const vertexShader = /* glsl */ `
   attribute float aPhase;
   attribute float aSize;
   attribute float aNewest;
+  attribute float aGlint;
+  attribute vec3 aColor;
   uniform float uTime;
   uniform float uProgress;
   uniform float uScale;
@@ -35,6 +43,7 @@ const vertexShader = /* glsl */ `
   uniform vec3 uTints[4];
   varying vec3 vColor;
   varying float vAlpha;
+  varying float vGlint;
 
   void main() {
     float lit = smoothstep(aT - 0.001, aT + 0.03, uProgress * 1.031);
@@ -43,16 +52,18 @@ const vertexShader = /* glsl */ `
 
     float chosen = step(abs(aProject - uActive), 0.5);
     float anyActive = step(-0.5, uActive);
-    vec3 color = vec3(0.86, 0.90, 1.0);
+    vec3 color = aColor;
     if (chosen > 0.5) color = mix(color, uTints[int(aProject)], uMix);
     float dim = mix(1.0, 0.2, anyActive * (1.0 - chosen) * uMix);
 
     vColor = color;
+    vGlint = max(aGlint, aNewest);
     vAlpha = lit * dim * min(1.0, (0.7 + 0.3 * aPhase) * twinkle + aNewest);
 
     vec4 view = modelViewMatrix * vec4(position, 1.0);
     float size = aSize * (1.0 + 0.35 * chosen * uMix) + aNewest * (8.0 + 5.0 * pulse);
-    gl_PointSize = size * uScale / -view.z;
+    // Glinting stars need a bigger sprite to hold their rays.
+    gl_PointSize = size * (1.0 + 1.6 * vGlint) * uScale / -view.z;
     gl_Position = projectionMatrix * view;
   }
 `;
@@ -60,12 +71,20 @@ const vertexShader = /* glsl */ `
 const fragmentShader = /* glsl */ `
   varying vec3 vColor;
   varying float vAlpha;
+  varying float vGlint;
 
   void main() {
-    float d = length(gl_PointCoord - 0.5) * 2.0;
-    float core = smoothstep(0.55, 0.1, d);
-    float halo = pow(max(0.0, 1.0 - d), 2.5) * 0.55;
-    gl_FragColor = vec4(vColor, (core + halo) * vAlpha);
+    vec2 p = (gl_PointCoord - 0.5) * 2.0;
+    float edge = length(p);
+    // Keep the star itself the same size inside a bigger glinting sprite.
+    float d = edge * (1.0 + 1.6 * vGlint);
+    float core = exp(-d * d * 14.0);
+    float halo = pow(max(0.0, 1.0 - d), 3.0) * 0.22;
+    vec2 q = abs(p);
+    float rays = (exp(-q.y * 45.0) + exp(-q.x * 45.0)) * pow(max(0.0, 1.0 - edge), 2.0) * 0.5 * vGlint;
+    // A white-hot center inside a colored glow.
+    vec3 color = mix(vColor, vec3(1.0), core * 0.4);
+    gl_FragColor = vec4(color, (core * 1.2 + halo + rays) * vAlpha);
   }
 `;
 
@@ -79,7 +98,6 @@ export function createGalaxyScene(
   { reducedMotion }: { reducedMotion: boolean },
 ): GalaxyScene {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: "high-performance" });
-  renderer.setClearColor(BACKGROUND);
 
   const count = stars.length;
   const position = new Float32Array(count * 3);
@@ -88,12 +106,19 @@ export function createGalaxyScene(
   const aPhase = new Float32Array(count);
   const aSize = new Float32Array(count);
   const aNewest = new Float32Array(count);
+  const aGlint = new Float32Array(count);
+  const aColor = new Float32Array(count * 3);
+  const color = new THREE.Color();
   stars.forEach((star, i) => {
     position.set([star.x, star.y, star.z], i * 3);
     aT[i] = star.t;
     aProject[i] = projects.findIndex((p) => p.id === data.repos[star.repo].project);
     aPhase[i] = ((i * 0.6180339887) % 1 + 1) % 1;
-    aSize[i] = 4.2 + 5.5 * Math.pow(aPhase[i], 4);
+    // Mostly small stars with a few large ones.
+    const magnitude = (i * 0.5698402911) % 1;
+    aSize[i] = 3.2 + 9 * Math.pow(magnitude, 7);
+    aGlint[i] = magnitude > 0.993 ? 1 : 0;
+    color.set(starColor(star.x, star.y, i)).toArray(aColor, i * 3);
   });
   if (count) aNewest[count - 1] = 1;
 
@@ -105,6 +130,8 @@ export function createGalaxyScene(
     ["aPhase", aPhase, 1],
     ["aSize", aSize, 1],
     ["aNewest", aNewest, 1],
+    ["aGlint", aGlint, 1],
+    ["aColor", aColor, 3],
   ] as const)
     geometry.setAttribute(name, new THREE.BufferAttribute(array, size));
 
@@ -129,8 +156,16 @@ export function createGalaxyScene(
   const galaxy = new THREE.Points(geometry, material);
   galaxy.frustumCulled = false;
   const scene = new THREE.Scene();
+  // Set on the scene, not the renderer, so it is color-converted for the glow's buffers.
+  scene.background = new THREE.Color(BACKGROUND);
   scene.add(galaxy);
   const camera = new THREE.PerspectiveCamera(FOV, 1, 1, 3000);
+  const composer = new EffectComposer(renderer);
+  const bloom = new UnrealBloomPass(new THREE.Vector2(1, 1), BLOOM.strength, BLOOM.radius, BLOOM.threshold);
+  const output = new OutputPass();
+  composer.addPass(new RenderPass(scene, camera));
+  composer.addPass(bloom);
+  composer.addPass(output);
 
   let width = 1;
   let height = 1;
@@ -163,7 +198,7 @@ export function createGalaxyScene(
       camera.position.set(home.x + parallax.x * 7, home.y + parallax.y * 5, home.z);
       camera.lookAt(CENTER);
     }
-    renderer.render(scene, camera);
+    composer.render();
   }
 
   function loop(now: number) {
@@ -178,6 +213,8 @@ export function createGalaxyScene(
     const ratio = Math.min(window.devicePixelRatio, 2);
     renderer.setPixelRatio(ratio);
     renderer.setSize(width, height, false);
+    composer.setPixelRatio(ratio);
+    composer.setSize(width, height);
     camera.aspect = width / height;
     camera.updateProjectionMatrix();
     const half = Math.tan(THREE.MathUtils.degToRad(FOV / 2));
@@ -250,6 +287,9 @@ export function createGalaxyScene(
       window.removeEventListener("pointermove", onPointer);
       geometry.dispose();
       material.dispose();
+      bloom.dispose();
+      output.dispose();
+      composer.dispose();
       renderer.dispose();
     },
   };
