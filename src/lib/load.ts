@@ -26,9 +26,15 @@ export async function loadDataset(
   try {
     const mine = make(personal);
     const author = await fetchViewerId(mine);
+    // A token that has lost access lists nothing without reporting an error.
+    const listed = async (gql: Gql, source: Source, label: string) => {
+      const repos = await fetchRepos(gql, source, author);
+      if (repos.length === 0) throw new Error(`No repositories visible for ${label}`);
+      return repos;
+    };
     const groups = await Promise.all([
-      fetchRepos(mine, { kind: "viewer" }, author),
-      fetchRepos(make(hci), { kind: "org", login: "HCI-Design-Lab" }, author),
+      listed(mine, { kind: "viewer" }, "the personal account"),
+      listed(make(hci), { kind: "org", login: "HCI-Design-Lab" }, "HCI-Design-Lab"),
       ...EXTRA.map((source) => fetchRepos(mine, source, author)),
     ]);
     return buildDataset(groups.flat(), projects, new Date());

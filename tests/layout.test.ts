@@ -45,3 +45,8 @@ it("reports the date of the newest lit star", () => {
   expect(timeAt(s, 0.75)).toBe(base + day);
   expect(timeAt(s, 1)).toBe(base + 1000 * day);
 });
+
+it("keeps commits made in the same second as separate stars", () => {
+  const s = layoutStars(data([base, base, base]));
+  expect(new Set(s.map((p) => `${p.x},${p.y}`)).size).toBe(3);
+});

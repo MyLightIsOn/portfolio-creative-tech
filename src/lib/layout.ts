@@ -36,9 +36,14 @@ export function layoutStars(data: Dataset, timeZone = "America/Los_Angeles"): St
   days.forEach((day, i) => before.push(i > 0 && day === days[i - 1] ? before[i - 1] : i));
   const span = Math.max(1, before[before.length - 1]);
 
+  const repeats = new Map<string, number>();
   return data.commits.map(([repo, time], i) => {
     const { owner, name } = data.repos[repo];
-    const rng = mulberry32(hash(`${owner}/${name}:${time}`));
+    // Rebases can stamp many commits with one second; number them so none hide another.
+    const key = `${owner}/${name}:${time}`;
+    const repeat = repeats.get(key) ?? 0;
+    repeats.set(key, repeat + 1);
+    const rng = mulberry32(hash(repeat ? `${key}:${repeat}` : key));
     const t = before[i] / span;
     const r = 6 + 94 * Math.pow(t, 0.65);
     // Two arms; the arm depends on the day so a day's stars stay together.
