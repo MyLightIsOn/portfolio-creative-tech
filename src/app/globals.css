@@ -30,16 +30,45 @@ body {
   height: 100%;
 }
 
-.counter {
+.intro {
   position: absolute;
   left: 50%;
   bottom: 28px;
   transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  width: max-content;
+  max-width: calc(100vw - 32px);
   color: var(--muted);
+  font-size: 13px;
+  text-align: center;
+  text-shadow: 0 0 8px var(--bg), 0 0 3px var(--bg);
+  pointer-events: none;
+}
+
+.progress {
+  width: 220px;
+  height: 3px;
+  overflow: hidden;
+  background: #2a3247;
+  border-radius: 999px;
+}
+
+.progress span {
+  display: block;
+  height: 100%;
+  background: var(--ink);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+.counter {
+  min-height: 1.5em;
+  font-size: 15px;
   font-variant-numeric: tabular-nums;
   letter-spacing: 0.08em;
-  white-space: nowrap;
-  pointer-events: none;
 }
 
 .skip {
@@ -83,6 +112,11 @@ ul {
 
 .who h1 {
   font-size: 18px;
+  font-weight: 600;
+}
+
+.who .tagline {
+  color: var(--ink);
   font-weight: 600;
 }
 
@@ -243,8 +277,8 @@ ul {
     bottom: 160px;
   }
 
-  .counter {
-    bottom: 200px;
+  .intro {
+    bottom: 210px;
   }
 }
 

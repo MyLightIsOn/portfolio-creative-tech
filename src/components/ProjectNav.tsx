@@ -20,6 +20,7 @@ export function ProjectNav({ active, onActive, onOpen }: Props) {
       <header className="who">
         <h1>{site.name}</h1>
         <p>{site.role}</p>
+        <p className="tagline">{site.tagline}</p>
       </header>
       <div className="side">
         <nav aria-label="Projects">

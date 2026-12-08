@@ -2,6 +2,7 @@
 export const site = {
   name: "Your Name",
   role: "Creative technologist",
+  tagline: "Over 15 years of creative engineering and design",
   links: [
     { label: "Email", href: "#" },
     { label: "Résumé", href: "#" },

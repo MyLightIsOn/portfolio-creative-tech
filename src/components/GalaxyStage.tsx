@@ -20,6 +20,7 @@ export function GalaxyStage({ data }: { data: Dataset | null }) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const counter = useRef<HTMLParagraphElement>(null);
   const label = useRef<HTMLParagraphElement>(null);
+  const bar = useRef<HTMLSpanElement>(null);
   const scene = useRef<GalaxyScene | null>(null);
   const skip = useRef<() => void>(() => {});
   const [intro, setIntro] = useState(true);
@@ -65,6 +66,7 @@ export function GalaxyStage({ data }: { data: Dataset | null }) {
         const p = Math.min(1, (now - start) / INTRO_MS);
         galaxy.setProgress(p);
         if (counter.current) counter.current.textContent = formatDay(timeAt(stars, p));
+        if (bar.current) bar.current.style.transform = `scaleX(${p})`;
         if (p < 1) frame = requestAnimationFrame(step);
         else finish();
       };
@@ -169,7 +171,13 @@ export function GalaxyStage({ data }: { data: Dataset | null }) {
       )}
       {intro && stars.length > 0 && (
         <>
-          <p ref={counter} className="counter" aria-hidden="true" />
+          <div className="intro">
+            <p aria-hidden="true">Getting GitHub Commits</p>
+            <div className="progress" aria-hidden="true">
+              <span ref={bar} />
+            </div>
+            <p ref={counter} className="counter" aria-hidden="true" />
+          </div>
           <button type="button" className="skip" onClick={() => skip.current()}>
             Skip intro
           </button>
