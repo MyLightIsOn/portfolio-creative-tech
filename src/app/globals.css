@@ -134,6 +134,19 @@ ul {
   translate: 0 -50%;
 }
 
+.side nav h2 {
+  margin: 18px 0 2px;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.side nav h2:first-child {
+  margin-top: 0;
+}
+
 .side nav a {
   display: block;
   padding: 8px 0;
@@ -256,6 +269,11 @@ ul {
     border-top: 1px solid #1c2233;
   }
 
+  .side nav h2 {
+    margin: 8px 0 0;
+    text-align: center;
+  }
+
   .side nav ul {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -303,6 +321,19 @@ ul {
   margin: 0 auto;
   padding: 48px 24px;
   animation: fade-in 0.6s ease both;
+}
+
+.case .summary {
+  color: var(--muted);
+}
+
+.case .project-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin-top: 24px;
+  list-style: none;
+  padding: 0;
 }
 
 .case h1 {

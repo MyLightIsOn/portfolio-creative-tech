@@ -6,7 +6,7 @@ const repo = (name: string, dates: [string, string][], extra: Partial<RawRepo> =
   name, owner: "o", isPrivate: false, isFork: false, languages: ["TypeScript"],
   commits: dates.map(([oid, date]) => ({ oid, date })), ...extra,
 });
-const proj = [{ id: "p", title: "P", tint: "#fff", repos: ["o/a"] }];
+const proj = [{ id: "p", title: "P", tint: "#fff", kind: "github" as const, repos: ["o/a"] }];
 
 it("sorts oldest first and totals per repo", () => {
   const d = buildDataset([repo("a", [["2", "2026-01-02T00:00:00Z"], ["1", "2026-01-01T00:00:00Z"]])], proj, now);

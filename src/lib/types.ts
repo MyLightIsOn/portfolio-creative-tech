@@ -23,4 +23,18 @@ export type Commit = [repoIndex: number, epochSeconds: number];
 /** Everything the browser receives. Commits are oldest first. */
 export type Dataset = { generatedAt: string; repos: Repo[]; commits: Commit[] };
 
-export type Project = { id: string; title: string; tint: string; repos: string[] };
+export type ProjectKind = "github" | "paper" | "capstone";
+
+/**
+ * GitHub projects own repos, and their commits become stars. Papers and the capstone
+ * have no repos (so no stars) and link out to wherever they are published instead.
+ */
+export type Project = {
+  id: string;
+  title: string;
+  tint: string;
+  kind: ProjectKind;
+  repos: string[];
+  summary?: string;
+  links?: { label: string; href: string }[];
+};

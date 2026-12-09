@@ -25,6 +25,18 @@ export default async function CaseStudy({ params }: Props) {
     <main className="case">
       <Link href="/">← Back to the galaxy</Link>
       <h1 style={{ color: project.tint }}>{project.title}</h1>
+      {project.summary && <p className="summary">{project.summary}</p>}
+      {project.links && project.links.length > 0 && (
+        <ul className="project-links">
+          {project.links.map((link) => (
+            <li key={link.label}>
+              <a href={link.href} style={{ color: project.tint }}>
+                {link.label} ↗
+              </a>
+            </li>
+          ))}
+        </ul>
+      )}
       <p>Case study coming soon.</p>
     </main>
   );

@@ -5,7 +5,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { commitCount, formatDay, lastCommitLabel, summaryText } from "@/lib/format";
 import { layoutStars, timeAt } from "@/lib/layout";
 import { pickNearest } from "@/lib/pick";
-import { projects } from "@/lib/projects";
+import { galaxyProjects } from "@/lib/projects";
 import type { Dataset } from "@/lib/types";
 import { createGalaxyScene, type GalaxyScene } from "./galaxyScene";
 import { ProjectNav } from "./ProjectNav";
@@ -43,7 +43,7 @@ export function GalaxyStage({ data }: { data: Dataset | null }) {
     };
     let galaxy: GalaxyScene;
     try {
-      galaxy = createGalaxyScene(element, stars, data, projects, { reducedMotion });
+      galaxy = createGalaxyScene(element, stars, data, galaxyProjects, { reducedMotion });
     } catch {
       return useStill();
     }

@@ -22,7 +22,7 @@ languages, commit totals and commit times are public on the page.
 
 ## Edit
 
-- `src/lib/projects.ts` – the four showcased projects
+- `src/lib/projects.ts` – showcased projects. `kind: "github"` entries list their repos and become stars; `paper` and `capstone` entries have no repos and link out via `links`
 - `src/lib/site.ts` – name, role and links
 
 ## Check
