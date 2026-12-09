@@ -25,7 +25,8 @@ export type Dataset = { generatedAt: string; repos: Repo[]; commits: Commit[] };
 
 /** Long-form content for a project page, set in `src/content`. Text takes *italic* and [text](url) markup. */
 export type Block =
-  | { type: "h2" | "p" | "ref"; text: string }
+  | { type: "h2" | "p" | "ref" | "quote"; text: string }
+  | { type: "ol"; items: string[] }
   | { type: "figure"; src: string; alt: string; width: number; height: number; caption: string };
 
 export type ProjectKind = "github" | "paper" | "capstone";

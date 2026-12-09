@@ -13,7 +13,6 @@ export const projects: Project[] = [
   { id: "practice-chinese", title: "practice-chinese", tint: "#9fe6c0", kind: "github", repos: ["MyLightIsOn/practice-chinese"] },
   { id: "cookie-dough", title: "cookie-dough", tint: "#d3a8ff", kind: "github", repos: ["MyLightIsOn/cookie-dough"] },
 
-  // Placeholders: replace titles, summaries and links.
   {
     id: "trust-as-resource",
     title: "Trust as a resource AI products borrow and rarely repay",
@@ -23,14 +22,15 @@ export const projects: Project[] = [
     summary: "Most AI products are designed to maximize user confidence, but the research on automation trust says that is the wrong goal. Trust that outruns a system's actual capabilities does not last.",
   },
   {
-    id: "paper-two",
-    title: "Paper title two",
+    id: "accessible-design-systems",
+    title: "For Accessibility, Design Systems Are a Problem.",
     tint: "#f5e08f",
     kind: "paper",
     repos: [],
-    summary: "A short description of this paper.",
-    links: [{ label: "Read the paper", href: "#" }],
+    summary:
+      "Most design systems treat accessibility as something you can measure on the visual surface, a contrast ratio here, a labeled component there. The failures that keep the web inaccessible live in the interaction layer those systems never specify.",
   },
+  // Placeholder: replace the title, summary and links.
   {
     id: "ai-capstone",
     title: "AI master's capstone",

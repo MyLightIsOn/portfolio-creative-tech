@@ -15,6 +15,22 @@ export function PaperBody({ blocks }: { blocks: Block[] }) {
                 <RichText text={block.text} />
               </p>
             );
+          case "quote":
+            return (
+              <blockquote key={i}>
+                <RichText text={block.text} />
+              </blockquote>
+            );
+          case "ol":
+            return (
+              <ol key={i}>
+                {block.items.map((item) => (
+                  <li key={item}>
+                    <RichText text={item} />
+                  </li>
+                ))}
+              </ol>
+            );
           case "ref":
             return (
               <p key={i} className="ref">
@@ -25,7 +41,9 @@ export function PaperBody({ blocks }: { blocks: Block[] }) {
             return (
               <figure key={i}>
                 <Image src={block.src} alt={block.alt} width={block.width} height={block.height} sizes="(max-width: 760px) 100vw, 720px" />
-                <figcaption>{block.caption}</figcaption>
+                <figcaption>
+                  <RichText text={block.caption} />
+                </figcaption>
               </figure>
             );
         }
