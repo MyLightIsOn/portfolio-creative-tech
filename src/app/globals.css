@@ -317,7 +317,7 @@ ul {
 }
 
 .case {
-  max-width: 640px;
+  max-width: 720px;
   margin: 0 auto;
   padding: 48px 24px;
   animation: fade-in 0.6s ease both;
@@ -334,6 +334,50 @@ ul {
   margin-top: 24px;
   list-style: none;
   padding: 0;
+}
+
+.paper {
+  margin-top: 40px;
+  line-height: 1.7;
+}
+
+.paper h2 {
+  margin: 48px 0 12px;
+  font-size: 22px;
+}
+
+.paper p {
+  margin: 0 0 18px;
+}
+
+.paper a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  overflow-wrap: anywhere;
+}
+
+.paper figure {
+  margin: 32px 0;
+}
+
+.paper img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
+}
+
+.paper figcaption {
+  margin-top: 10px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.paper .ref {
+  font-size: 14px;
+  color: var(--muted);
+  padding-left: 1.5em;
+  text-indent: -1.5em;
 }
 
 .case h1 {

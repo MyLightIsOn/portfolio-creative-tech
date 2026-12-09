@@ -15,13 +15,12 @@ export const projects: Project[] = [
 
   // Placeholders: replace titles, summaries and links.
   {
-    id: "paper-one",
-    title: "Paper title one",
+    id: "trust-as-resource",
+    title: "Trust as a resource AI products borrow and rarely repay",
     tint: "#ff9fb2",
     kind: "paper",
     repos: [],
-    summary: "A short description of this paper.",
-    links: [{ label: "Read the paper", href: "#" }],
+    summary: "Most AI products are designed to maximize user confidence, but the research on automation trust says that is the wrong goal. Trust that outruns a system's actual capabilities does not last.",
   },
   {
     id: "paper-two",

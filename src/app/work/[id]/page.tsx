@@ -1,7 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { PaperBody } from "@/components/PaperBody";
+import { body as trustBody } from "@/content/trust-as-resource";
 import { projects } from "@/lib/projects";
+import type { Block } from "@/lib/types";
+
+/** Full text for projects that have it. Kept out of projects.ts so the home page does not ship it. */
+const bodies: Record<string, Block[]> = { "trust-as-resource": trustBody };
 
 type Props = { params: Promise<{ id: string }> };
 
@@ -37,7 +43,7 @@ export default async function CaseStudy({ params }: Props) {
           ))}
         </ul>
       )}
-      <p>Case study coming soon.</p>
+      {bodies[project.id] ? <PaperBody blocks={bodies[project.id]} /> : <p>Case study coming soon.</p>}
     </main>
   );
 }
