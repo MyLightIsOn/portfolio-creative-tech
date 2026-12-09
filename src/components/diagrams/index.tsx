@@ -1,5 +1,6 @@
 import type { ComponentType } from "react";
 import { DsBaseline, DsCeiling, DsLevels, DsLoop, DsMeasurable, DsSpecification } from "./ds";
+import { HlConfidence, HlDecline, HlDependency, HlIronies, HlRegime, HlSkills } from "./hl";
 import { TrustCalibration, TrustComponents, TrustLedger, TrustOutputs } from "./trust";
 import { TtFailures, TtHandoff, TtLayers, TtProgress, TtSpectrum } from "./tt";
 
@@ -20,6 +21,12 @@ export const diagrams = {
   "ds-specification": DsSpecification,
   "ds-ceiling": DsCeiling,
   "ds-measurable": DsMeasurable,
+  "hl-decline": HlDecline,
+  "hl-ironies": HlIronies,
+  "hl-skills": HlSkills,
+  "hl-confidence": HlConfidence,
+  "hl-regime": HlRegime,
+  "hl-dependency": HlDependency,
 } satisfies Record<string, ComponentType>;
 
 export type DiagramName = keyof typeof diagrams;

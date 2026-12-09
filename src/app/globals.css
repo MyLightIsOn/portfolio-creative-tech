@@ -1176,7 +1176,7 @@ ul {
   list-style: none;
 }
 
-.paper .dg-triad li {
+.paper .dg-triad ol li {
   position: relative;
   margin: 0;
   padding: 30px 22px 20px 0;
@@ -1235,7 +1235,7 @@ ul {
   color: var(--muted);
 }
 
-.paper .dg-spread {
+.paper .dg .dg-spread {
   margin: 22px 0 0;
   padding: 12px 16px;
   background: color-mix(in oklab, var(--warm) 8%, transparent);
@@ -1370,7 +1370,7 @@ ul {
   }
 
   /* Stacked, the rail runs down the left instead of along the top. */
-  .paper .dg-triad li {
+  .paper .dg-triad ol li {
     padding: 0 0 24px 24px;
     border-top: 0;
     border-left: 1px solid #2f3852;
@@ -1385,7 +1385,7 @@ ul {
     border-image: linear-gradient(180deg, #2f3852, var(--warm)) 1;
   }
 
-  .paper .dg-spread {
+  .paper .dg .dg-spread {
     margin-top: 0;
     text-align: left;
   }
@@ -1985,4 +1985,141 @@ ul {
   display: flex;
   padding: 0;
   border: 0;
+}
+
+/* ---------- Diagrams: human in the loop ---------- */
+
+.dg-stats.ruled {
+  margin-top: 6px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+
+.paper .dg-triad .dg-over {
+  margin-bottom: 26px;
+}
+
+/* A row of dots for a small count */
+
+.dg .pips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 18px;
+  margin-top: 16px;
+  padding: 14px 18px;
+  background: #0d1120;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  font-size: 13.5px;
+}
+
+.dg .pips div {
+  display: flex;
+  gap: 5px;
+}
+
+.dg .pips i {
+  width: 11px;
+  height: 11px;
+  border: 1px solid color-mix(in oklab, var(--warm) 70%, transparent);
+  border-radius: 50%;
+}
+
+.dg .pips .hit {
+  background: var(--tint);
+  border-color: transparent;
+}
+
+.dg .pips b {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+/* Two opposite effects */
+
+.dg-conf .pair section {
+  gap: 10px;
+  align-items: center;
+  padding: 24px 18px;
+  text-align: center;
+}
+
+.paper .dg-conf .if {
+  color: var(--soft);
+  font: italic 18px/1.3 var(--serif);
+}
+
+.paper .dg-conf .then {
+  color: var(--c);
+  font: 500 26px/1.15 var(--serif);
+  text-wrap: balance;
+}
+
+.dg-conf .then span {
+  display: block;
+  margin-bottom: 4px;
+  font: 400 22px/1 var(--sans);
+}
+
+/* What an interface trains */
+
+.dg-regime .head,
+.paper .dg-regime ol li {
+  display: grid;
+  grid-template-columns: 1fr 0.8fr 1.25fr;
+  gap: 8px 22px;
+}
+
+.dg-regime .head {
+  padding-bottom: 10px;
+  color: var(--muted);
+  font: 10.5px/1.4 var(--mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.paper .dg-regime ol li {
+  align-items: start;
+  padding: 16px 0;
+  border-top: 1px solid var(--line);
+}
+
+.paper .dg-regime .tool {
+  color: var(--ink);
+  font: 19px/1.25 var(--serif);
+  text-wrap: balance;
+}
+
+.paper .dg-regime .trains {
+  color: var(--warm);
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.paper .dg-regime .instead {
+  padding-left: 14px;
+  border-left: 2px solid var(--tint);
+  color: var(--soft);
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+@media (max-width: 720px) {
+  .dg-regime .head {
+    display: none;
+  }
+
+  .paper .dg-regime ol li {
+    grid-template-columns: 1fr;
+  }
+
+  .paper .dg-regime .trains::before {
+    content: "Trains: ";
+    color: var(--muted);
+  }
+
+  .paper .dg-conf .then {
+    font-size: 22px;
+  }
 }
