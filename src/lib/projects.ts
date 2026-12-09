@@ -22,6 +22,15 @@ export const projects: Project[] = [
     summary: "Most AI products are designed to maximize user confidence, but the research on automation trust says that is the wrong goal. Trust that outruns a system's actual capabilities does not last.",
   },
   {
+    id: "tt-auditor",
+    title: "Can a machine apply a structured conformance method? Notes from training AI on Trusted Tester",
+    tint: "#ffb680",
+    kind: "paper",
+    repos: [],
+    summary:
+      "The DHS Trusted Tester method was designed for people. When you replace the person with an AI, the procedure survives, but the judgment does not transfer. What breaks, and where, turns out to be more instructive than what works.",
+  },
+  {
     id: "accessible-design-systems",
     title: "For Accessibility, Design Systems Are a Problem.",
     tint: "#f5e08f",
