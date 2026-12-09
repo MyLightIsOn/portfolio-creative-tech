@@ -1,5 +1,6 @@
 import Image from "next/image";
 import type { Block } from "@/lib/types";
+import { diagrams, type DiagramName } from "./diagrams";
 import { RichText } from "./RichText";
 
 export function PaperBody({ blocks }: { blocks: Block[] }) {
@@ -46,6 +47,18 @@ export function PaperBody({ blocks }: { blocks: Block[] }) {
                 </figcaption>
               </figure>
             );
+          case "diagram": {
+            const Diagram = diagrams[block.name as DiagramName];
+            if (!Diagram) return null;
+            return (
+              <figure key={i} className="diagram">
+                <Diagram />
+                <figcaption>
+                  <RichText text={block.caption} />
+                </figcaption>
+              </figure>
+            );
+          }
         }
       })}
     </div>

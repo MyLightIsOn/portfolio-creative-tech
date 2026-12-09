@@ -24,7 +24,7 @@ const WORDS_PER_MINUTE = 230;
 /** Reading time for the prose only: references and captions are not read start to finish. */
 function minutesToRead(blocks: Block[]): number {
   const words = blocks
-    .flatMap((block) => (block.type === "ol" ? block.items : block.type === "figure" || block.type === "ref" ? [] : [block.text]))
+    .flatMap((block) => (block.type === "ol" ? block.items : block.type === "p" || block.type === "h2" || block.type === "quote" ? [block.text] : []))
     .join(" ")
     .split(/\s+/).length;
   return Math.max(1, Math.round(words / WORDS_PER_MINUTE));

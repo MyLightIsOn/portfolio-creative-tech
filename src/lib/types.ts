@@ -27,7 +27,9 @@ export type Dataset = { generatedAt: string; repos: Repo[]; commits: Commit[] };
 export type Block =
   | { type: "h2" | "p" | "ref" | "quote"; text: string }
   | { type: "ol"; items: string[] }
-  | { type: "figure"; src: string; alt: string; width: number; height: number; caption: string };
+  | { type: "figure"; src: string; alt: string; width: number; height: number; caption: string }
+  /** A diagram drawn in code, by its name in `src/components/diagrams`. It carries its own text alternative. */
+  | { type: "diagram"; name: string; caption: string };
 
 export type ProjectKind = "github" | "paper" | "capstone";
 

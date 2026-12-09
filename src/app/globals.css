@@ -984,3 +984,414 @@ ul {
     translate: none;
   }
 }
+
+/* ---------- Diagrams drawn in code ---------- */
+
+.dg {
+  --warm: #ff9fb2;
+  --cool: #8fb8ff;
+  padding: 26px 28px 24px;
+  background: linear-gradient(180deg, #0b0e19, #080a13);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  color: var(--soft);
+  font: 14px/1.5 var(--sans);
+}
+
+.dg .warm {
+  --c: var(--warm);
+}
+
+.dg .cool {
+  --c: var(--cool);
+}
+
+.dg .gold {
+  --c: var(--gold);
+}
+
+.dg-axis,
+.dg-label,
+.dg-pill,
+.dg-legend,
+.dg-over,
+.dg .tag,
+.dg dt,
+.dg .fails span {
+  font: 10.5px/1.4 var(--mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.dg-axis {
+  margin: 0;
+  color: var(--muted);
+}
+
+.dg-axis.y {
+  margin-bottom: 10px;
+}
+
+.dg-axis.x {
+  margin-top: 10px;
+  text-align: right;
+}
+
+.dg-plot {
+  position: relative;
+  aspect-ratio: 16 / 8;
+  border-left: 1px solid #2f3852;
+  border-bottom: 1px solid #2f3852;
+}
+
+.dg-plot svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.dg-plot svg * {
+  vector-effect: non-scaling-stroke;
+  fill: none;
+}
+
+.dg-plot .warm-fill {
+  fill: color-mix(in oklab, var(--warm) 17%, transparent);
+}
+
+.dg-plot .cool-fill {
+  fill: color-mix(in oklab, var(--cool) 13%, transparent);
+}
+
+.dg-plot .target,
+.dg-plot .capability {
+  stroke: var(--gold);
+  stroke-width: 1.25;
+  stroke-dasharray: 5 5;
+}
+
+.dg-plot .trust {
+  stroke: var(--ink);
+  stroke-width: 2.25;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.dg-label,
+.dg-dot,
+.dg-zone,
+.dg-pill {
+  position: absolute;
+}
+
+.dg-label {
+  color: var(--c, var(--soft));
+  white-space: nowrap;
+}
+
+.dg-label.end,
+.dg-zone.end {
+  translate: -100% 0;
+  text-align: right;
+}
+
+.dg-zone.end {
+  translate: -100% -100%;
+}
+
+.dg-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--c, var(--ink));
+  box-shadow: 0 0 0 4px #080a13, 0 0 14px var(--c, var(--ink));
+  translate: -50% -50%;
+}
+
+.dg-zone {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 36%;
+}
+
+.dg-zone strong {
+  color: var(--c);
+  font: 500 26px/1.1 var(--serif);
+}
+
+.dg-zone span {
+  font-size: 13.5px;
+  line-height: 1.4;
+  text-wrap: balance;
+}
+
+.dg-pill {
+  padding: 6px 12px;
+  background: #080a13;
+  border: 1px solid var(--gold);
+  border-radius: 999px;
+  color: var(--gold);
+  white-space: nowrap;
+  translate: -50% -50%;
+}
+
+.dg-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 22px;
+  margin-top: 18px;
+  padding: 16px 0 0;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+}
+
+.paper .dg-legend li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+}
+
+.dg-legend li::before {
+  content: "";
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  background: color-mix(in oklab, var(--c) 45%, transparent);
+  border: 1px solid var(--c);
+}
+
+/* Three components */
+
+.dg-triad ol {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.paper .dg-triad li {
+  position: relative;
+  margin: 0;
+  padding: 30px 22px 20px 0;
+  border-top: 1px solid #2f3852;
+}
+
+.dg-triad li::before {
+  content: "";
+  position: absolute;
+  top: -5px;
+  left: 0;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--ink);
+  box-shadow: 0 0 0 4px #0b0e19;
+}
+
+.dg-triad li.origin {
+  border-image: linear-gradient(90deg, #2f3852, var(--warm)) 1;
+}
+
+.dg-triad li.origin::before {
+  background: var(--warm);
+  box-shadow: 0 0 0 4px #0b0e19, 0 0 16px var(--warm);
+}
+
+.dg-triad h3 {
+  color: var(--ink);
+  font: 500 26px/1.1 var(--serif);
+}
+
+.dg-triad li.origin h3 {
+  color: var(--warm);
+}
+
+.paper .dg-triad p {
+  margin: 0;
+}
+
+.paper .dg-triad .asks {
+  margin-top: 8px;
+  color: var(--soft);
+  font: italic 17px/1.35 var(--serif);
+}
+
+.paper .dg-triad .fails {
+  margin-top: 16px;
+  font-size: 13.5px;
+  line-height: 1.45;
+}
+
+.dg .fails span {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--muted);
+}
+
+.paper .dg-spread {
+  margin: 22px 0 0;
+  padding: 12px 16px;
+  background: color-mix(in oklab, var(--warm) 8%, transparent);
+  border-radius: 8px;
+  color: var(--ink);
+  font-size: 13.5px;
+  text-align: right;
+}
+
+.dg-spread span {
+  margin-right: 6px;
+  color: var(--warm);
+}
+
+/* Two outputs */
+
+.paper .dg-over {
+  margin: 0 0 18px;
+  color: var(--muted);
+  text-align: center;
+}
+
+.dg-outputs .pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.dg-outputs section {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 18px;
+  background: #0d1120;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+.dg-outputs header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.dg-outputs h3 {
+  color: var(--ink);
+  font: 500 22px/1.15 var(--serif);
+}
+
+.dg .tag {
+  padding: 3px 9px;
+  border: 1px solid color-mix(in oklab, var(--c) 55%, transparent);
+  border-radius: 999px;
+  color: var(--c);
+}
+
+/* Both samples share one frame on purpose: the point is that they look alike. */
+.dg .sample {
+  flex: 1;
+  min-height: 118px;
+  padding: 14px;
+  background: #070910;
+  border: 1px solid #232a3f;
+  border-radius: 8px;
+  color: var(--ink);
+}
+
+.dg .sample.log {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font: 12.5px/1.5 var(--mono);
+}
+
+.dg .sample.log span + span {
+  color: var(--muted);
+}
+
+.dg .sample.log b {
+  margin-top: 6px;
+  font-weight: 600;
+}
+
+.dg .sample.prose {
+  font: 15.5px/1.5 var(--serif);
+}
+
+.dg dl {
+  display: grid;
+  gap: 2px;
+}
+
+.dg dt {
+  color: var(--muted);
+}
+
+.dg dd {
+  margin-bottom: 8px;
+  color: var(--soft);
+}
+
+.dg dd:last-child {
+  margin-bottom: 0;
+}
+
+@media (max-width: 720px) {
+  .dg {
+    padding: 18px 16px;
+  }
+
+  .dg-plot {
+    aspect-ratio: 1 / 0.95;
+  }
+
+  .dg-zone {
+    width: 56%;
+  }
+
+  .dg-zone strong {
+    font-size: 22px;
+  }
+
+  .dg-zone span {
+    font-size: 12.5px;
+  }
+
+  .dg-triad ol,
+  .dg-outputs .pair {
+    grid-template-columns: 1fr;
+  }
+
+  /* Stacked, the rail runs down the left instead of along the top. */
+  .paper .dg-triad li {
+    padding: 0 0 24px 24px;
+    border-top: 0;
+    border-left: 1px solid #2f3852;
+  }
+
+  .dg-triad li::before {
+    top: 8px;
+    left: -5px;
+  }
+
+  .dg-triad li.origin {
+    border-image: linear-gradient(180deg, #2f3852, var(--warm)) 1;
+  }
+
+  .paper .dg-spread {
+    margin-top: 0;
+    text-align: left;
+  }
+
+  .dg-spread span {
+    display: inline-block;
+    rotate: 90deg;
+  }
+}
