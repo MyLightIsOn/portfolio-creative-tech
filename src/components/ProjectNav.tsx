@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import { galaxyProjects, writing } from "@/lib/projects";
 import type { Project } from "@/lib/types";
 import { site } from "@/lib/site";
@@ -12,15 +12,21 @@ type Props = {
   onOpen: (id: string) => void;
 };
 
+const groups = [
+  { id: "projects", heading: "Projects", items: galaxyProjects },
+  { id: "writing", heading: "Writing", items: writing },
+].filter((group) => group.items.length > 0);
+
 export function ProjectNav({ active, onActive, onOpen }: Props) {
   // What the tap started from: focus fires before click and would hide it.
   const tap = useRef<{ touch: boolean; wasActive: boolean }>({ touch: false, wasActive: false });
+  // Small screens show one group at a time; wide ones ignore this and show both.
+  const [tab, setTab] = useState(groups[0]?.id);
 
   // A render helper, not a component: a component defined here would remount (and drop focus) every render.
-  function renderList(heading: string, items: Project[]) {
-    if (items.length === 0) return null;
+  function renderList(id: string, heading: string, items: Project[]) {
     return (
-      <>
+      <div key={id} className={`group ${id}`}>
         <h2>{heading}</h2>
         <ul aria-label={heading} onPointerLeave={(e) => e.pointerType === "mouse" && onActive(null)}>
           {items.map((project) => (
@@ -40,7 +46,8 @@ export function ProjectNav({ active, onActive, onOpen }: Props) {
                   tap.current = { touch: false, wasActive: false };
                   if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
                   e.preventDefault();
-                  if (touch && !wasActive) onActive(project.id);
+                  // Only projects with stars have something to show on the first tap.
+                  if (touch && !wasActive && project.kind === "github") onActive(project.id);
                   else onOpen(project.id);
                 }}
               >
@@ -49,7 +56,7 @@ export function ProjectNav({ active, onActive, onOpen }: Props) {
             </li>
           ))}
         </ul>
-      </>
+      </div>
     );
   }
 
@@ -57,14 +64,20 @@ export function ProjectNav({ active, onActive, onOpen }: Props) {
     <>
       <header className="who">
         <h1>{site.name}</h1>
-        <p>{site.role}</p>
+        <p className="role">{site.role}</p>
         <p className="tagline">{site.tagline}</p>
       </header>
-      <div className="side">
-        <nav aria-label="Projects">
-          {renderList("Projects", galaxyProjects)}
-          {renderList("Writing", writing)}
-        </nav>
+      <div className="side" data-tab={tab}>
+        {groups.length > 1 && (
+          <div className="tabs" role="group" aria-label="Show">
+            {groups.map((group) => (
+              <button key={group.id} type="button" aria-pressed={tab === group.id} onClick={() => setTab(group.id)}>
+                {group.heading}
+              </button>
+            ))}
+          </div>
+        )}
+        <nav aria-label="Projects">{groups.map((group) => renderList(group.id, group.heading, group.items))}</nav>
         <ul className="links">
           {site.links.map((link) => (
             <li key={link.label}>

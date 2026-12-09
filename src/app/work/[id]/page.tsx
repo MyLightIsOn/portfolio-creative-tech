@@ -6,8 +6,9 @@ import { body as trustBody } from "@/content/trust-as-resource";
 import { body as designSystemsBody } from "@/content/accessible-design-systems";
 import { body as loopBody } from "@/content/human-in-the-loop";
 import { body as ttBody } from "@/content/tt-auditor";
-import { projects } from "@/lib/projects";
-import type { Block } from "@/lib/types";
+import { galaxyProjects, projects, writing } from "@/lib/projects";
+import { site } from "@/lib/site";
+import type { Block, ProjectKind } from "@/lib/types";
 
 /** Full text for projects that have it. Kept out of projects.ts so the home page does not ship it. */
 const bodies: Record<string, Block[]> = {
@@ -16,6 +17,18 @@ const bodies: Record<string, Block[]> = {
   "accessible-design-systems": designSystemsBody,
   "human-in-the-loop": loopBody,
 };
+
+const KIND: Record<ProjectKind, string> = { github: "Project", paper: "Paper", capstone: "Capstone" };
+const WORDS_PER_MINUTE = 230;
+
+/** Reading time for the prose only: references and captions are not read start to finish. */
+function minutesToRead(blocks: Block[]): number {
+  const words = blocks
+    .flatMap((block) => (block.type === "ol" ? block.items : block.type === "figure" || block.type === "ref" ? [] : [block.text]))
+    .join(" ")
+    .split(/\s+/).length;
+  return Math.max(1, Math.round(words / WORDS_PER_MINUTE));
+}
 
 type Props = { params: Promise<{ id: string }> };
 
@@ -27,7 +40,8 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { id } = await params;
-  return { title: projects.find((p) => p.id === id)?.title };
+  const project = projects.find((p) => p.id === id);
+  return { title: project?.title, description: project?.summary };
 }
 
 export default async function CaseStudy({ params }: Props) {
@@ -35,23 +49,67 @@ export default async function CaseStudy({ params }: Props) {
   const project = projects.find((p) => p.id === id);
   if (!project) notFound();
 
+  const body = bodies[project.id];
+  // Keep readers inside the same shelf: papers lead to papers, projects to projects.
+  const shelf = project.kind === "github" ? galaxyProjects : writing;
+  const next = shelf[(shelf.indexOf(project) + 1) % shelf.length];
+
   return (
-    <main className="case">
-      <Link href="/">← Back to the galaxy</Link>
-      <h1 style={{ color: project.tint }}>{project.title}</h1>
-      {project.summary && <p className="summary">{project.summary}</p>}
-      {project.links && project.links.length > 0 && (
-        <ul className="project-links">
-          {project.links.map((link) => (
-            <li key={link.label}>
-              <a href={link.href} style={{ color: project.tint }}>
-                {link.label} ↗
-              </a>
-            </li>
-          ))}
-        </ul>
-      )}
-      {bodies[project.id] ? <PaperBody blocks={bodies[project.id]} /> : <p>Case study coming soon.</p>}
+    <main className="case" style={{ "--tint": project.tint } as React.CSSProperties}>
+      <div className="reading-progress" aria-hidden="true" />
+      <div className="case-bar">
+        <Link href="/" className="back">
+          <span aria-hidden="true">←</span> Back to the galaxy
+        </Link>
+        <span className="case-owner">{site.name}</span>
+      </div>
+
+      <article className="case-col">
+        <header className="case-head">
+          <p className="kicker">
+            <span>{KIND[project.kind]}</span>
+            {body && <span>{minutesToRead(body)} min read</span>}
+          </p>
+          <h1>{project.title}</h1>
+          {project.summary && <p className="summary">{project.summary}</p>}
+          {project.links && project.links.length > 0 && (
+            <ul className="project-links">
+              {project.links.map((link) => (
+                <li key={link.label}>
+                  <a href={link.href}>
+                    {link.label} <span aria-hidden="true">↗</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          )}
+        </header>
+        {body ? <PaperBody blocks={body} /> : <p className="soon">Case study coming soon.</p>}
+      </article>
+
+      <footer className="case-foot case-col">
+        {next && next !== project && (
+          <Link href={`/work/${next.id}`} className="next" style={{ "--tint": next.tint } as React.CSSProperties}>
+            <span className="next-label">Next {KIND[next.kind].toLowerCase()}</span>
+            <span className="next-title">{next.title}</span>
+            <span className="next-arrow" aria-hidden="true">
+              →
+            </span>
+          </Link>
+        )}
+        <div className="foot-row">
+          <Link href="/" className="back">
+            <span aria-hidden="true">←</span> Back to the galaxy
+          </Link>
+          <ul className="links">
+            {site.links.map((link) => (
+              <li key={link.label}>
+                <a href={link.href}>{link.label}</a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </footer>
     </main>
   );
 }

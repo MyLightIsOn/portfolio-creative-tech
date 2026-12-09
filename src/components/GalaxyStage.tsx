@@ -169,6 +169,11 @@ export function GalaxyStage({ data }: { data: Dataset | null }) {
           </ul>
         </details>
       )}
+      {!intro && !still && stars.length > 0 && (
+        <p className="hint" aria-hidden="true">
+          Each star is a commit. Hover one.
+        </p>
+      )}
       {intro && stars.length > 0 && (
         <>
           <div className="intro">

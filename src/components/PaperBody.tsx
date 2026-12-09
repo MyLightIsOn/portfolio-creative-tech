@@ -39,8 +39,8 @@ export function PaperBody({ blocks }: { blocks: Block[] }) {
             );
           case "figure":
             return (
-              <figure key={i}>
-                <Image src={block.src} alt={block.alt} width={block.width} height={block.height} sizes="(max-width: 760px) 100vw, 720px" />
+              <figure key={i} className={block.height > block.width ? "tall" : undefined}>
+                <Image src={block.src} alt={block.alt} width={block.width} height={block.height} sizes="(max-width: 920px) 100vw, 880px" />
                 <figcaption>
                   <RichText text={block.caption} />
                 </figcaption>
