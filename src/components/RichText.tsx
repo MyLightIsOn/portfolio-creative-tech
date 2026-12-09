@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Fragment } from "react";
 
 const INLINE = /(\*[^*]+\*|\[[^\]]+\]\([^)]+\))/g;
@@ -8,6 +9,7 @@ export function RichText({ text }: { text: string }) {
     <>
       {text.split(INLINE).map((part, i) => {
         const link = /^\[([^\]]+)\]\(([^)]+)\)$/.exec(part);
+        if (link && link[2].startsWith("/")) return <Link key={i} href={link[2]}>{link[1]}</Link>;
         if (link) {
           return (
             <a key={i} href={link[2]} target="_blank" rel="noreferrer">

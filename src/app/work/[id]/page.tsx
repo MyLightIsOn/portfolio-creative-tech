@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { PaperBody } from "@/components/PaperBody";
 import { body as trustBody } from "@/content/trust-as-resource";
 import { body as designSystemsBody } from "@/content/accessible-design-systems";
+import { body as loopBody } from "@/content/human-in-the-loop";
 import { projects } from "@/lib/projects";
 import type { Block } from "@/lib/types";
 
@@ -11,6 +12,7 @@ import type { Block } from "@/lib/types";
 const bodies: Record<string, Block[]> = {
   "trust-as-resource": trustBody,
   "accessible-design-systems": designSystemsBody,
+  "human-in-the-loop": loopBody,
 };
 
 type Props = { params: Promise<{ id: string }> };

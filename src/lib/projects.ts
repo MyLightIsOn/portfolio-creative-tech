@@ -30,6 +30,15 @@ export const projects: Project[] = [
     summary:
       "Most design systems treat accessibility as something you can measure on the visual surface, a contrast ratio here, a labeled component there. The failures that keep the web inaccessible live in the interaction layer those systems never specify.",
   },
+  {
+    id: "human-in-the-loop",
+    title: "Human in the Loop, Expert Out of Practice",
+    tint: "#b7f08f",
+    kind: "paper",
+    repos: [],
+    summary:
+      "Every serious AI deployment ends with the same safety clause: a human reviews the output. That clause assumes the reviewer's expertise is a fixed quantity. Forty years of automation research, and now the first clinical evidence, say it is not.",
+  },
   // Placeholder: replace the title, summary and links.
   {
     id: "ai-capstone",
