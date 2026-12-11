@@ -337,21 +337,6 @@ ul {
   color: var(--soft);
 }
 
-.about li {
-  display: flex;
-  flex-wrap: wrap;
-  margin: 0 6px;
-  padding: 7px 0;
-  border-top: 1px solid var(--line);
-  font: 11.5px/1.5 var(--mono);
-}
-
-.about li strong {
-  flex: 0 0 100%;
-  color: var(--ink);
-  font-weight: 500;
-}
-
 .hint {
   right: 32px;
   bottom: 28px;

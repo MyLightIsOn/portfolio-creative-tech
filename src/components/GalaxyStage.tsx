@@ -2,7 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { commitCount, formatDay, lastCommitLabel, summaryText } from "@/lib/format";
+import { formatDay, lastCommitLabel, summaryText } from "@/lib/format";
 import { layoutStars, timeAt } from "@/lib/layout";
 import { pickNearest } from "@/lib/pick";
 import { galaxyProjects } from "@/lib/projects";
@@ -130,7 +130,6 @@ export function GalaxyStage({ data }: { data: Dataset | null }) {
     router.push(href);
   }
 
-  const repos = data ? [...data.repos].sort((a, b) => b.total - a.total) : [];
   const hovered = hover && data ? stars[hover.index] : null;
 
   return (
@@ -160,13 +159,12 @@ export function GalaxyStage({ data }: { data: Dataset | null }) {
         <details className="about">
           <summary>About this galaxy</summary>
           <p>{summaryText(data)}</p>
-          <ul>
-            {repos.map((repo) => (
-              <li key={`${repo.owner}/${repo.name}`}>
-                <strong>{repo.name}</strong> {repo.languages.join(", ")} · {commitCount(repo.total)}
-              </li>
-            ))}
-          </ul>
+          <p>
+            Every star is a commit I made on GitHub. The oldest sit at the center, and newer work spirals out toward the
+            edge.
+          </p>
+          <p>Hover or tap a star to see its project and date. Point to a project under Code to light up all of its stars.</p>
+          <p>It refreshes from GitHub on its own, so the galaxy grows as I work.</p>
         </details>
       )}
       {!intro && !still && stars.length > 0 && (
