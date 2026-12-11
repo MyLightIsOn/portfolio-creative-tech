@@ -24,14 +24,20 @@ export function ProjectNav({ active, onActive, onOpen }: Props) {
   const tap = useRef<{ touch: boolean; wasActive: boolean }>({ touch: false, wasActive: false });
   // Small screens show one group at a time; wide ones ignore this and show them all.
   const [tab, setTab] = useState(groups[0].id);
+  // Wide screens show every heading, with one section open at a time. Small screens ignore this.
+  const [open, setOpen] = useState<string | null>(groups[0].id);
 
   // A render helper, not a component: a component defined here would remount (and drop focus) every render.
   function renderList(id: string, heading: string, items: Project[]) {
     return (
-      <div key={id} className={`group ${id}`}>
-        <h2>{heading}</h2>
+      <div key={id} className={`group ${id}${open === id ? " open" : ""}`}>
+        <h2>
+          <button type="button" aria-expanded={open === id} aria-controls={`menu-${id}`} onClick={() => setOpen(open === id ? null : id)}>
+            {heading}
+          </button>
+        </h2>
         {items.length === 0 && <p className="empty">Coming soon</p>}
-        <ul aria-label={heading} onPointerLeave={(e) => e.pointerType === "mouse" && onActive(null)}>
+        <ul id={`menu-${id}`} aria-label={heading} onPointerLeave={(e) => e.pointerType === "mouse" && onActive(null)}>
           {items.map((project) => (
             <li key={project.id}>
               <Link
