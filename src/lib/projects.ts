@@ -8,10 +8,58 @@ export const projects: Project[] = [
     tint: "#8fb8ff",
     kind: "github",
     repos: ["MyLightIsOn/a11y-logger-cloud", "MyLightIsOn/a11y-logger-v4", "MyLightIsOn/a11y-logger-web"],
+    summary:
+      "An AI-assisted tool for logging accessibility issues and turning them into reports people can act on. It started as an MVP, was tested with 18 accessibility professionals, and is now being rebuilt as Axis.",
+    links: [{ label: "MVP on GitHub", href: "https://github.com/MyLightIsOn/a11y-logger" }],
   },
   { id: "panoply-english", title: "panoply-english", tint: "#ffc38f", kind: "github", repos: ["MyLightIsOn/panoply-english"] },
   { id: "practice-chinese", title: "practice-chinese", tint: "#9fe6c0", kind: "github", repos: ["MyLightIsOn/practice-chinese"] },
   { id: "cookie-dough", title: "cookie-dough", tint: "#d3a8ff", kind: "github", repos: ["MyLightIsOn/cookie-dough"] },
+
+  {
+    id: "jewelry-app",
+    title: "Jewelry Retail Application",
+    tint: "#f0b6e8",
+    kind: "design",
+    repos: [],
+    summary:
+      "Contract work for a jewelry consulting company: building a design team from scratch, researching in Hong Kong, and designing an admin portal and storefront for its sales consultants.",
+  },
+
+  {
+    id: "mandarin-app",
+    title: "Mandarin Learning App",
+    tint: "#ff9a8a",
+    kind: "design",
+    repos: [],
+    summary:
+      "A Chinese dictionary and AI exercise generator for Mandarin learners, designed around the problems I ran into in five years of studying with other apps.",
+    links: [
+      { label: "Proof of concept on GitHub", href: "https://github.com/MyLightIsOn/practice-chinese-poc" },
+      { label: "API on GitHub", href: "https://github.com/MyLightIsOn/practice-chinese-fastapi" },
+    ],
+  },
+
+  {
+    id: "a11y-governance",
+    title: "Accessibility Governance",
+    tint: "#a9b4ff",
+    kind: "research",
+    repos: [],
+    summary:
+      "A way to make accessibility approachable for product teams: six core heuristics that can be introduced gradually, used for quick reviews and carried into design handoffs.",
+  },
+
+  {
+    id: "ai-policy-brief",
+    title: "Indiana DOE AI Policy Brief",
+    tint: "#7fd6c2",
+    kind: "research",
+    repos: [],
+    summary:
+      "A policy brief I wrote and designed for my master's coursework on bringing AI into Indiana's K-12 schools: the benefits, the risks around ethics, privacy and teacher training, and two recommendations.",
+    links: [{ label: "Download the PDF (1.8 MB)", href: "/work/ai-policy-brief/indiana-ai-policy-brief.pdf" }],
+  },
 
   {
     id: "trust-as-resource",
@@ -66,5 +114,10 @@ export const projects: Project[] = [
 /** Only these have commits, so only these appear in the galaxy. */
 export const galaxyProjects = projects.filter((p) => p.kind === "github");
 
-/** Papers and the capstone, shown in their own group. */
-export const writing = projects.filter((p) => p.kind !== "github");
+/** Product design case studies: no repos, so no stars. */
+export const productDesign = projects.filter((p) => p.kind === "design");
+
+/** Research and strategy work, including the capstone. */
+export const research = projects.filter((p) => p.kind === "research" || p.kind === "capstone");
+
+export const writing = projects.filter((p) => p.kind === "paper");

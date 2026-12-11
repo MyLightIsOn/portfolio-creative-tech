@@ -6,25 +6,35 @@ import { body as trustBody } from "@/content/trust-as-resource";
 import { body as designSystemsBody } from "@/content/accessible-design-systems";
 import { body as loopBody } from "@/content/human-in-the-loop";
 import { body as ttBody } from "@/content/tt-auditor";
-import { galaxyProjects, projects, writing } from "@/lib/projects";
+import { body as loggerBody } from "@/content/a11y-logger";
+import { body as jewelryBody } from "@/content/jewelry-app";
+import { body as mandarinBody } from "@/content/mandarin-app";
+import { body as governanceBody } from "@/content/a11y-governance";
+import { body as policyBody } from "@/content/ai-policy-brief";
+import { galaxyProjects, productDesign, projects, research, writing } from "@/lib/projects";
 import { site } from "@/lib/site";
 import type { Block, ProjectKind } from "@/lib/types";
 
 /** Full text for projects that have it. Kept out of projects.ts so the home page does not ship it. */
 const bodies: Record<string, Block[]> = {
+  "a11y-logger": loggerBody,
+  "jewelry-app": jewelryBody,
+  "mandarin-app": mandarinBody,
+  "a11y-governance": governanceBody,
+  "ai-policy-brief": policyBody,
   "trust-as-resource": trustBody,
   "tt-auditor": ttBody,
   "accessible-design-systems": designSystemsBody,
   "human-in-the-loop": loopBody,
 };
 
-const KIND: Record<ProjectKind, string> = { github: "Project", paper: "Paper", capstone: "Capstone" };
+const KIND: Record<ProjectKind, string> = { github: "Project", design: "Case study", research: "Case study", paper: "Paper", capstone: "Capstone" };
 const WORDS_PER_MINUTE = 230;
 
 /** Reading time for the prose only: references and captions are not read start to finish. */
 function minutesToRead(blocks: Block[]): number {
   const words = blocks
-    .flatMap((block) => (block.type === "ol" ? block.items : block.type === "p" || block.type === "h2" || block.type === "quote" ? [block.text] : []))
+    .flatMap((block) => (block.type === "ol" || block.type === "ul" ? block.items : block.type === "p" || block.type === "h2" || block.type === "h3" || block.type === "quote" ? [block.text] : []))
     .join(" ")
     .split(/\s+/).length;
   return Math.max(1, Math.round(words / WORDS_PER_MINUTE));
@@ -51,7 +61,7 @@ export default async function CaseStudy({ params }: Props) {
 
   const body = bodies[project.id];
   // Keep readers inside the same shelf: papers lead to papers, projects to projects.
-  const shelf = project.kind === "github" ? galaxyProjects : writing;
+  const shelf = [galaxyProjects, productDesign, research, writing].find((list) => list.includes(project))!;
   const next = shelf[(shelf.indexOf(project) + 1) % shelf.length];
 
   return (

@@ -25,17 +25,18 @@ export type Dataset = { generatedAt: string; repos: Repo[]; commits: Commit[] };
 
 /** Long-form content for a project page, set in `src/content`. Text takes *italic* and [text](url) markup. */
 export type Block =
-  | { type: "h2" | "p" | "ref" | "quote"; text: string }
-  | { type: "ol"; items: string[] }
-  | { type: "figure"; src: string; alt: string; width: number; height: number; caption: string }
+  | { type: "h2" | "h3" | "p" | "ref" | "quote"; text: string }
+  | { type: "ol" | "ul"; items: string[] }
+  /** Portrait images are shown narrow unless `full` is set, for ones with small text. */
+  | { type: "figure"; src: string; alt: string; width: number; height: number; caption: string; full?: boolean }
   /** A diagram drawn in code, by its name in `src/components/diagrams`. It carries its own text alternative. */
   | { type: "diagram"; name: string; caption: string };
 
-export type ProjectKind = "github" | "paper" | "capstone";
+export type ProjectKind = "github" | "design" | "research" | "paper" | "capstone";
 
 /**
- * GitHub projects own repos, and their commits become stars. Papers and the capstone
- * have no repos (so no stars) and link out to wherever they are published instead.
+ * GitHub projects own repos, and their commits become stars. Everything else has no repos,
+ * so no stars.
  */
 export type Project = {
   id: string;
