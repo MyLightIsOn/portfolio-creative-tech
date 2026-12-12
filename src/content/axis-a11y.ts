@@ -5,7 +5,7 @@ const IMG = "/work/axis-a11y";
 /** Inline markup: *italic* and [text](url). The intro lives in `projects.ts` as the summary. */
 export const body: Block[] = [
   { type: "h2", text: "Background" },
-  { type: "p", text: "I spent much of my design and product career in inclusive design and development. Starting inclusive design programs at four companies, often as the only accessibility person there. A large share of that job is paperwork: logging issues for product teams, writing reports for executives, and producing the conformance documents that customers and procurement ask for." },
+  { type: "p", text: "I spent much of my design and product career in inclusive design and development, starting inclusive design programs at four companies, often as the only accessibility person there. A large share of that job is paperwork: logging issues for product teams, writing reports for executives, and producing the conformance documents that customers and procurement ask for." },
   { type: "p", text: "In late 2024 I had a hunch about that paperwork. Logging an accessibility issue well is slow. You describe the problem, work out which WCAG criteria it fails, judge the severity, and write it so an engineer can act on it. Most people do this in spreadsheets. I thought software could take most of that work away." },
   { type: "p", text: "This page covers what happened over the next two years: one small experiment, two products, a research paper, and a restart. Axis is the current version, and the last third of this page is about how I am building it." },
 
