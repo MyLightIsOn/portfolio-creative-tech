@@ -232,11 +232,7 @@ ul {
   box-shadow: 0 0 12px var(--tint);
 }
 
-.group.code a {
-  font: 13.5px/1.4 var(--mono);
-}
-
-.group.design a,
+.group.projects a,
 .group.research a,
 .group.writing a {
   font: 17px/1.28 var(--serif);
@@ -505,7 +501,7 @@ ul {
     width: 250px;
   }
 
-  .group.design a,
+  .group.projects a,
   .group.research a,
   .group.writing a {
     font-size: 15.5px;
@@ -606,8 +602,7 @@ ul {
   }
 
   .side nav h2,
-  .side[data-tab="code"] .group:not(.code),
-  .side[data-tab="design"] .group:not(.design),
+  .side[data-tab="projects"] .group:not(.projects),
   .side[data-tab="research"] .group:not(.research),
   .side[data-tab="writing"] .group:not(.writing) {
     display: none;
@@ -618,12 +613,6 @@ ul {
     margin-top: 6px;
     overflow-y: auto;
     overscroll-behavior: contain;
-  }
-
-  .group.code ul {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    column-gap: 12px;
   }
 
   .side nav a {
@@ -639,13 +628,13 @@ ul {
     translate: none;
   }
 
-  .group.design li + li,
+  .group.projects li + li,
   .group.research li + li,
   .group.writing li + li {
     border-top: 1px solid #1c223380;
   }
 
-  .group.design a,
+  .group.projects a,
   .group.research a,
   .group.writing a {
     font-size: 16px;

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRef, useState } from "react";
-import { galaxyProjects, productDesign, research, writing } from "@/lib/projects";
+import { featuredProjects, research, writing } from "@/lib/projects";
 import type { Project } from "@/lib/types";
 import { site } from "@/lib/site";
 
@@ -13,8 +13,7 @@ type Props = {
 };
 
 const groups = [
-  { id: "code", heading: "Code", items: galaxyProjects },
-  { id: "design", heading: "Product Design", items: productDesign },
+  { id: "projects", heading: "Projects", items: featuredProjects },
   { id: "research", heading: "Research & Strategy", items: research },
   { id: "writing", heading: "Writing", items: writing },
 ];

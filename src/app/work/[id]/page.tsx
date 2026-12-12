@@ -12,7 +12,7 @@ import { body as jewelryBody } from "@/content/jewelry-app";
 import { body as mandarinBody } from "@/content/mandarin-app";
 import { body as governanceBody } from "@/content/a11y-governance";
 import { body as policyBody } from "@/content/ai-policy-brief";
-import { galaxyProjects, productDesign, projects, research, writing } from "@/lib/projects";
+import { featuredProjects, pages, research, writing } from "@/lib/projects";
 import { site } from "@/lib/site";
 import type { Block, ProjectKind } from "@/lib/types";
 
@@ -47,23 +47,23 @@ type Props = { params: Promise<{ id: string }> };
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return projects.map(({ id }) => ({ id }));
+  return pages.map(({ id }) => ({ id }));
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { id } = await params;
-  const project = projects.find((p) => p.id === id);
+  const project = pages.find((p) => p.id === id);
   return { title: project?.title, description: project?.summary };
 }
 
 export default async function CaseStudy({ params }: Props) {
   const { id } = await params;
-  const project = projects.find((p) => p.id === id);
+  const project = pages.find((p) => p.id === id);
   if (!project) notFound();
 
   const body = bodies[project.id];
   // Keep readers inside the same shelf: papers lead to papers, projects to projects.
-  const shelf = [galaxyProjects, productDesign, research, writing].find((list) => list.includes(project))!;
+  const shelf = [featuredProjects, research, writing].find((list) => list.includes(project))!;
   const next = shelf[(shelf.indexOf(project) + 1) % shelf.length];
 
   return (

@@ -121,13 +121,16 @@ export const projects: Project[] = [
   },
 ];
 
-/** Only these have commits, so only these appear in the galaxy. */
+/** Only these have commits, so only these appear in the galaxy. Most have no page yet. */
 export const galaxyProjects = projects.filter((p) => p.kind === "github");
 
-/** Product design case studies: no repos, so no stars. */
-export const productDesign = projects.filter((p) => p.kind === "design");
+/** The Projects menu section: Axis A11y, then the design case studies (which have no repos, so no stars). */
+export const featuredProjects = projects.filter((p) => p.id === "axis-a11y" || p.kind === "design");
 
 /** Research and strategy work, including the capstone. */
 export const research = projects.filter((p) => p.kind === "research" || p.kind === "capstone");
 
 export const writing = projects.filter((p) => p.kind === "paper");
+
+/** Everything in the menu, and so everything with a page at /work/[id]. */
+export const pages = [...featuredProjects, ...research, ...writing];

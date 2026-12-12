@@ -163,7 +163,7 @@ export function GalaxyStage({ data }: { data: Dataset | null }) {
             Every star is a commit I made on GitHub. The oldest sit at the center, and newer work spirals out toward the
             edge.
           </p>
-          <p>Hover or tap a star to see its project and date. Point to a project under Code to light up all of its stars.</p>
+          <p>Hover or tap a star to see its project and date. Some entries under Projects have stars of their own: point to one to light them up.</p>
           <p>It refreshes from GitHub on its own, so the galaxy grows as I work.</p>
         </details>
       )}
