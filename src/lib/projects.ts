@@ -20,7 +20,15 @@ export const projects: Project[] = [
       "Two years on one problem: logging accessibility issues and turning them into reports people can defend. A public experiment, a first product tested with 18 professionals, a restart, and the story-by-story process I now use to build Axis with AI.",
     links: [{ label: "Try WCAG Picker", href: "https://www.wcagpicker.com/" }],
   },
-  { id: "panoply-english", title: "panoply-english", tint: "#ffc38f", kind: "github", repos: ["MyLightIsOn/panoply-english"] },
+  {
+    id: "panoply-english",
+    title: "Panoply English",
+    tint: "#ffc38f",
+    kind: "github",
+    repos: ["MyLightIsOn/panoply-english"],
+    summary:
+      "My niece in Hong Kong wanted to learn about the human body and we couldn't find an English book for her. What began as one book is now an app for making them, shaped by what she asked for.",
+  },
   { id: "practice-chinese", title: "practice-chinese", tint: "#9fe6c0", kind: "github", repos: ["MyLightIsOn/practice-chinese"] },
   { id: "cookie-dough", title: "cookie-dough", tint: "#d3a8ff", kind: "github", repos: ["MyLightIsOn/cookie-dough"] },
 
@@ -122,8 +130,8 @@ export const projects: Project[] = [
 /** Only these have commits, so only these appear in the galaxy. Most have no page yet. */
 export const galaxyProjects = projects.filter((p) => p.kind === "github");
 
-/** The Projects menu section: Axis A11y, then the design case studies (which have no repos, so no stars). */
-export const featuredProjects = projects.filter((p) => p.id === "axis-a11y" || p.kind === "design");
+/** The Projects menu section: Axis A11y and Panoply English, then the design case studies (which have no repos, so no stars). */
+export const featuredProjects = projects.filter((p) => p.id === "axis-a11y" || p.id === "panoply-english" || p.kind === "design");
 
 /** Research and strategy work, including the capstone. */
 export const research = projects.filter((p) => p.kind === "research" || p.kind === "capstone");

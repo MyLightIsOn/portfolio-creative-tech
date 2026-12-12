@@ -9,6 +9,7 @@ import { body as ttBody } from "@/content/tt-auditor";
 import { body as axisBody } from "@/content/axis-a11y";
 import { body as jewelryBody } from "@/content/jewelry-app";
 import { body as mandarinBody } from "@/content/mandarin-app";
+import { body as panoplyBody } from "@/content/panoply-english";
 import { body as governanceBody } from "@/content/a11y-governance";
 import { body as policyBody } from "@/content/ai-policy-brief";
 import { featuredProjects, pages, research, writing } from "@/lib/projects";
@@ -18,6 +19,7 @@ import type { Block, ProjectKind } from "@/lib/types";
 /** Full text for projects that have it. Kept out of projects.ts so the home page does not ship it. */
 const bodies: Record<string, Block[]> = {
   "axis-a11y": axisBody,
+  "panoply-english": panoplyBody,
   "jewelry-app": jewelryBody,
   "mandarin-app": mandarinBody,
   "a11y-governance": governanceBody,

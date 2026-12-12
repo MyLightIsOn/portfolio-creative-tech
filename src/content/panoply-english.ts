@@ -1,0 +1,86 @@
+import type { Block } from "@/lib/types";
+
+const IMG = "/work/panoply-english";
+
+/** Inline markup: *italic* and [text](url). The intro lives in `projects.ts` as the summary. */
+export const body: Block[] = [
+  { type: "h2", text: "Books she already knows" },
+  { type: "p", text: "My niece lives in Hong Kong. She was four when this started and is five now, and she wants to learn English without being pushed. When I visit, I get English books and read them to her. She has since started reading a set of picture cards called Speak & Say on her own." },
+  { type: "figure", src: `${IMG}/printed-card.webp`, width: 1200, height: 1594, alt: "A printed picture card held in a hand. Children play around a tree above the sentences \"They are playing hide and seek in the park. They are very happy.\" Below are four questions, including \"Where are they?\" and \"What's the weather like today?\"", caption: "One of her cards. It asks four questions and can't tell her whether an answer is right" },
+  { type: "p", text: "The cards are fine. Watching her use books like these, I kept seeing the same problems:" },
+  {
+    type: "ul",
+    items: [
+      "*A printed book doesn't change.* Once she knows it, reading turns into remembering. Nothing checks whether she understands the words.",
+      "*Her parents can only help so much.* They aren't native English speakers.",
+      "*Her interests move.* Like most kids, she gets curious about new things all the time, and the shelf stays the same.",
+      "*The books aren't about her world.* The ones we find are about Western life, with people who don't look like her.",
+    ],
+  },
+  { type: "p", text: "Then she got interested in being a doctor. We went to the library to find a book about the human body and couldn't find one in English. So I made one." },
+
+  { type: "h2", text: "A book about the body" },
+  { type: "p", text: "It is a simple introduction to the brain, lungs, bones and other parts, with exercises so she can test whether she has understood them. The main character is a caricature of her, which she really liked." },
+  { type: "figure", src: `${IMG}/body-story.webp`, width: 1517, height: 967, alt: "The opening page of the body book. A paper-cut girl with glasses and a pink tracksuit thinks, next to a torso showing the brain, lungs, heart and stomach. Buttons above play the whole narration or one sentence at a time.", caption: "The opening page. She can play all of it or one sentence at a time" },
+  { type: "figure", src: `${IMG}/body-flashcard.webp`, width: 1481, height: 873, alt: "A flashcard on a yellow screen showing a paper-cut brain and the word Brain, with buttons to hear the word and to hear it spelled.", caption: "Then the words, each one spoken or spelled out" },
+  { type: "figure", src: `${IMG}/body-blank.webp`, width: 1486, height: 756, alt: "A fill in the blank exercise. The sentence \"Your heart is in your ____\" sits above four large choices: chest, head, leg and house.", caption: "And then a check. The card questions had no way to answer back" },
+  { type: "p", text: "She loved it. She can now name all the body parts in the book and tell me what they do." },
+
+  { type: "h2", text: "Pages she can touch" },
+  { type: "p", text: "These books are interactive, which her printed cards can't be. On the opening page she can tap any body part and hear its name out loud. The picture becomes something to explore, and she doesn't need an adult to tell her what a thing is called." },
+  { type: "p", text: "The words can be tapped too. She can play the whole paragraph, play it one sentence at a time, or tap a single word to hear it. The words light up as they are read, so she can follow along and go back to the one she isn't sure of." },
+  { type: "p", text: "Exercises with pictures also have a highlight button that outlines everything she can tap. The parts respond with or without it. Turning it on just takes the guessing out of finding them. In the opening page above, it is what draws the dark line around the brain, lungs, heart and stomach." },
+  { type: "figure", src: `${IMG}/placeholder-highlights-off.svg`, width: 1480, height: 880, alt: "Placeholder for a screenshot of the opening page with highlights turned off.", caption: "The same page with highlights off. Everything still answers a tap" },
+
+  { type: "h2", text: "\"Can it be your voice?\"" },
+  { type: "p", text: "The surprise was the narration. The book was read by a synthetic voice. She asked if it could have my voice reading it." },
+  { type: "p", text: "I had treated the voice as a technical problem: pick a good text-to-speech service and generate the audio. To her it was part of the book, and she knew who she wanted reading it. I'm now adding a choice between recording the narration and generating it." },
+
+  { type: "h2", text: "Designing with a five-year-old" },
+  { type: "p", text: "Two things did not work at first. The buttons were far too small, and the screens were not colorful or playful enough for her." },
+  { type: "figure", src: `${IMG}/placeholder-first-design.svg`, width: 1480, height: 880, alt: "Placeholder for a screenshot of the first play screen.", caption: "The first version of the play screen" },
+  { type: "p", text: "We worked through different options together, and she settled on the one you see in the body book. She really likes yellow." },
+  { type: "figure", src: `${IMG}/color-options.webp`, width: 1280, height: 1512, full: true, alt: "Four color options for the same lesson screen: orange on cream, green and pink on pale green, red, blue and mint on bright yellow, and orange, cyan and lime on violet.", caption: "Color options for the play screens. Yellow won" },
+  { type: "p", text: "Yellow stays on her side of the app. The screens where books are made are calmer, because a bright yellow page is tiring to work on for hours." },
+
+  { type: "h2", text: "Making a book" },
+  { type: "p", text: "A book usually starts with something her parents tell me about her, or with something coming up. I made one about the Mid-Autumn Festival just before it happened, so she was learning about it while it was going on around her." },
+  { type: "figure", src: `${IMG}/placeholder-mid-autumn.svg`, width: 1480, height: 880, alt: "Placeholder for a page from the Mid-Autumn Festival book.", caption: "The Mid-Autumn Festival book" },
+  { type: "diagram", name: "panoply-book", caption: "How something in her life becomes a book" },
+  { type: "p", text: "Once I have the topic, I list the words and ideas I want her to learn. The second hardest part is turning them into short sentences that suit her age. The hardest part is the pictures." },
+  { type: "p", text: "An illustrator would probably be faster, but I don't have one. I give an image model reference pictures in the style I want, generate the art and then edit it in Photoshop." },
+  { type: "figure", src: `${IMG}/style-sheet.webp`, width: 1536, height: 1024, alt: "A style sheet titled Paper Cut Collage, showing a family and a cat made from cut paper, a pond scene, a color palette, plants, furniture and notes such as soft shadows between layers and no outlines.", caption: "The style reference for paper-cut books" },
+  { type: "p", text: "The model gets things wrong in ways I have to watch for:" },
+  {
+    type: "ul",
+    items: [
+      "*The usual mistakes.* A sixth finger, or a misspelled word on something in the background.",
+      "*Drift.* If I keep generating in the same conversation, the style slowly changes, so I start new ones often.",
+      "*Who it draws.* Left alone, it draws white, Western people. That is one of the problems I set out to fix, so I check that every picture belongs in her world.",
+    ],
+  },
+  { type: "h3", text: "What happens inside one" },
+  { type: "p", text: "A book is a run of short activities. The app has twelve kinds, covering listening, reading and writing. In some she explores a picture and finds things in it. In others she puts a story in order, spells a word she hears, or drags labels onto a drawing." },
+  { type: "figure", src: `${IMG}/placeholder-find-describe.svg`, width: 1480, height: 880, alt: "Placeholder for a screenshot of a Find and Describe exercise.", caption: "Find & Describe: tap anything to hear its name, then find the one asked for" },
+  { type: "figure", src: `${IMG}/placeholder-label-picture.svg`, width: 1480, height: 880, alt: "Placeholder for a screenshot of a Label the Picture exercise.", caption: "Label the Picture: put each word where it belongs" },
+  { type: "p", text: "A Panoply book can be learned by heart too. What it adds is a check on whether she understands, and she doesn't need a parent to judge the answer. The rest of the solution is new books." },
+
+  { type: "h2", text: "Other parents want more" },
+  { type: "p", text: "When I described her problems to other parents in Hong Kong, they said they had the same ones. I have been sharing books with them, and the feedback so far is positive." },
+  { type: "p", text: "The thing they all asked for was more. I talked with eight families:" },
+  {
+    type: "ul",
+    items: [
+      "Six wanted a large catalog that they could use like a library subscription.",
+      "Two wanted books on particular topics, and might only want a few.",
+    ],
+  },
+  { type: "p", text: "That is why I plan to offer a subscription. These are early conversations with a small group, and they are as far as the question has been tested." },
+
+  { type: "h2", text: "Where it stands" },
+  { type: "p", text: "The hardest problem now is how long a book takes. It is two to three days, or probably one if I gave it my full attention, and this is a side project. A launch library of 60 to 80 books would take 120 to 240 days at my current pace." },
+  { type: "p", text: "So I am experimenting with several AI agents that take a topic and a list of words and draft the pages. I then edit a draft instead of inventing everything from nothing. I also want an AI to check the generated pictures, and the cutouts she taps and highlights, and reject the ones that fail a set of criteria." },
+  { type: "p", text: "After that come teachers. I have friends who teach in Hong Kong, and I built a teacher side as a demo for them: lessons, a list of students, and a way to hand a book to a child on a shared device or by QR code. They haven't had it yet. First it needs more polish, and some books that aren't as personal as hers." },
+  { type: "figure", src: `${IMG}/placeholder-teacher-side.svg`, width: 1480, height: 880, alt: "Placeholder for a screenshot of the teacher side.", caption: "The teacher side, ahead of its first real users" },
+  { type: "p", text: "So far one child has used it closely, and she is the one it was built around. Whether it works as well for a child I have never met is the next thing to find out." },
+];
