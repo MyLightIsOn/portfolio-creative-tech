@@ -1,4 +1,5 @@
 import type { ComponentType } from "react";
+import { AxisChain } from "./axis";
 import { DsBaseline, DsCeiling, DsLevels, DsLoop, DsMeasurable, DsSpecification } from "./ds";
 import { HlConfidence, HlDecline, HlDependency, HlIronies, HlRegime, HlSkills } from "./hl";
 import { TrustCalibration, TrustComponents, TrustLedger, TrustOutputs } from "./trust";
@@ -6,6 +7,7 @@ import { TtFailures, TtHandoff, TtLayers, TtProgress, TtSpectrum } from "./tt";
 
 /** Diagrams drawn in code. A content block picks one by name. */
 export const diagrams = {
+  "axis-chain": AxisChain,
   "trust-calibration": TrustCalibration,
   "trust-components": TrustComponents,
   "trust-ledger": TrustLedger,

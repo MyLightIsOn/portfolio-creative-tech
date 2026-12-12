@@ -3,6 +3,16 @@ import type { Project } from "./types";
 /** Everything showcased. GitHub projects list their repos ("owner/name"); the rest link out. */
 export const projects: Project[] = [
   {
+    id: "axis-a11y",
+    title: "axis-a11y",
+    tint: "#6fc3ff",
+    kind: "github",
+    repos: ["MyLightIsOn/axis-a11y"],
+    summary:
+      "Two years on one problem: logging accessibility issues and turning them into reports people can defend. A public experiment, a first product tested with 18 professionals, a restart, and the story-by-story process I now use to build Axis with AI.",
+    links: [{ label: "Try WCAG Picker", href: "https://www.wcagpicker.com/" }],
+  },
+  {
     id: "a11y-logger",
     title: "a11y-logger",
     tint: "#8fb8ff",

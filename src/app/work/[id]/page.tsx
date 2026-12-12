@@ -6,6 +6,7 @@ import { body as trustBody } from "@/content/trust-as-resource";
 import { body as designSystemsBody } from "@/content/accessible-design-systems";
 import { body as loopBody } from "@/content/human-in-the-loop";
 import { body as ttBody } from "@/content/tt-auditor";
+import { body as axisBody } from "@/content/axis-a11y";
 import { body as loggerBody } from "@/content/a11y-logger";
 import { body as jewelryBody } from "@/content/jewelry-app";
 import { body as mandarinBody } from "@/content/mandarin-app";
@@ -17,6 +18,7 @@ import type { Block, ProjectKind } from "@/lib/types";
 
 /** Full text for projects that have it. Kept out of projects.ts so the home page does not ship it. */
 const bodies: Record<string, Block[]> = {
+  "axis-a11y": axisBody,
   "a11y-logger": loggerBody,
   "jewelry-app": jewelryBody,
   "mandarin-app": mandarinBody,
