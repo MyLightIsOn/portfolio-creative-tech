@@ -73,7 +73,9 @@ export default async function CaseStudy({ params }: Props) {
         <Link href="/" className="back">
           <span aria-hidden="true">←</span> Back to the galaxy
         </Link>
-        <span className="case-owner">{site.name}</span>
+        <span className="case-owner">
+          {site.name} - {site.role}
+        </span>
       </div>
 
       <article className="case-col">

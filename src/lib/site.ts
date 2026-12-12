@@ -1,7 +1,7 @@
 /** Placeholder details: edit these. */
 export const site = {
-  name: "Your Name",
-  role: "Creative technologist",
+  name: "Lawrence Moore",
+  role: "Creative Technologist & Design Engineering",
   tagline: "Over 15 years of creative engineering and design",
   links: [
     { label: "Email", href: "#" },
