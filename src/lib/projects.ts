@@ -7,20 +7,18 @@ export const projects: Project[] = [
     title: "Axis A11y",
     tint: "#6fc3ff",
     kind: "github",
-    repos: ["MyLightIsOn/axis-a11y"],
+    // Everything this case study covers: Axis, the a11y-logger product before it, and WCAG Picker.
+    repos: [
+      "MyLightIsOn/axis-a11y",
+      "MyLightIsOn/a11y-logger-cloud",
+      "MyLightIsOn/a11y-logger-v4",
+      "MyLightIsOn/a11y-logger-web",
+      "MyLightIsOn/a11y-logger-extension",
+      "MyLightIsOn/wcag-picker",
+    ],
     summary:
       "Two years on one problem: logging accessibility issues and turning them into reports people can defend. A public experiment, a first product tested with 18 professionals, a restart, and the story-by-story process I now use to build Axis with AI.",
     links: [{ label: "Try WCAG Picker", href: "https://www.wcagpicker.com/" }],
-  },
-  {
-    id: "a11y-logger",
-    title: "a11y-logger",
-    tint: "#8fb8ff",
-    kind: "github",
-    repos: ["MyLightIsOn/a11y-logger-cloud", "MyLightIsOn/a11y-logger-v4", "MyLightIsOn/a11y-logger-web"],
-    summary:
-      "An AI-assisted tool for logging accessibility issues and turning them into reports people can act on. It started as an MVP, was tested with 18 accessibility professionals, and is now being rebuilt as Axis.",
-    links: [{ label: "MVP on GitHub", href: "https://github.com/MyLightIsOn/a11y-logger" }],
   },
   { id: "panoply-english", title: "panoply-english", tint: "#ffc38f", kind: "github", repos: ["MyLightIsOn/panoply-english"] },
   { id: "practice-chinese", title: "practice-chinese", tint: "#9fe6c0", kind: "github", repos: ["MyLightIsOn/practice-chinese"] },
