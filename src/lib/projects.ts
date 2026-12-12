@@ -4,7 +4,7 @@ import type { Project } from "./types";
 export const projects: Project[] = [
   {
     id: "axis-a11y",
-    title: "axis-a11y",
+    title: "Axis A11y",
     tint: "#6fc3ff",
     kind: "github",
     repos: ["MyLightIsOn/axis-a11y"],
