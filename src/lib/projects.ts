@@ -128,18 +128,14 @@ export const projects: Project[] = [
     summary:
       "Every serious AI deployment ends with the same safety clause: a human reviews the output. That clause assumes the reviewer's expertise is a fixed quantity. Forty years of automation research, and now the first clinical evidence, say it is not.",
   },
-  // Placeholder: replace the title, summary and links.
   {
     id: "ai-capstone",
-    title: "AI master's capstone",
+    title: "Robi: a bilingual storybook companion",
     tint: "#8fe3e8",
     kind: "capstone",
     repos: [],
-    summary: "A short description of the capstone project.",
-    links: [
-      { label: "Read the report", href: "#" },
-      { label: "Slides", href: "#" },
-    ],
+    summary:
+      "My AI master's capstone: a prototype that reads bilingual math storybooks aloud and helps parents start math conversations at home, in English, Spanish or both. It runs on a laptop, and it is not ready for children yet.",
   },
 ];
 

@@ -13,6 +13,7 @@ import { body as panoplyBody } from "@/content/panoply-english";
 import { body as mysteryBody } from "@/content/mobile-mystery-house";
 import { body as governanceBody } from "@/content/a11y-governance";
 import { body as policyBody } from "@/content/ai-policy-brief";
+import { body as capstoneBody } from "@/content/ai-capstone";
 import { featuredProjects, pages, research, writing } from "@/lib/projects";
 import { site } from "@/lib/site";
 import type { Block, ProjectKind } from "@/lib/types";
@@ -26,6 +27,7 @@ const bodies: Record<string, Block[]> = {
   "mandarin-app": mandarinBody,
   "a11y-governance": governanceBody,
   "ai-policy-brief": policyBody,
+  "ai-capstone": capstoneBody,
   "trust-as-resource": trustBody,
   "tt-auditor": ttBody,
   "accessible-design-systems": designSystemsBody,
