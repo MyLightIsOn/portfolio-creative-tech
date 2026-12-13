@@ -40,7 +40,7 @@ const vertexShader = /* glsl */ `
   uniform float uActive;
   uniform float uMix;
   uniform float uMotion;
-  uniform vec3 uTints[4];
+  uniform vec3 uTints[PROJECT_COUNT];
   varying vec3 vColor;
   varying float vAlpha;
   varying float vGlint;
@@ -142,10 +142,11 @@ export function createGalaxyScene(
     uActive: { value: -1 },
     uMix: { value: 0 },
     uMotion: { value: reducedMotion ? 0 : 1 },
-    uTints: { value: Array.from({ length: 4 }, (_, i) => new THREE.Color(projects[i]?.tint ?? "#ffffff")) },
+    uTints: { value: projects.map((p) => new THREE.Color(p.tint)) },
   };
   const material = new THREE.ShaderMaterial({
     uniforms,
+    defines: { PROJECT_COUNT: projects.length },
     vertexShader,
     fragmentShader,
     transparent: true,
