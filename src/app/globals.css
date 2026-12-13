@@ -201,6 +201,8 @@ ul {
   display: flex;
   align-items: baseline;
   gap: 12px;
+  /* Room for the hover slide, so it can't widen the scrolling menu. */
+  margin-right: 4px;
   padding: 6px 0;
   color: var(--soft);
   transition: color 0.2s, translate 0.25s ease;
