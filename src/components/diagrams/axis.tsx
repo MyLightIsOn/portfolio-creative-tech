@@ -19,7 +19,7 @@ export function AxisChain() {
   return (
     <div className="dg dg-chain">
       <p className="eyebrow">Method</p>
-      <p className="title">From a conversation to instructions an AI can follow</p>
+      <p className="title">Trusting the Process</p>
       <ul className="legend">
         {legend.map((item) => (
           <li key={item.tone} className={item.tone}>
