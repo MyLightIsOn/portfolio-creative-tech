@@ -5,40 +5,39 @@ const IMG = "/work/axis-a11y";
 /** Inline markup: *italic* and [text](url). The intro lives in `projects.ts` as the summary. */
 export const body: Block[] = [
   { type: "h2", text: "Background" },
-  { type: "p", text: "I spent much of my design and product career in inclusive design and development, starting inclusive design programs at four companies, often as the only accessibility person there. A large share of that job is paperwork: logging issues for product teams, writing reports for executives, and producing the conformance documents that customers and procurement ask for." },
-  { type: "p", text: "In late 2024 I had a hunch about that paperwork. Logging an accessibility issue well is slow. You describe the problem, work out which WCAG criteria it fails, judge the severity, and write it so an engineer can act on it. Most people do this in spreadsheets. I thought software could take most of that work away." },
-  { type: "p", text: "This page covers what happened over the next two years: one small experiment, two products, a research paper, and a restart. Axis is the current version, and the second half of this page is about how I am building it." },
+  { type: "p", text: "Part of my career has been in inclusive design and development, starting inclusive design programs at 2 companies, often as the only experienced accessibility person there. A large share of that job is paperwork. This would be logging issues for product teams, writing reports for executives, and producing the conformance documents that customers and procurement ask for." },
+  { type: "p", text: "In late 2024 I had a hunch about that paperwork. Logging an accessibility issue well is slow. You describe the problem, work out which WCAG criteria it fails, judge the severity, and write technical details so an engineer can act on it. Most people do this in spreadsheets as there is no dedicated software for this task. I thought maybe I could build my own software that could take most of that work away." },
+  { type: "p", text: "This page covers what happened over the next two years. It started with one small experiment, and turned into two products, a research paper, and a restart. Axis is the current version, and the second half of this page is about how I am building it." },
 
   { type: "h2", text: "A year of building from my own perspective" },
-  { type: "p", text: "The first version of A11y Logger dates from January 2025. I rebuilt it several times that year, changing the back end, the data model and the front end as I learned what I wanted. Each version was better than the last, and each was built the same way: I imagined how I would use it and built that." },
-  { type: "figure", src: `${IMG}/a11y-dashboard.webp`, width: 1539, height: 931, alt: "A11y Logger dashboard with counts of open critical issues, assessments in progress and active projects, a six-month activity chart, and charts breaking down open issues.", caption: "A11y Logger, the version that came out of that year" },
-  { type: "p", text: "By the end of 2025 I had a working product and no evidence that anyone else wanted it. I had been rebuilding for a year on a hunch." },
+  { type: "p", text: "The first version of A11y Logger dates from January 2025. I rebuilt it several times that year, changing the back end, the data model and the front end as I learned what I wanted. Each version was better than the last, and each was built with the same approach. I just imagined how I would use it and built that because at the time, I was only building it for myself." },
+  { type: "figure", src: `${IMG}/a11y-dashboard.webp`, width: 3152, height: 3314, alt: "A11y Logger dashboard with counts of open critical issues, issues ready for retest, assessments in progress, issues resolved this month and active projects, a three-month activity chart, charts of issues by severity and POUR principle, and a table of WCAG criteria.", caption: "Early version of A11y Logger" },
+  { type: "p", text: "By the end of 2025 I had a working product and an itching curiosity to see if anyone else wanted it." },
 
   { type: "h2", text: "Testing the idea with WCAG Picker" },
-  { type: "p", text: "Before putting more time in, I wanted proof. So I took the smallest piece of the idea and made it a public tool. [WCAG Picker](https://www.wcagpicker.com/) does one thing: you describe an accessibility issue in plain words, and it returns the likely WCAG criteria, a severity, and a summary you can paste into a ticket." },
-  { type: "figure", src: `${IMG}/wcag-picker.png`, width: 2560, height: 1520, alt: "WCAG Criteria Picker. A text box asks for a description of an accessibility issue, with fields for device and assistive technology. A notice says results should be reviewed by a human.", caption: "WCAG Picker: describe the issue, get the criteria" },
-  { type: "p", text: "I posted about it on LinkedIn twice in January 2026 and then stopped promoting it. It has been used every month since." },
+  { type: "p", text: "Before putting more time in, I wanted proof. So I took the smallest piece of the idea and made it a public tool. [WCAG Picker](https://www.wcagpicker.com/) does one thing: you describe an accessibility issue in plain words, and it returns the likely WCAG criteria, a severity, and a summary you can paste into a ticket. It allows you to export reports from the logged issues and provides useful stats." },
+  { type: "figure", src: `${IMG}/wcag-picker.webp`, width: 2560, height: 1520, alt: "WCAG Criteria Picker. A text box asks for a description of an accessibility issue, with fields for device and assistive technology. A notice says results should be reviewed by a human.", caption: "WCAG Picker: describe the issue, get the criteria" },
+  { type: "p", text: "I posted about it on LinkedIn twice, once in January 2026 and once in May then stopped promoting it. It has been used every month since." },
   {
     type: "ul",
     items: [
-      "298 issues described so far, with about 80 in the launch month and a second rise in May.",
-      "About a quarter of people answered the \"Was this helpful?\" prompt. None of them said no.",
+      "298 issues described so far (As of Dec 11, 2026), with about 80 in the launch month.",
+      "About a quarter of people answered the \"Was this helpful?\" prompt and all of them said yes.",
       "The total AI cost for all 298 requests was $0.35. That number later shaped the free tier in Axis: at about a tenth of a cent per use, AI drafting can be given away generously.",
     ],
   },
   { type: "figure", src: `${IMG}/wcag-picker-usage.png`, width: 1250, height: 700, alt: "Three charts from the WCAG Picker admin dashboard. Requests per month in 2026 start near 80 in January, drop to about 12, rise to about 48 in May, and taper to a few by December. The most common criterion is 4.1.2, followed by 2.4.7, 1.3.1 and 2.1.1. The most common category is keyboard and focus, followed by ARIA and name, role, value.", caption: "A year of WCAG Picker use: requests per month, and what people describe most" },
-  { type: "p", text: "The tool also showed me how people describe accessibility problems when nobody gives them a form. They write one or two plain sentences. The largest group is about keyboard and focus behavior, and the criterion that comes up most is 4.1.2 Name, Role, Value by a wide margin. That is the workflow both later products are built around: say what you saw, and let the software do the lookup." },
+  { type: "p", text: "The tool also showed me how people describe accessibility problems when nobody gives them a form. They write one or two plain sentences. The largest group is about keyboard and focus behavior, and the criterion that comes up most is 4.1.2 Name, Role, Value by a wide margin. That is the workflow both later products are built around. Users say what they saw, and let the software do the lookup." },
 
   { type: "h2", text: "Going all in on A11y Logger" },
   { type: "p", text: "With that signal I committed to the full product. A11y Logger grouped issues into assessments and projects, used AI to expand a short description into a complete issue, and generated reports from the issues, including a draft VPAT. The report generator ran six audience-specific summaries in parallel and merged them, a pattern adapted from Anthropic's parallelization workflow." },
-  { type: "p", text: "Then I tested it properly. I ran a moderated, remote, within-subject study with 18 accessibility professionals, each with at least two years of experience and each using spreadsheets, Notion or Word for this work. Ten of them logged issues on a test site with 20 planted problems. Eight produced VPATs from a prepared issue list. Both groups compared A11y Logger against their current method in timed blocks." },
+  { type: "p", text: "I ran a moderated, remote, within-subject study with 18 accessibility professionals, each with at least two years of experience and each using spreadsheets, Notion or Word for this work. Ten of them logged issues on a test site with 20 planted problems. Eight produced VPATs from a prepared issue list. Both groups compared A11y Logger against their current method in timed blocks." },
   {
     type: "ul",
     items: [
       "Logging time fell 24% on medium issues (195 seconds against 256) and on hard issues (312 against 408).",
       "The usability score (SUS) was 79.1 for A11y Logger and 66.2 for people's current tools.",
       "6 of the 8 participants who produced VPATs accepted the AI-written conformance text without editing. The other 2 made edits. Nobody rewrote it.",
-      "17 of 18 said they would be interested in a paid, hosted version.",
     ],
   },
   { type: "figure", src: `${IMG}/research-slide.webp`, width: 1220, height: 689, alt: "Bar chart of mean seconds to log an issue, A11y Logger against current tool. Easy: 58 and 55. Medium: 195 and 256. Hard: 312 and 408. All issues: 163 and 206.", caption: "Time to log by difficulty" },
