@@ -2199,3 +2199,213 @@ ul {
 .paper .dg-table th:first-child {
   text-align: left;
 }
+
+/* Charts drawn with Recharts */
+
+.paper .dg-chart .dg-legend {
+  margin-top: 18px;
+}
+
+.dg-chart .dg-table {
+  position: absolute;
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.dg-chart .dg-legend li::before {
+  background: var(--c);
+}
+
+/* The Axis process: numbered steps down a spine, coloured by who made each one */
+
+.dg-chain {
+  max-width: 680px;
+  margin-inline: auto;
+  padding: 44px 40px 36px;
+  border-radius: 20px;
+}
+
+.dg-chain .mine {
+  --c: #7c9cff;
+}
+
+.dg-chain .ai {
+  --c: #f08fa8;
+}
+
+.dg-chain .planned {
+  --c: #e6b455;
+}
+
+.paper .dg-chain p,
+.paper .dg-chain h3,
+.paper .dg-chain ul,
+.paper .dg-chain ol,
+.paper .dg-chain li {
+  margin: 0;
+  padding: 0;
+}
+
+.paper .dg-chain ul,
+.paper .dg-chain ol {
+  list-style: none;
+}
+
+.paper .dg-chain .eyebrow {
+  margin-bottom: 10px;
+  color: var(--muted);
+  font: 11px/1.4 var(--sans);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.paper .dg-chain .title {
+  color: var(--ink);
+  font: 500 28px/1.2 var(--serif);
+  text-wrap: balance;
+}
+
+.paper .dg-chain .legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  margin: 18px 0 36px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.dg-chain .legend li {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.dg-chain .legend li::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--c);
+}
+
+.paper .dg-chain ol li {
+  display: grid;
+  grid-template-columns: 44px 1fr;
+  column-gap: 20px;
+}
+
+.dg-chain .marker {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.dg-chain .num {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  color: var(--c);
+  font: 17px/1 var(--serif);
+  background: color-mix(in srgb, var(--c) 12%, #0b0e14);
+  border: 1px solid color-mix(in srgb, var(--c) 55%, transparent);
+  border-radius: 50%;
+}
+
+.dg-chain .spine {
+  flex: 1;
+  width: 1px;
+  background: var(--line);
+}
+
+.dg-chain .box {
+  padding: 16px 20px;
+  background: #151a25;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--c);
+  border-radius: 12px;
+}
+
+.dg-chain .planned .num {
+  border-style: dashed;
+}
+
+.dg-chain .planned .box {
+  background: transparent;
+  border-style: dashed;
+  border-left-style: solid;
+}
+
+.dg-chain .top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.paper .dg-chain h3 {
+  color: var(--ink);
+  font: 500 20px/1.3 var(--serif);
+}
+
+.dg-chain .tag {
+  padding: 4px 9px;
+  border: 0;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--c) 12%, transparent);
+  font: 600 10px/1.4 var(--sans);
+  letter-spacing: 0.12em;
+  white-space: nowrap;
+}
+
+.paper .dg-chain .box p {
+  margin-top: 6px;
+  color: var(--muted);
+  font: 14px/1.5 var(--sans);
+}
+
+.paper .dg-chain .link {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 0;
+  color: var(--muted);
+  font: italic 12px/1.4 var(--sans);
+}
+
+.dg-chain .link span {
+  font-style: normal;
+  opacity: 0.6;
+}
+
+@media (max-width: 520px) {
+  .dg-chain {
+    padding: 28px 18px;
+  }
+
+  .paper .dg-chain ol li {
+    grid-template-columns: 34px 1fr;
+    column-gap: 12px;
+  }
+
+  .dg-chain .num {
+    width: 34px;
+    height: 34px;
+    font-size: 14px;
+  }
+
+  .paper .dg-chain .title {
+    font-size: 23px;
+  }
+
+  .dg-chain .top {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+}

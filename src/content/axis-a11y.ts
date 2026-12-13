@@ -30,21 +30,28 @@ export const body: Block[] = [
   { type: "p", text: "The tool also showed me how people describe accessibility problems when nobody gives them a form. They write one or two plain sentences. The largest group is about keyboard and focus behavior, and the criterion that comes up most is 4.1.2 Name, Role, Value by a wide margin. That is the workflow both later products are built around. Users say what they saw, and let the software do the lookup." },
 
   { type: "h2", text: "Going all in on A11y Logger" },
-  { type: "p", text: "With that signal I committed to the full product. A11y Logger grouped issues into assessments and projects, used AI to expand a short description into a complete issue, and generated reports from the issues, including a draft VPAT. The report generator ran six audience-specific summaries in parallel and merged them, a pattern adapted from Anthropic's parallelization workflow." },
+  { type: "p", text: "A11y Logger grouped issues into assessments and projects, used AI to expand a short description into a complete issue, and generated reports from the issues, including a draft VPAT. The report generator ran six audience-specific summaries in parallel and merged them, a pattern adapted from Anthropic's parallelization workflow." },
   { type: "p", text: "I ran a moderated, remote, within-subject study with 18 accessibility professionals, each with at least two years of experience and each using spreadsheets, Notion or Word for this work. Ten of them logged issues on a test site with 20 planted problems. Eight produced VPATs from a prepared issue list. Both groups compared A11y Logger against their current method in timed blocks." },
   {
     type: "ul",
     items: [
-      "Logging time fell 24% on medium issues (195 seconds against 256) and on hard issues (312 against 408).",
       "The usability score (SUS) was 79.1 for A11y Logger and 66.2 for people's current tools.",
-      "6 of the 8 participants who produced VPATs accepted the AI-written conformance text without editing. The other 2 made edits. Nobody rewrote it.",
+      "6 of the 8 participants who produced VPATs accepted the AI-written conformance text without editing. The other 2 made edits, but nobody rewrote it.",
     ],
   },
-  { type: "figure", src: `${IMG}/research-slide.webp`, width: 1220, height: 689, alt: "Bar chart of mean seconds to log an issue, A11y Logger against current tool. Easy: 58 and 55. Medium: 195 and 256. Hard: 312 and 408. All issues: 163 and 206.", caption: "Time to log by difficulty" },
+  { type: "diagram", name: "logger-timing", caption: "Time to log by difficulty" },
+  {
+    type: "ul",
+    items: [
+      "*Easy issues: 5% more time.* No advantage. Experts log simple issues fast regardless of tool.",
+      "*Medium issues: 24% less time.* Clear win. WCAG suggestions and structured fields reduce lookup friction.",
+      "*Hard issues: 24% less time.* Largest absolute gain (96 seconds). Multi-criteria issues benefit most.",
+    ],
+  },
   { type: "p", text: "The finding I learned the most from was where the tool did not help. On simple issues with one obvious criterion, A11y Logger was no faster than a spreadsheet. All of its advantage came from the medium and hard issues, about 60% of those logged, which need research across several criteria." },
 
   { type: "h2", text: "What the feedback asked for" },
-  { type: "p", text: "I presented the tool and the study to my accessibility team at T-Mobile. Between that room and the study sessions, the same requests kept coming up, and none of them were about logging faster." },
+  { type: "p", text: "I presented the tool and the study to my accessibility team at T-Mobile. Between that room and the study sessions, the same requests kept coming up." },
   {
     type: "ul",
     items: [
@@ -54,16 +61,16 @@ export const body: Block[] = [
       "*The VPAT.* This was the part people liked most. They wanted finer control over the document and a real way to publish it.",
     ],
   },
-  { type: "p", text: "I had built a logger for an individual, shaped by how I work. The people I tested with work in teams, inside companies, with a ticket system they do not control. A11y Logger's data model and screens assumed none of that. Adding all that on top would have meant fighting my own foundation, so I started over. The new product is called Axis." },
+  { type: "p", text: "I had initially built a logger for an individual, shaped by how I work. The people I tested with work in teams, inside companies, with a ticket system they do not control. A11y Logger's data model and screens assumed none of that. Adding all that on top would have meant fighting my own foundation, so I started over. The new product is called Axis." },
 
   { type: "h2", text: "The research in between" },
   { type: "p", text: "While this was happening I was writing [Trust as a resource AI products borrow and rarely repay](/work/trust-as-resource). Its argument is that AI products are designed to make people confident, and that confidence beyond what the system can do does not last." },
-  { type: "p", text: "The study had just shown me that 6 of 8 professionals accepted AI-written conformance text without changing a word. In a usability test that is a good result. In a legal document that a company hands to its customers, it is the exact risk the paper describes. So the paper set the rules for every AI feature in Axis:" },
+  { type: "p", text: "My study had just shown me that 6 of 8 professionals accepted AI-written conformance text without changing a word. In a usability test that is a good result. In a legal document that a company hands to its customers, it is the exact risk the paper describes. So the paper set the rules for every AI feature in Axis:" },
   {
     type: "ul",
     items: [
       "Anything the AI writes is tagged \"AI draft\" until a person marks it reviewed.",
-      "A report cannot be published while any draft is unreviewed, and the publisher's name goes on the published version.",
+      "A report cannot be published while any AI draft is unreviewed, and the publisher's name goes on the published version.",
       "There is no \"mark all as reviewed\" button. A person approves each row.",
       "AI is never required. Every issue and every report can be written by hand.",
     ],
@@ -72,7 +79,7 @@ export const body: Block[] = [
 
   { type: "h2", text: "Starting over on evidence" },
   { type: "p", text: "For Axis I did the work I had skipped the first time. I interviewed four accessibility program managers and two accessibility consultants about how they work, and combined that with my own experience in the role." },
-  { type: "p", text: "My experience gave me the outline. The conversations filled in what I could not see, which was mostly workflows other people depend on that I had never used. The way Axis handles tickets comes from how one program manager runs their work in Jira. Sorting issues by what is waiting for a retest came out of those conversations too." },
+  { type: "p", text: "My experience gave me the outline while the conversations with others filled in what I could not see. This was mostly workflows other people depend on that I had never used. The way Axis handles tickets comes from how some program manager runs their work in Jira. Sorting issues by what is waiting for a retest came out of those conversations too." },
   { type: "p", text: "From there, each step produced the input for the next:" },
   { type: "diagram", name: "axis-chain", caption: "How a conversation becomes a screen, and then instructions" },
   {
