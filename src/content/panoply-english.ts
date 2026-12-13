@@ -5,7 +5,7 @@ const IMG = "/work/panoply-english";
 /** Inline markup: *italic* and [text](url). The intro lives in `projects.ts` as the summary. */
 export const body: Block[] = [
   { type: "h2", text: "Books she already knows" },
-  { type: "p", text: "My niece, that just turned 5, lives in Hong Kong. She wants to learn English and often finds supplemental study material to use outside of her classes. When I visit, I get English books and read them to her. Earlier this year, she has since started reading a set of picture cards called Speak & Say." },
+  { type: "p", text: "My niece, who just turned 5, lives in Hong Kong. She wants to learn English and often finds supplemental study material to use outside of her classes. When I visit, I get English books and read them to her. Earlier this year, she started reading a set of picture cards called Speak & Say." },
   { type: "figure", src: `${IMG}/printed-card.webp`, width: 1200, height: 1594, alt: "A printed picture card held in a hand. Children play around a tree above the sentences \"They are playing hide and seek in the park. They are very happy.\" Below are four questions, including \"Where are they?\" and \"What's the weather like today?\"", caption: "One of the pages from the Speak & Say book. It asks four questions and can't tell her whether an answer is right" },
   { type: "p", text: "Although the cards aren't bad, watching her use books like these, I kept seeing the obstacles to her getting the most of them:" },
   {
@@ -22,12 +22,12 @@ export const body: Block[] = [
   { type: "h2", text: "A book about the body" },
   { type: "p", text: "It is a simple introduction to the brain, lungs, bones and other parts, with exercises so she can test whether she has understood them. The main character is a caricature of her, which she really liked." },
   { type: "figure", src: `${IMG}/body-cover.webp`, width: 1672, height: 941, alt: "The cover of the body book. A paper-cut girl with glasses and a pink top and trousers stands with her arms open, surrounded by a brain, lungs, a heart and a bone.", caption: "The cover, with her as the main character" },
-  { type: "figure", src: `${IMG}/body-flashcard.webp`, width: 1481, height: 873, alt: "A flashcard on a yellow screen showing a paper-cut brain and the word Brain, with buttons to hear the word and to hear it spelled.", caption: "Vocabulary pages allow her to hear each important word one spoken or spelled out" },
+  { type: "figure", src: `${IMG}/body-flashcard.webp`, width: 1481, height: 873, alt: "A flashcard on a yellow screen showing a paper-cut brain and the word Brain, with buttons to hear the word and to hear it spelled.", caption: "Vocabulary pages allow her to hear each important word spoken or spelled out" },
   { type: "figure", src: `${IMG}/body-blank.webp`, width: 1486, height: 756, alt: "A fill in the blank exercise. The sentence \"Your heart is in your ____\" sits above four large choices: chest, head, leg and house.", caption: "Exercises can be created to support learning" },
-  { type: "p", text: "She loved it this booked and she can now name all the body parts in the book and tell me what they do." },
+  { type: "p", text: "She loved this book and can now name all the body parts in the book and tell me what they do." },
 
   { type: "h2", text: "Pages she can touch" },
-  { type: "p", text: "These books are interactive, which is something her printed cards can't be. On the each page she can tap any highlighted area and hear its described out loud. The picture becomes something to explore, and she doesn't need an adult to tell her what something is called." },
+  { type: "p", text: "These books are interactive, which is something her printed cards can't be. On each page she can tap any highlighted area and hear it described out loud. The picture becomes something to explore, and she doesn't need an adult to tell her what something is called." },
   { type: "p", text: "When it comes to the text, that can be tapped too. She can play the whole paragraph, play it one sentence at a time, or tap a single word to hear it. The words light up as they are read, so she can follow along and go back to the one she isn't sure of." },
   { type: "p", text: "Exercises with pictures also have a highlight button that outlines everything she can tap. The parts respond with or without it. Turning it on just takes the guessing out of finding them. In the opening page below, it is what draws the dark line around the brain, lungs, heart and stomach." },
   { type: "figure", src: `${IMG}/body-story.webp`, width: 1760, height: 940, alt: "The opening page of the body book. A paper-cut girl with glasses and a pink tracksuit thinks, next to a torso with the brain, lungs, heart and stomach outlined in a dark line. Buttons above play the whole narration or one sentence at a time.", caption: "The opening page with highlights on. She can play all of it or one sentence or word at a time" },
