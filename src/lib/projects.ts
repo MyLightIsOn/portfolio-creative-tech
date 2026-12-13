@@ -29,6 +29,16 @@ export const projects: Project[] = [
     summary:
       "My niece in Hong Kong wanted to learn about the human body and we couldn't find an English book for her. What began as one book is now an app for making them, shaped by what she asked for.",
   },
+  {
+    id: "mobile-mystery-house",
+    title: "Mobile Mystery House",
+    tint: "#c9a2ff",
+    kind: "github",
+    repos: ["MyLightIsOn/mobile-a11y-101"],
+    summary:
+      "An escape room you can only solve with a phone screen reader, built to show designers at T-Mobile what using one is like. About 200 people joined the talk, 73% of the sessions that morning solved all six puzzles, and the design team added it to their onboarding.",
+    links: [{ label: "Play Mobile Mystery House", href: "https://a11ymysteryhouse.com/" }],
+  },
   { id: "practice-chinese", title: "practice-chinese", tint: "#9fe6c0", kind: "github", repos: ["MyLightIsOn/practice-chinese"] },
   { id: "cookie-dough", title: "cookie-dough", tint: "#d3a8ff", kind: "github", repos: ["MyLightIsOn/cookie-dough"] },
 
@@ -130,8 +140,8 @@ export const projects: Project[] = [
 /** Only these have commits, so only these appear in the galaxy. Most have no page yet. */
 export const galaxyProjects = projects.filter((p) => p.kind === "github");
 
-/** The Projects menu section: Axis A11y and Panoply English, then the design case studies (which have no repos, so no stars). */
-export const featuredProjects = projects.filter((p) => p.id === "axis-a11y" || p.id === "panoply-english" || p.kind === "design");
+/** The Projects menu section: Axis A11y, Panoply English and Mobile Mystery House, then the design case studies (which have no repos, so no stars). */
+export const featuredProjects = projects.filter((p) => p.id === "axis-a11y" || p.id === "panoply-english" || p.id === "mobile-mystery-house" || p.kind === "design");
 
 /** Research and strategy work, including the capstone. */
 export const research = projects.filter((p) => p.kind === "research" || p.kind === "capstone");

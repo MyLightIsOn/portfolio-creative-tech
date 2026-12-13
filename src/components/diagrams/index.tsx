@@ -2,6 +2,7 @@ import type { ComponentType } from "react";
 import { AxisChain } from "./axis";
 import { DsBaseline, DsCeiling, DsLevels, DsLoop, DsMeasurable, DsSpecification } from "./ds";
 import { HlConfidence, HlDecline, HlDependency, HlIronies, HlRegime, HlSkills } from "./hl";
+import { MysteryCompletions } from "./mystery";
 import { PanoplyBook } from "./panoply";
 import { TrustCalibration, TrustComponents, TrustLedger, TrustOutputs } from "./trust";
 import { TtFailures, TtHandoff, TtLayers, TtProgress, TtSpectrum } from "./tt";
@@ -10,6 +11,7 @@ import { TtFailures, TtHandoff, TtLayers, TtProgress, TtSpectrum } from "./tt";
 export const diagrams = {
   "axis-chain": AxisChain,
   "panoply-book": PanoplyBook,
+  "mystery-completions": MysteryCompletions,
   "trust-calibration": TrustCalibration,
   "trust-components": TrustComponents,
   "trust-ledger": TrustLedger,
