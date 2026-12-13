@@ -7,17 +7,17 @@ export const body: Block[] = [
   { type: "h2", text: "Background" },
   { type: "p", text: "I spent much of my design and product career in inclusive design and development, starting inclusive design programs at four companies, often as the only accessibility person there. A large share of that job is paperwork: logging issues for product teams, writing reports for executives, and producing the conformance documents that customers and procurement ask for." },
   { type: "p", text: "In late 2024 I had a hunch about that paperwork. Logging an accessibility issue well is slow. You describe the problem, work out which WCAG criteria it fails, judge the severity, and write it so an engineer can act on it. Most people do this in spreadsheets. I thought software could take most of that work away." },
-  { type: "p", text: "This page covers what happened over the next two years: one small experiment, two products, a research paper, and a restart. Axis is the current version, and the last third of this page is about how I am building it." },
+  { type: "p", text: "This page covers what happened over the next two years: one small experiment, two products, a research paper, and a restart. Axis is the current version, and the second half of this page is about how I am building it." },
 
   { type: "h2", text: "A year of building from my own perspective" },
-  { type: "p", text: "The first version of A11y Logger dates from January 2025. I rebuilt it several times that year, changing the backend, the data model and the front end as I learned what I wanted. Each version was better than the last, and each was built the same way: I imagined how I would use it and built that." },
+  { type: "p", text: "The first version of A11y Logger dates from January 2025. I rebuilt it several times that year, changing the back end, the data model and the front end as I learned what I wanted. Each version was better than the last, and each was built the same way: I imagined how I would use it and built that." },
   { type: "figure", src: `${IMG}/a11y-dashboard.webp`, width: 1539, height: 931, alt: "A11y Logger dashboard with counts of open critical issues, assessments in progress and active projects, a six-month activity chart, and charts breaking down open issues.", caption: "A11y Logger, the version that came out of that year" },
   { type: "p", text: "By the end of 2025 I had a working product and no evidence that anyone else wanted it. I had been rebuilding for a year on a hunch." },
 
   { type: "h2", text: "Testing the idea with WCAG Picker" },
   { type: "p", text: "Before putting more time in, I wanted proof. So I took the smallest piece of the idea and made it a public tool. [WCAG Picker](https://www.wcagpicker.com/) does one thing: you describe an accessibility issue in plain words, and it returns the likely WCAG criteria, a severity, and a summary you can paste into a ticket." },
-  { type: "figure", src: `${IMG}/wcag-picker.png`, width: 2560, height: 1520, alt: "WCAG Criteria Picker. A text box asks for a description of an accessibility issue, with optional fields for device and assistive technology. A notice says results should be reviewed by a human.", caption: "WCAG Picker: describe the issue, get the criteria" },
-  { type: "p", text: "I posted about it on LinkedIn twice in January 2026 and then left it alone. It has been used every month since." },
+  { type: "figure", src: `${IMG}/wcag-picker.png`, width: 2560, height: 1520, alt: "WCAG Criteria Picker. A text box asks for a description of an accessibility issue, with fields for device and assistive technology. A notice says results should be reviewed by a human.", caption: "WCAG Picker: describe the issue, get the criteria" },
+  { type: "p", text: "I posted about it on LinkedIn twice in January 2026 and then stopped promoting it. It has been used every month since." },
   {
     type: "ul",
     items: [
@@ -27,7 +27,7 @@ export const body: Block[] = [
     ],
   },
   { type: "figure", src: `${IMG}/wcag-picker-usage.png`, width: 1250, height: 700, alt: "Three charts from the WCAG Picker admin dashboard. Requests per month in 2026 start near 80 in January, drop to about 12, rise to about 48 in May, and taper to a few by December. The most common criterion is 4.1.2, followed by 2.4.7, 1.3.1 and 2.1.1. The most common category is keyboard and focus, followed by ARIA and name, role, value.", caption: "A year of WCAG Picker use: requests per month, and what people describe most" },
-  { type: "p", text: "The tool also showed me how people describe accessibility problems when nobody gives them a form. They write one or two plain sentences. Most are about keyboard and focus behavior, and the criterion that comes up most is 4.1.2 Name, Role, Value by a wide margin. That is the workflow both later products are built around: say what you saw, and let the software do the lookup." },
+  { type: "p", text: "The tool also showed me how people describe accessibility problems when nobody gives them a form. They write one or two plain sentences. The largest group is about keyboard and focus behavior, and the criterion that comes up most is 4.1.2 Name, Role, Value by a wide margin. That is the workflow both later products are built around: say what you saw, and let the software do the lookup." },
 
   { type: "h2", text: "Going all in on A11y Logger" },
   { type: "p", text: "With that signal I committed to the full product. A11y Logger grouped issues into assessments and projects, used AI to expand a short description into a complete issue, and generated reports from the issues, including a draft VPAT. The report generator ran six audience-specific summaries in parallel and merged them, a pattern adapted from Anthropic's parallelization workflow." },
@@ -37,12 +37,12 @@ export const body: Block[] = [
     items: [
       "Logging time fell 24% on medium issues (195 seconds against 256) and on hard issues (312 against 408).",
       "The usability score (SUS) was 79.1 for A11y Logger and 66.2 for people's current tools.",
-      "68% of participants accepted the AI-written conformance text without editing. The other 32% changed a few words. Nobody rewrote it.",
+      "6 of the 8 participants who produced VPATs accepted the AI-written conformance text without editing. The other 2 made edits. Nobody rewrote it.",
       "17 of 18 said they would be interested in a paid, hosted version.",
     ],
   },
   { type: "figure", src: `${IMG}/research-slide.webp`, width: 1220, height: 689, alt: "Bar chart of mean seconds to log an issue, A11y Logger against current tool. Easy: 58 and 55. Medium: 195 and 256. Hard: 312 and 408. All issues: 163 and 206.", caption: "Time to log by difficulty" },
-  { type: "p", text: "The finding I learned the most from was where the tool did not help. On simple issues with one obvious criterion, A11y Logger was no faster than a spreadsheet. All of its advantage came from the 30% or so of issues that need research across several criteria." },
+  { type: "p", text: "The finding I learned the most from was where the tool did not help. On simple issues with one obvious criterion, A11y Logger was no faster than a spreadsheet. All of its advantage came from the medium and hard issues, about 60% of those logged, which need research across several criteria." },
 
   { type: "h2", text: "What the feedback asked for" },
   { type: "p", text: "I presented the tool and the study to my accessibility team at T-Mobile. Between that room and the study sessions, the same requests kept coming up, and none of them were about logging faster." },
@@ -55,15 +55,15 @@ export const body: Block[] = [
       "*The VPAT.* This was the part people liked most. They wanted finer control over the document and a real way to publish it.",
     ],
   },
-  { type: "p", text: "I had built a logger for an individual, shaped by how I work. The people I tested with work in teams, inside companies, with a ticket system they do not control. A11y Logger's data model and screens assumed none of that. Adding it on top would have meant fighting my own foundation, so I started over. The new product is called Axis." },
+  { type: "p", text: "I had built a logger for an individual, shaped by how I work. The people I tested with work in teams, inside companies, with a ticket system they do not control. A11y Logger's data model and screens assumed none of that. Adding all that on top would have meant fighting my own foundation, so I started over. The new product is called Axis." },
 
   { type: "h2", text: "The research in between" },
   { type: "p", text: "While this was happening I was writing [Trust as a resource AI products borrow and rarely repay](/work/trust-as-resource). Its argument is that AI products are designed to make people confident, and that confidence beyond what the system can do does not last." },
-  { type: "p", text: "The study had just shown me that 68% of professionals accepted AI-written conformance text without changing a word. In a usability test that is a good result. In a legal document that a company hands to its customers, it is the exact risk the paper describes. So the paper set the rules for every AI feature in Axis:" },
+  { type: "p", text: "The study had just shown me that 6 of 8 professionals accepted AI-written conformance text without changing a word. In a usability test that is a good result. In a legal document that a company hands to its customers, it is the exact risk the paper describes. So the paper set the rules for every AI feature in Axis:" },
   {
     type: "ul",
     items: [
-      "Anything the AI writes is tagged \"AI draft\" until a person reviews or edits it.",
+      "Anything the AI writes is tagged \"AI draft\" until a person marks it reviewed.",
       "A report cannot be published while any draft is unreviewed, and the publisher's name goes on the published version.",
       "There is no \"mark all as reviewed\" button. A person approves each row.",
       "AI is never required. Every issue and every report can be written by hand.",
@@ -108,7 +108,7 @@ export const body: Block[] = [
   { type: "p", text: "The retest story changed twice in review. The first build split the workflow by plan: free accounts got a simple \"Mark fixed\" button and an upgrade notice. Using it, I saw that this gave free users a weaker definition of fixed, and a report has to be defensible whoever writes it. I made the workflow the same on both plans." },
   { type: "p", text: "The next day I renamed the statuses. \"Fixed\" claimed something nobody had checked yet. It became \"Ready for retest\", and \"Verified\" became \"Resolved\"." },
   { type: "h3", text: "How to use" },
-  { type: "p", text: "Only after a story passes review do I write its instructions. By then I have done the task many times, so the steps take a few minutes. These are the steps for the retest queue, as they sit in the repository:" },
+  { type: "p", text: "Only after a story passes review do I write its instructions. By then I have done the task many times, so the steps take a few minutes. These are the steps for the retest queue, slightly shortened from the ones in the repository:" },
   {
     type: "ol",
     items: [
@@ -139,5 +139,5 @@ export const body: Block[] = [
   { type: "p", text: "The instructions are worth more than a help page. Each one is a tested description of how to do one task in the interface, tied to the story it serves. Together they will be the help section. They will also be what an AI inside Axis follows when someone asks it to do something: find the story that matches the request, and carry out the steps." },
   { type: "p", text: "The goal is an app that can be run by asking, in text or by voice. The groundwork is being laid one story at a time, by a person who has done each task by hand." },
   { type: "p", text: "The loop is still running. This month a program manager told me she would like Axis to show which Jira tickets have a comment waiting on her. \"I want to see what I have to do each day in regards to ticket management,\" she said. That story is not in the inventory yet, and it is not a priority. It will get a row, a reason and a place in line, like the rest." },
-  { type: "p", text: "Axis is a working prototype today. Its backend is next." },
+  { type: "p", text: "Axis is a working prototype today. Its back end is next." },
 ];
