@@ -27,7 +27,7 @@ export const projects: Project[] = [
     kind: "github",
     repos: ["MyLightIsOn/panoply-english"],
     summary:
-      "My niece in Hong Kong wanted to learn about the human body and we couldn't find an English book for her. What began as one book is now an app for making them, shaped by what she asked for.",
+      "My niece in Hong Kong wanted to learn about the human body, but we couldn't find an English book for her. What began as one book is now an app for making them, shaped by what she asked for.",
   },
   {
     id: "mobile-mystery-house",
