@@ -2299,11 +2299,11 @@ ul {
   border-radius: 20px;
 }
 
-.dg-chain .mine {
+.dg-chain :is(.mine, .travels) {
   --c: #7c9cff;
 }
 
-.dg-chain .ai {
+.dg-chain :is(.ai, .partial) {
   --c: #f08fa8;
 }
 

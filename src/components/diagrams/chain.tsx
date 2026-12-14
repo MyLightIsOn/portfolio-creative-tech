@@ -1,16 +1,17 @@
-type Tone = "mine" | "ai" | "planned";
+type Tone = "mine" | "ai" | "planned" | "travels" | "partial";
 
 type Props = {
+  eyebrow?: string;
   title: string;
   legend: { tone: Tone; label: string }[];
   steps: { name: string; holds: string; tag: string; tone: Tone; link?: string }[];
 };
 
 /** A numbered chain of steps, each the input to the next. */
-export function Chain({ title, legend, steps }: Props) {
+export function Chain({ eyebrow = "Method", title, legend, steps }: Props) {
   return (
     <div className="dg dg-chain">
-      <p className="eyebrow">Method</p>
+      <p className="eyebrow">{eyebrow}</p>
       <p className="title">{title}</p>
       <ul className="legend">
         {legend.map((item) => (

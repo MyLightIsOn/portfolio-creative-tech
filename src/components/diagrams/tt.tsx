@@ -1,31 +1,18 @@
+import type { ComponentProps } from "react";
+import { Chain } from "./chain";
+
 /** Polanyi's gap as the article frames it: what a pipeline inherits from the method and what it does not. */
 export function TtLayers() {
-  const layers = [
-    { name: "Expertise", holds: "Context, judgment, pattern recognition", verdict: "Travels only in part", tone: "warm", link: "interprets" },
-    { name: "Procedure", holds: "Test IDs, steps, fixed verdicts", verdict: "Travels", tone: "cool", link: "evaluates" },
-    { name: "Evidence", holds: "DOM, browser state, interaction", verdict: "Travels", tone: "cool" },
+  const steps: ComponentProps<typeof Chain>["steps"] = [
+    { name: "Expertise", holds: "Context, judgment, pattern recognition", tag: "Travels only in part", tone: "partial", link: "interprets" },
+    { name: "Procedure", holds: "Test IDs, steps, fixed verdicts", tag: "Travels", tone: "travels", link: "evaluates" },
+    { name: "Evidence", holds: "DOM, browser state, interaction", tag: "Travels", tone: "travels" },
   ];
-  return (
-    <div className="dg dg-layers">
-      <p className="dg-over">What an AI pipeline inherits from a method written for people</p>
-      <ol>
-        {layers.map((layer) => (
-          <li key={layer.name} className={layer.tone}>
-            <div className="layer">
-              <h3>{layer.name}</h3>
-              <p>{layer.holds}</p>
-              <span className={`tag ${layer.tone}`}>{layer.verdict}</span>
-            </div>
-            {layer.link && (
-              <p className="link">
-                {layer.link} <span aria-hidden="true">↓</span>
-              </p>
-            )}
-          </li>
-        ))}
-      </ol>
-    </div>
-  );
+  const legend: ComponentProps<typeof Chain>["legend"] = [
+    { tone: "travels", label: "Travels" },
+    { tone: "partial", label: "Travels only in part" },
+  ];
+  return <Chain eyebrow="Inheritance" title="What an AI pipeline inherits from a method written for people" legend={legend} steps={steps} />;
 }
 
 /** Exam scores at each milestone, as reported in the article. Bars are to scale, from zero. */
