@@ -1,4 +1,4 @@
-import type { Project } from "./types";
+import type { Project, ProjectKind } from "./types";
 
 /** Everything showcased. GitHub projects list their repos ("owner/name"); the rest link out. */
 export const projects: Project[] = [
@@ -132,6 +132,9 @@ export const projects: Project[] = [
       "My AI master's capstone is a prototype that reads bilingual math storybooks aloud and helps parents start math conversations at home, in English, Spanish or both. It runs on a laptop, and it is not ready for children yet.",
   },
 ];
+
+/** What each kind of page is called. */
+export const KIND: Record<ProjectKind, string> = { github: "Project", design: "Case study", research: "Case study", paper: "Paper", capstone: "Capstone" };
 
 /** Only these have commits, so only these appear in the galaxy. Most have no page yet. */
 export const galaxyProjects = projects.filter((p) => p.kind === "github");

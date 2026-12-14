@@ -15,9 +15,9 @@ import { body as mysteryBody } from "@/content/mobile-mystery-house";
 import { body as governanceBody } from "@/content/a11y-governance";
 import { body as policyBody } from "@/content/ai-policy-brief";
 import { body as capstoneBody } from "@/content/ai-capstone";
-import { featuredProjects, pages, research, writing } from "@/lib/projects";
-import { site } from "@/lib/site";
-import type { Block, ProjectKind } from "@/lib/types";
+import { featuredProjects, KIND, pages, research, writing } from "@/lib/projects";
+import { openGraph, site } from "@/lib/site";
+import type { Block } from "@/lib/types";
 
 /** Full text for projects that have it. Kept out of projects.ts so the home page does not ship it. */
 const bodies: Record<string, Block[]> = {
@@ -35,7 +35,6 @@ const bodies: Record<string, Block[]> = {
   "human-in-the-loop": loopBody,
 };
 
-const KIND: Record<ProjectKind, string> = { github: "Project", design: "Case study", research: "Case study", paper: "Paper", capstone: "Capstone" };
 const WORDS_PER_MINUTE = 230;
 
 /** Reading time for the prose only: references and captions are not read start to finish. */
@@ -68,7 +67,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { id } = await params;
   const project = pages.find((p) => p.id === id);
-  return { title: project?.title, description: project?.summary };
+  return { title: project?.title, description: project?.summary, openGraph: { ...openGraph, type: "article" } };
 }
 
 export default async function CaseStudy({ params }: Props) {
