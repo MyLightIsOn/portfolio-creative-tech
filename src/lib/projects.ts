@@ -39,8 +39,6 @@ export const projects: Project[] = [
       "An escape room you can only solve with a phone screen reader, built to show designers at T-Mobile what using one is like. About 200 people joined the talk, 73% of the sessions that morning solved all six puzzles, and the design team added it to their onboarding.",
     links: [{ label: "Play Mobile Mystery House", href: "https://a11ymysteryhouse.com/" }],
   },
-  { id: "cookie-dough", title: "cookie-dough", tint: "#d3a8ff", kind: "github", repos: ["MyLightIsOn/cookie-dough"] },
-
   {
     id: "mandarin-app",
     title: "Mandarin Learning App",
