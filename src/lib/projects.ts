@@ -129,7 +129,7 @@ export const projects: Project[] = [
     kind: "capstone",
     repos: [],
     summary:
-      "My AI master's capstone: a prototype that reads bilingual math storybooks aloud and helps parents start math conversations at home, in English, Spanish or both. It runs on a laptop, and it is not ready for children yet.",
+      "My AI master's capstone is a prototype that reads bilingual math storybooks aloud and helps parents start math conversations at home, in English, Spanish or both. It runs on a laptop, and it is not ready for children yet.",
   },
 ];
 

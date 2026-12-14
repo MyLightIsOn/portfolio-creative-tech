@@ -9,7 +9,7 @@ export const body: Block[] = [
   { type: "p", text: "Our project partner, a researcher at Purdue's College of Education, runs a bilingual story time and math program with public libraries around Lafayette. In an earlier pilot with eight Spanish and English families, parents valued good guiding questions but could not come up with them on the spot. They mixed languages freely (\"We Spanglish everything in the house\"), and many did not want another tablet. They were open to a small companion for 5 to 15 minutes at a time." },
   { type: "p", text: "That was the brief for my AI master's capstone, built by a team of six graduate students. Robi reads a bilingual math storybook aloud, asks one question per page and responds to the child and the parent. The parent starts each session and can stop or correct it at any time." },
 
-  { type: "h2", text: "One rule: code owns the facts" },
+  { type: "h2", text: "Code owns the facts" },
   { type: "p", text: "Our first full evaluation, at the end of September, shaped everything after it. Asked about pictures it could not see, Robi claimed to know what was in them in all six repeat trials. When a safety filter blocked a reply, it went silent. A child's worrying disclosure was handled badly in all six tries." },
   { type: "p", text: "The pattern was clear. Rules enforced in code held in every test. Rules that existed only as instructions in a prompt broke repeatedly against the real model. So the code holds the book, the page and the question, calculates every number and decides right or wrong where there is a verified answer key. The language model only writes the conversational prose, and a blocked reply now gets a fallback in place of silence." },
   { type: "figure", src: `${IMG}/architecture.png`, width: 1342, height: 602, alt: "Architecture diagram. The voices of parent and child go to speech-to-text on a laptop, then to a code controller that owns pages, questions, math and answer keys, then to the Gemma model, which writes prose and sees the page image. Safety checks filter the reply before text-to-speech speaks it. The robot's Raspberry Pi shows the face.", caption: "Speech goes through the code controller first, and every reply passes the safety checks before it is spoken" },
@@ -30,7 +30,7 @@ export const body: Block[] = [
   { type: "p", text: "The most serious gap is disclosure. An earlier build had a check for a child saying something worrying, and it was not carried over to the final one. A few spoken probes about guns and knives got no harmful instructions, which is far from a proper safety test." },
 
   { type: "h2", text: "Where it ended up" },
-  { type: "p", text: "Robi is a tested prototype with known limits. The math was the strongest result: no rule violations across 357 generated problems, and all 22 story problems matched an independent checker. It is ready to demo to researchers and not ready to be used by children." },
+  { type: "p", text: "Robi is a tested prototype with known limits. The math was the strongest result, with no rule violations across 357 generated problems and all 22 story problems matching an independent checker. It is ready to demo to researchers and not ready to be used by children." },
   { type: "p", text: "All testing was done by adults or with synthetic voices, and no child data was collected. We don't know how well it recognizes a real four-year-old, or whether it helps anyone learn math. Family studies are planned for spring 2027 under a new ethics review." },
 
   { type: "h2", text: "What should happen next" },
