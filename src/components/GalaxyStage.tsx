@@ -100,7 +100,11 @@ export function GalaxyStage({ data }: { data: Dataset | null }) {
       skip.current();
       setActive(null);
       setHover(null);
-    } else if (wasEmail.current) document.querySelector<HTMLElement>('.links a[href="/email"]')?.focus();
+    } else if (wasEmail.current) {
+      // On a phone the link is inside the menu, which may have closed; the Contact tab takes the focus then.
+      const link = document.querySelector<HTMLElement>('.links a[href="/email"]');
+      (link?.offsetParent ? link : document.querySelector<HTMLElement>('.tabs [data-for="contact"]'))?.focus();
+    }
     wasEmail.current = email;
   }, [email]);
   useEffect(() => scene.current?.setHeld(hover !== null || leaving), [hover, leaving]);
@@ -180,13 +184,16 @@ export function GalaxyStage({ data }: { data: Dataset | null }) {
       <ProjectNav active={active} onActive={setActive} onOpen={open} />
       {data && (
         <details className="about">
-          <summary>About this galaxy</summary>
+          <summary>
+            <span>About this galaxy</span>
+          </summary>
           <p>{summaryText(data)}</p>
           <p>
             Every star is a commit I made on GitHub. The oldest sit at the center, and newer work spirals out toward the
             edge.
           </p>
-          <p>Hover or tap a star to see its project and date. Some entries under Projects have stars of their own: point to one to light them up.</p>
+          <p>Hover or tap a star to see its project and date.
+            <span className="wide-only"> Some entries under Projects have stars of their own: point to one to light them up.</span></p>
           <p>It refreshes from GitHub on its own, so the galaxy grows as I work.</p>
         </details>
       )}

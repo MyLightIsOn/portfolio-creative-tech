@@ -527,7 +527,7 @@ ul {
 /* Phone: the list becomes a bottom sheet and the galaxy fits in the space above it. */
 @media (max-width: 720px) {
   .home {
-    --sheet: 234px;
+    --sheet: 60px;
   }
 
   .galaxy,
@@ -542,7 +542,7 @@ ul {
   }
 
   .who h1 {
-    max-width: calc(100vw - 200px);
+    max-width: calc(100vw - 92px);
     font-size: 26px;
   }
 
@@ -555,8 +555,44 @@ ul {
   }
 
   .about {
-    top: 18px;
+    top: 16px;
     right: 14px;
+  }
+
+  /* The button is a question mark; its words stay for screen readers. */
+  .about summary {
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+  }
+
+  .about summary::before {
+    content: "?";
+    content: "?" / "";
+    font-size: 16px;
+  }
+
+  .about[open] summary::before {
+    content: "×";
+    content: "×" / "";
+    font-size: 20px;
+  }
+
+  .about summary span,
+  .wide-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .about[open] summary {
+    display: flex;
+    margin-left: auto;
+    padding: 0;
   }
 
   .hint {
@@ -571,7 +607,10 @@ ul {
     width: auto;
     max-height: none;
     overflow: visible;
-    padding: 10px 14px calc(8px + env(safe-area-inset-bottom));
+    /* The tabs stay at the bottom and the chosen list opens above them. */
+    display: flex;
+    flex-direction: column-reverse;
+    padding: 8px 14px calc(8px + env(safe-area-inset-bottom));
     background: #06080fd9;
     border-top: 1px solid var(--line);
     border-radius: 18px 18px 0 0;
@@ -581,8 +620,8 @@ ul {
 
   .tabs {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 4px;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2px;
     padding: 3px;
     background: #0d111d;
     border: 1px solid var(--line);
@@ -590,7 +629,8 @@ ul {
   }
 
   .tabs button {
-    min-height: 34px;
+    min-height: 36px;
+    letter-spacing: 0.08em;
     background: none;
     border: 0;
     border-radius: 999px;
@@ -598,21 +638,28 @@ ul {
     cursor: pointer;
   }
 
-  .tabs button[aria-pressed="true"] {
+  .tabs button[aria-expanded="true"] {
     background: #1c2338;
     color: var(--ink);
   }
 
   .side nav h2,
+  .side:not([data-tab]) :is(nav, .links),
+  .side[data-tab="contact"] nav,
+  .side:not([data-tab="contact"]) .links,
   .side[data-tab="projects"] .group:not(.projects),
   .side[data-tab="research"] .group:not(.research),
   .side[data-tab="writing"] .group:not(.writing) {
     display: none;
   }
 
+  .side :is(nav, .links) {
+    animation: rise 0.2s ease;
+  }
+
   .side nav ul {
     max-height: 38dvh;
-    margin-top: 6px;
+    margin-bottom: 6px;
     overflow-y: auto;
     overscroll-behavior: contain;
   }
@@ -642,14 +689,27 @@ ul {
     font-size: 16px;
   }
 
+  /* Under Contact the links are rows, like the other lists. */
   .side .links {
-    justify-content: space-between;
-    margin-top: 6px;
-    padding: 6px 6px 0;
+    flex-direction: column;
+    gap: 0;
+    margin: 0 0 6px;
+    padding: 0;
+    border: 0;
+    color: var(--soft);
+    font: 16px/1.28 var(--serif);
+    letter-spacing: normal;
+    text-transform: none;
   }
 
-  .links a {
-    padding: 8px 0;
+  .side .links li + li {
+    border-top: 1px solid #1c223380;
+  }
+
+  .side .links a {
+    display: block;
+    padding: 11px 6px;
+    border: 0;
   }
 
   .intro {
@@ -1035,6 +1095,7 @@ ul {
   .hint,
   .case,
   .case-head,
+  .side :is(nav, .links),
   .latest::before {
     animation: none;
   }
@@ -2415,9 +2476,8 @@ ul {
 .who,
 .side,
 .about {
-  transition:
-    opacity 0.8s ease 1.2s,
-    visibility 0s 1.2s;
+  /* Visibility returns at once, ahead of the fade, so the Email link can take focus back. */
+  transition: opacity 0.8s ease 1.2s;
 }
 
 .home:has(.email-card) :is(.who, .side, .about) {
