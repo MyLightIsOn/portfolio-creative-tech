@@ -47,6 +47,16 @@ function minutesToRead(blocks: Block[]): number {
   return Math.max(1, Math.round(words / WORDS_PER_MINUTE));
 }
 
+function BackButton() {
+  return (
+    <Link href="/" className="back-button" aria-label="Back to the galaxy" title="Back to the galaxy">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <path d="M19 12H5M11 6l-6 6 6 6" />
+      </svg>
+    </Link>
+  );
+}
+
 type Props = { params: Promise<{ id: string }> };
 
 export const dynamicParams = false;
@@ -75,9 +85,7 @@ export default async function CaseStudy({ params }: Props) {
     <main className="case" style={{ "--tint": project.tint } as React.CSSProperties}>
       <div className="reading-progress" aria-hidden="true" />
       <div className="case-bar">
-        <Link href="/" className="back">
-          <span aria-hidden="true">←</span> Back to the galaxy
-        </Link>
+        <BackButton />
         <span className="case-owner">
           {site.name} - {site.role}
         </span>
@@ -117,9 +125,7 @@ export default async function CaseStudy({ params }: Props) {
           </Link>
         )}
         <div className="foot-row">
-          <Link href="/" className="back">
-            <span aria-hidden="true">←</span> Back to the galaxy
-          </Link>
+          <BackButton />
           <SiteLinks />
         </div>
       </footer>
