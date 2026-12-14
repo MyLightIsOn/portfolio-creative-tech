@@ -3,6 +3,7 @@ import { EffectComposer } from "three/addons/postprocessing/EffectComposer.js";
 import { OutputPass } from "three/addons/postprocessing/OutputPass.js";
 import { RenderPass } from "three/addons/postprocessing/RenderPass.js";
 import { UnrealBloomPass } from "three/addons/postprocessing/UnrealBloomPass.js";
+import { createBlackHole } from "./blackHole";
 import type { Star } from "@/lib/layout";
 import { starColor } from "@/lib/starColor";
 import type { Dataset, Project } from "@/lib/types";
@@ -14,6 +15,8 @@ export type GalaxyScene = {
   screenPositions(): Float32Array;
   screenPosition(starIndex: number): { x: number; y: number };
   flyTo(starIndex: number): Promise<void>;
+  /** Flies into the galaxy's center and reveals the black hole, or comes back out. */
+  setBlackHole(open: boolean): void;
   dispose(): void;
 };
 
@@ -23,8 +26,14 @@ const FOV = 45;
 const RADIUS = 128;
 const SPIN = 0.012; // radians per second
 const BLOOM = { strength: 0.55, radius: 0.25, threshold: 0.35 };
+// The disc is a solid sheet of light, so it needs far less glow than separate stars.
+const HOLE_GLOW = 0.22;
 // Aim below the middle: perspective makes the near half of the disc look larger.
 const CENTER = new THREE.Vector3(0, -16, 0);
+const CORE = new THREE.Vector3();
+// The flight into the black hole: how long it takes and how close it gets.
+const HOLE_SECONDS = 2.4;
+const CORE_DISTANCE = 16;
 
 const vertexShader = /* glsl */ `
   attribute float aT;
@@ -95,7 +104,7 @@ export function createGalaxyScene(
   stars: Star[],
   data: Dataset,
   projects: Project[],
-  { reducedMotion }: { reducedMotion: boolean },
+  { reducedMotion, blackHole }: { reducedMotion: boolean; blackHole: boolean },
 ): GalaxyScene {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: "high-performance" });
 
@@ -160,6 +169,8 @@ export function createGalaxyScene(
   // Set on the scene, not the renderer, so it is color-converted for the glow's buffers.
   scene.background = new THREE.Color(BACKGROUND);
   scene.add(galaxy);
+  const hole = createBlackHole(BACKGROUND);
+  scene.add(hole.mesh);
   const camera = new THREE.PerspectiveCamera(FOV, 1, 1, 3000);
   const composer = new EffectComposer(renderer);
   const bloom = new UnrealBloomPass(new THREE.Vector2(1, 1), BLOOM.strength, BLOOM.radius, BLOOM.threshold);
@@ -173,11 +184,15 @@ export function createGalaxyScene(
   let held = false;
   let wantedMix = 0;
   let frame = 0;
+  // 0 is the galaxy, 1 is the black hole.
+  let depth = blackHole ? 1 : 0;
+  let wantedDepth = depth;
   let last = performance.now();
   const pointer = new THREE.Vector2();
   const parallax = new THREE.Vector2();
   const home = new THREE.Vector3();
   const target = new THREE.Vector3();
+  const core = new THREE.Vector3(0, -Math.sin(TILT), Math.cos(TILT)).multiplyScalar(CORE_DISTANCE);
   let flight: { start: number; from: THREE.Vector3; to: THREE.Vector3; look: THREE.Vector3; done: () => void } | null = null;
 
   function draw(now: number) {
@@ -185,8 +200,14 @@ export function createGalaxyScene(
     last = now;
     if (!reducedMotion) {
       uniforms.uTime.value += dt;
-      if (!held && !flight) galaxy.rotation.z -= SPIN * dt;
+      if (!held && !flight && !wantedDepth) galaxy.rotation.z -= SPIN * dt;
+      hole.uniforms.uTime.value += dt;
     }
+    const step = reducedMotion ? 1 : dt / HOLE_SECONDS;
+    depth += Math.max(-step, Math.min(step, wantedDepth - depth));
+    hole.uniforms.uOpen.value = ease(Math.max(0, (depth - 0.45) / 0.55));
+    hole.mesh.visible = depth > 0.45;
+    bloom.strength = THREE.MathUtils.lerp(BLOOM.strength, HOLE_GLOW, hole.uniforms.uOpen.value);
     uniforms.uMix.value += (wantedMix - uniforms.uMix.value) * (reducedMotion ? 1 : Math.min(1, dt * 8));
 
     if (flight) {
@@ -197,7 +218,9 @@ export function createGalaxyScene(
     } else {
       if (!held) parallax.lerp(pointer, Math.min(1, dt * 2));
       camera.position.set(home.x + parallax.x * 7, home.y + parallax.y * 5, home.z);
-      camera.lookAt(CENTER);
+      const k = ease(Math.min(1, depth / 0.8));
+      camera.position.lerp(core, k);
+      camera.lookAt(target.copy(CENTER).lerp(CORE, k));
     }
     composer.render();
   }
@@ -218,6 +241,9 @@ export function createGalaxyScene(
     composer.setSize(width, height);
     camera.aspect = width / height;
     camera.updateProjectionMatrix();
+    hole.uniforms.uSize.value.set(width * ratio, height * ratio);
+    // Big enough to ring the card in the middle of the view.
+    hole.uniforms.uRadius.value = ratio * Math.max(0.24 * Math.min(width, height), Math.min(0.2 * height, 0.36 * width));
     const half = Math.tan(THREE.MathUtils.degToRad(FOV / 2));
     // Fit the tilted disc: narrow screens are limited by width, wide ones by height.
     const distance = Math.max(RADIUS / (half * camera.aspect), (RADIUS * Math.cos(TILT)) / half + RADIUS * Math.sin(TILT));
@@ -231,7 +257,9 @@ export function createGalaxyScene(
     pointer.set((event.clientX / window.innerWidth) * 2 - 1, 1 - (event.clientY / window.innerHeight) * 2);
   };
 
-  window.addEventListener("resize", resize);
+  // The canvas itself changes size on phones when the menu gives way to the black hole.
+  const observer = new ResizeObserver(resize);
+  observer.observe(canvas);
   window.addEventListener("pointermove", onPointer);
   resize();
   if (!reducedMotion) frame = requestAnimationFrame(loop);
@@ -282,9 +310,14 @@ export function createGalaxyScene(
         flight = { start: performance.now(), from: camera.position.clone(), to, look, done };
       });
     },
+    setBlackHole(open) {
+      wantedDepth = open ? 1 : 0;
+      redraw();
+    },
     dispose() {
       cancelAnimationFrame(frame);
-      window.removeEventListener("resize", resize);
+      observer.disconnect();
+      hole.dispose();
       window.removeEventListener("pointermove", onPointer);
       geometry.dispose();
       material.dispose();

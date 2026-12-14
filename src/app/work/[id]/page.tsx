@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PaperBody } from "@/components/PaperBody";
+import { SiteLinks } from "@/components/SiteLinks";
 import { body as trustBody } from "@/content/trust-as-resource";
 import { body as designSystemsBody } from "@/content/accessible-design-systems";
 import { body as loopBody } from "@/content/human-in-the-loop";
@@ -119,13 +120,7 @@ export default async function CaseStudy({ params }: Props) {
           <Link href="/" className="back">
             <span aria-hidden="true">←</span> Back to the galaxy
           </Link>
-          <ul className="links">
-            {site.links.map((link) => (
-              <li key={link.label}>
-                <a href={link.href}>{link.label}</a>
-              </li>
-            ))}
-          </ul>
+          <SiteLinks />
         </div>
       </footer>
     </main>

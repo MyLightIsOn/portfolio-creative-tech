@@ -2409,3 +2409,111 @@ ul {
     gap: 8px;
   }
 }
+
+/* ---------- Email: the black hole ---------- */
+
+.who,
+.side,
+.about {
+  transition:
+    opacity 0.8s ease 1.2s,
+    visibility 0s 1.2s;
+}
+
+.home:has(.email-card) :is(.who, .side, .about) {
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.5s ease,
+    visibility 0s 0.5s;
+}
+
+.home:has(.email-card) :is(.galaxy, .still) {
+  height: 100%;
+}
+
+.home:has(.email-card) .still {
+  display: none;
+}
+
+.still-hole {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 50%, #000 0 23vmin, #ffd696 23.6vmin, #ffb45a55 27vmin, #5f7fe022 36vmin, var(--bg) 52vmin);
+}
+
+.email-card {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 3;
+  translate: -50% -50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  width: max-content;
+  max-width: calc(100vw - 32px);
+  padding: 26px 34px 22px;
+  text-align: center;
+  background: #0a0d1780;
+  border: 1px solid #e4ebff26;
+  border-radius: 18px;
+  backdrop-filter: blur(14px);
+  /* Waits for the flight to arrive. */
+  animation: fade-in 0.8s ease 1.7s both;
+}
+
+.email-card:focus {
+  outline: none;
+}
+
+.email-card h2,
+.email-card .copy {
+  font: 11px var(--mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.email-card h2 {
+  color: var(--gold);
+}
+
+.email-card .address {
+  font: 500 clamp(17px, 5.2vw, 27px) / 1.2 var(--serif);
+  overflow-wrap: anywhere;
+  text-decoration: underline;
+  text-decoration-color: #e4ebff55;
+  text-underline-offset: 5px;
+}
+
+.email-card .copy {
+  min-height: 36px;
+  padding: 0 18px;
+  color: var(--ink);
+  background: #e4ebff14;
+  border: 1px solid #e4ebff33;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.email-card .copy:hover {
+  background: #e4ebff26;
+}
+
+.email-card .back {
+  color: var(--soft);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .who,
+  .side,
+  .about,
+  .home:has(.email-card) :is(.who, .side, .about) {
+    transition: none;
+  }
+
+  .email-card {
+    animation: none;
+  }
+}

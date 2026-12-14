@@ -4,13 +4,15 @@ import { sampleDataset } from "@/lib/sample";
 
 export const revalidate = 3600;
 
-export default async function Home() {
+/** Home and /email share this layout, so the canvas survives the flight between them. */
+export default async function GalaxyLayout({ children }: { children: React.ReactNode }) {
   const loaded = await getDataset();
   const data = loaded ?? (process.env.NODE_ENV === "development" ? sampleDataset() : null);
 
   return (
     <main className="home">
       <GalaxyStage data={data} />
+      {children}
     </main>
   );
 }

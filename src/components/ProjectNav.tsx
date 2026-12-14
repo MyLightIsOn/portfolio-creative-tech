@@ -5,6 +5,7 @@ import { useRef, useState } from "react";
 import { featuredProjects, research, writing } from "@/lib/projects";
 import type { Project } from "@/lib/types";
 import { site } from "@/lib/site";
+import { SiteLinks } from "./SiteLinks";
 
 type Props = {
   active: string | null;
@@ -84,13 +85,7 @@ export function ProjectNav({ active, onActive, onOpen }: Props) {
           ))}
         </div>
         <nav aria-label="Work">{groups.map((group) => renderList(group.id, group.heading, group.items))}</nav>
-        <ul className="links">
-          {site.links.map((link) => (
-            <li key={link.label}>
-              <a href={link.href}>{link.label}</a>
-            </li>
-          ))}
-        </ul>
+        <SiteLinks />
       </div>
     </>
   );

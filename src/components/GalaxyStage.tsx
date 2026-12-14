@@ -1,12 +1,13 @@
 "use client";
 
-import { useRouter } from "next/navigation";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { usePathname, useRouter } from "next/navigation";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { formatDay, lastCommitLabel, summaryText } from "@/lib/format";
 import { layoutStars, timeAt } from "@/lib/layout";
 import { pickNearest } from "@/lib/pick";
 import { galaxyProjects } from "@/lib/projects";
 import type { Dataset } from "@/lib/types";
+import { EmailCard } from "./EmailCard";
 import { createGalaxyScene, type GalaxyScene } from "./galaxyScene";
 import { ProjectNav } from "./ProjectNav";
 import { StarCard, type Hover } from "./StarCard";
@@ -17,6 +18,13 @@ let introSeen = false;
 
 export function GalaxyStage({ data }: { data: Dataset | null }) {
   const router = useRouter();
+  const email = usePathname() === "/email";
+  const emailNow = useRef(email);
+  emailNow.current = email;
+  // Arriving at /email from outside opens on the black hole; from within the site it flies there.
+  const seenBefore = useRef(introSeen);
+  const wasEmail = useRef(false);
+  const close = useCallback(() => router.push("/", { scroll: false }), [router]);
   const canvas = useRef<HTMLCanvasElement>(null);
   const counter = useRef<HTMLParagraphElement>(null);
   const label = useRef<HTMLParagraphElement>(null);
@@ -43,7 +51,10 @@ export function GalaxyStage({ data }: { data: Dataset | null }) {
     };
     let galaxy: GalaxyScene;
     try {
-      galaxy = createGalaxyScene(element, stars, data, galaxyProjects, { reducedMotion });
+      galaxy = createGalaxyScene(element, stars, data, galaxyProjects, {
+        reducedMotion,
+        blackHole: emailNow.current && !seenBefore.current,
+      });
     } catch {
       return useStill();
     }
@@ -59,7 +70,8 @@ export function GalaxyStage({ data }: { data: Dataset | null }) {
     };
     skip.current = finish;
 
-    if (reducedMotion || introSeen) finish();
+    galaxy.setBlackHole(emailNow.current);
+    if (reducedMotion || introSeen || emailNow.current) finish();
     else {
       const start = performance.now();
       const step = (now: number) => {
@@ -82,6 +94,15 @@ export function GalaxyStage({ data }: { data: Dataset | null }) {
   }, [data, stars]);
 
   useEffect(() => scene.current?.setActiveProject(active), [active]);
+  useEffect(() => {
+    scene.current?.setBlackHole(email);
+    if (email) {
+      skip.current();
+      setActive(null);
+      setHover(null);
+    } else if (wasEmail.current) document.querySelector<HTMLElement>('.links a[href="/email"]')?.focus();
+    wasEmail.current = email;
+  }, [email]);
   useEffect(() => scene.current?.setHeld(hover !== null || leaving), [hover, leaving]);
 
   // "last commit ..." follows the newest star as the galaxy turns.
@@ -109,7 +130,7 @@ export function GalaxyStage({ data }: { data: Dataset | null }) {
   }, [intro, data, stars]);
 
   function showStarAt(event: React.PointerEvent, reach: number) {
-    if (!scene.current || leaving) return;
+    if (!scene.current || leaving || email) return;
     const positions = scene.current.screenPositions();
     const index = pickNearest(positions, event.clientX, event.clientY, reach);
     setHover(index === null ? null : { index, x: positions[index * 2], y: positions[index * 2 + 1] });
@@ -149,11 +170,13 @@ export function GalaxyStage({ data }: { data: Dataset | null }) {
         <img className="still" src="/galaxy.svg" alt="" />
       </noscript>
       {hover && hovered && data && <StarCard repo={data.repos[hovered.repo]} time={hovered.time} x={hover.x} y={hover.y} />}
-      {latest && !intro && !leaving && !hover && (
+      {latest && !intro && !leaving && !hover && !email && (
         <p ref={label} className="latest">
           {latest}
         </p>
       )}
+      {email && (still || stars.length === 0) && <div className="still-hole" aria-hidden="true" />}
+      {email && <EmailCard onClose={close} />}
       <ProjectNav active={active} onActive={setActive} onOpen={open} />
       {data && (
         <details className="about">
@@ -167,7 +190,7 @@ export function GalaxyStage({ data }: { data: Dataset | null }) {
           <p>It refreshes from GitHub on its own, so the galaxy grows as I work.</p>
         </details>
       )}
-      {!intro && !still && stars.length > 0 && (
+      {!intro && !still && !email && stars.length > 0 && (
         <p className="hint" aria-hidden="true">
           Each star is a commit. Hover one.
         </p>
