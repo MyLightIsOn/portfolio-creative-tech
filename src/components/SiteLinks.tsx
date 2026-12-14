@@ -6,7 +6,7 @@ export function SiteLinks() {
     <ul className="links">
       {site.links.map((link) => (
         <li key={link.label}>
-          {link.href.startsWith("/") ? (
+          {link.href.startsWith("/") && !link.href.endsWith(".pdf") ? (
             <Link href={link.href} scroll={false}>
               {link.label}
             </Link>
