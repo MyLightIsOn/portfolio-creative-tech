@@ -1,7 +1,7 @@
 /** Placeholder details: edit these. */
 export const site = {
   name: "Lawrence Moore",
-  role: "Creative Technologist & Design Engineering",
+  role: "Creative Technologist & Design Engineer",
   description: "A galaxy made from every commit.",
   links: [
     { label: "Email", href: "/email" },
