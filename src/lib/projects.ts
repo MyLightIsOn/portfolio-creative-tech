@@ -56,10 +56,6 @@ export const projects: Project[] = [
     ],
     summary:
       "A Chinese dictionary and AI exercise generator for Mandarin learners, designed around the problems I ran into in five years of studying with other apps.",
-    links: [
-      { label: "Proof of concept on GitHub", href: "https://github.com/MyLightIsOn/practice-chinese-poc" },
-      { label: "API on GitHub", href: "https://github.com/MyLightIsOn/practice-chinese-fastapi" },
-    ],
   },
 
   {

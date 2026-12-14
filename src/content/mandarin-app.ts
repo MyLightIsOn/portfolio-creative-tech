@@ -11,8 +11,8 @@ export const body: Block[] = [
   { type: "h2", text: "Problem" },
   { type: "p", text: "I've been learning Chinese as a hobby for five years. During that time, I've tried many language learning apps. Learning a language requires tackling several different skills at once: vocabulary, grammar, pronunciation, reading comprehension, and listening. Some apps are strong in one area, but few manage to cover them all effectively." },
   { type: "p", text: "Naturally, this comes at a cost. The best apps are paid, and understandably so. It takes significant resources to build high-quality, varied content. But beyond cost, there are deeper issues that often make these tools less effective for long-term learners." },
-  { type: "p", text: "Most apps are student-focused — they tend to be designed for college-aged learners or students studying abroad, with early lessons centered on topics like school, classes, and dating. For older professionals, this content can feel irrelevant or even off-putting in the early stages." },
-  { type: "p", text: "The content becomes repetitive. Since most app content is pre-written and rarely updated, heavy users like me eventually start memorizing answers rather than truly understanding the material. This undermines meaningful learning and retention." },
+  { type: "p", text: "Most apps are student-focused. They tend to be designed for college-aged learners or students studying abroad, with early lessons centered on topics like school, classes, and dating. For older professionals, this content can feel irrelevant or even off-putting in the early stages." },
+  { type: "p", text: "Another problem is that the content becomes repetitive. Since most app content is pre-written and rarely updated, heavy users like me eventually start memorizing answers rather than truly understanding the material. This undermines meaningful learning and retention." },
   { type: "p", text: "To get around these limitations, I started experimenting with AI to support my learning. Initially, I used it to quiz me on vocabulary I struggled with. Then I asked it to generate short paragraphs to practice reading comprehension. That evolved into having entire conversations in Chinese. Each step revealed more possibilities for how AI could transform the way I learn." },
 
   { type: "h2", text: "Competitive analysis" },
@@ -20,7 +20,7 @@ export const body: Block[] = [
   { type: "p", text: "*Gamification* — Nearly all language learning apps incorporate some form of gamification. This makes sense, because outside a classroom setting, it's hard for many people to stay motivated. Gamified elements like points, streaks, and rewards help maintain engagement over time." },
   { type: "p", text: "*Playful style* — In line with gamification, these apps often adopt a visual style similar to mobile games. Bright colors, cute mascots, and satisfying animations are common design choices that make the learning experience feel more fun and approachable." },
   { type: "p", text: "*Guided learning* — These apps are typically aimed at absolute beginners, especially college-aged users. As a result, the learning content is highly structured and simplified, often focused on topics relevant to that demographic." },
-  { type: "figure", src: `${IMG}/hello-chinese.webp`, width: 594, height: 589, alt: "Two screens from the HelloChinese app: a course page with mini-games and lesson topics, and a profile page counting active days and showing earned badges.", caption: "HelloChinese app — competitive reference" },
+  { type: "figure", src: `${IMG}/hello-chinese.webp`, width: 594, height: 589, alt: "Two screens from the HelloChinese app: a course page with mini-games and lesson topics, and a profile page counting active days and showing earned badges.", caption: "HelloChinese app one of the most popular Chinese langauge apps." },
 
   { type: "h2", text: "AI UX considerations" },
   { type: "p", text: "AI is advancing at a rapid pace. My experience using AI to support my Chinese studies has revealed both exciting UX opportunities and unique design challenges. While there's plenty of technical documentation on how to implement AI, there's still a noticeable lack of guidance when it comes to designing user experiences around it." },
@@ -49,15 +49,15 @@ export const body: Block[] = [
 
   { type: "h2", text: "Part 1: Building the dictionary" },
   { type: "p", text: "The foundation of the application is a comprehensive Chinese dictionary. Users can search for words they want to study and save them to their personal dictionary. From there, they can generate a variety of exercises tailored to their selected vocabulary." },
-  { type: "p", text: "To begin, I used CC-CEDICT, an open-source Chinese dictionary with over 120,000 entries. Originally started in 1997, it's a great resource — but it wasn't robust enough for my goals." },
+  { type: "p", text: "To begin, I used CC-CEDICT, an open-source Chinese dictionary with over 120,000 entries. Originally started in 1997, it's a great resource, but it wasn't robust enough for my goals." },
   { type: "figure", src: `${IMG}/cedict-bus-entry.webp`, width: 1202, height: 334, alt: "The CC-CEDICT entry for bus, with four fields: traditional characters, simplified characters, pinyin and definition.", caption: "Original CC-CEDICT entry for “bus”" },
   { type: "p", text: "As shown above, the original entry for \"bus\" in CEDICT contains only four fields. While this is sufficient for general use, I envisioned a more scalable platform that could serve many learners with different needs. This meant expanding each dictionary entry with richer information." },
-  { type: "p", text: "For example, categorizing words by HSK level is essential — this is how many learners assess their proficiency and track progress. Monitoring this over time could yield valuable insights into user learning patterns and help shape future product decisions." },
-  { type: "p", text: "I spent several days gathering supplemental data — such as HSK levels, character radicals, and phonetic systems like bopomofo (used primarily in Taiwan), alongside pinyin (commonly used by English speakers)." },
+  { type: "p", text: "For example, categorizing words by HSK level is essential. This is how many learners assess their proficiency and track progress. Monitoring this over time could yield valuable insights into user learning patterns and help shape future product decisions." },
+  { type: "p", text: "I spent several days gathering supplemental data, such as HSK levels, character radicals, and phonetic systems like bopomofo (used primarily in Taiwan), alongside pinyin (commonly used by English speakers). Python scripts help me update the dictionary." },
   { type: "figure", src: `${IMG}/updated-entry.webp`, width: 1084, height: 1130, alt: "The expanded entry for bus, adding HSK level, frequency rank, radical, classifiers, meanings and transcriptions including pinyin and bopomofo.", caption: "Enhanced CC-CEDICT dictionary entry" },
 
   { type: "h2", text: "Part 2: Exercise generation" },
-  { type: "p", text: "Exercise generation is at the heart of this application. A wide variety of exercise types is essential for reinforcing different aspects of language learning — from vocabulary and grammar to listening and speaking." },
+  { type: "p", text: "Exercise generation is at the heart of this application. A wide variety of exercise types is essential for reinforcing different aspects of language learning. The app has vocabulary, grammar, listening, and speaking." },
   { type: "p", text: "The app supports many exercise types, including:" },
   {
     type: "ul",
