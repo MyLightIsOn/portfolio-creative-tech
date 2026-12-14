@@ -118,17 +118,11 @@ ul {
   color: var(--gold);
 }
 
-.who .tagline {
-  margin-top: 6px;
-  color: var(--soft);
-  font-size: 14px;
-}
-
 .side {
   left: 32px;
-  top: 160px;
+  top: 134px;
   width: 300px;
-  max-height: calc(100% - 168px);
+  max-height: calc(100% - 142px);
   overflow-y: auto;
   overscroll-behavior: contain;
 }
@@ -510,11 +504,11 @@ ul {
   }
 }
 
-/* Laptop-height screens: start the menu just below the name and tagline. */
+/* Laptop-height screens: start the menu just below the name and role. */
 @media (min-width: 721px) and (max-height: 900px) {
   .side {
-    top: 140px;
-    max-height: calc(100% - 148px);
+    top: 114px;
+    max-height: calc(100% - 122px);
   }
 }
 
@@ -547,11 +541,9 @@ ul {
   }
 
   .who .role {
-    margin-top: 8px;
-  }
-
-  .who .tagline {
-    font-size: 13px;
+    /* Two lines, so it ends well short of the About button. */
+    max-width: 200px;
+    margin-top: 2px;
   }
 
   .about {

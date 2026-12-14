@@ -2,7 +2,6 @@
 export const site = {
   name: "Lawrence Moore",
   role: "Creative Technologist & Design Engineering",
-  tagline: "Over 15 years of creative engineering and design",
   links: [
     { label: "Email", href: "/email" },
     { label: "Résumé", href: "/lawrence-moore-resume.pdf" },

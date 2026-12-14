@@ -98,7 +98,6 @@ export function ProjectNav({ active, onActive, onOpen }: Props) {
       <header className="who">
         <h1>{site.name}</h1>
         <p className="role">{site.role}</p>
-        <p className="tagline">{site.tagline}</p>
       </header>
       <div ref={side} className="side" data-tab={tab ?? undefined}>
         <div className="tabs" role="group" aria-label="Menu">
