@@ -7,18 +7,8 @@ import { site } from "@/lib/site";
 import type { Skyline } from "@/lib/skyline";
 import { SkylineCanvas } from "./SkylineCanvas";
 
-/** What the four projects show between them, for the moving strip. */
+/** What the four projects show between them. */
 const strip = [...new Set(projects.flatMap((p) => (p.discipline ? [p.discipline] : [])))];
-
-function Strip({ hidden }: { hidden?: boolean }) {
-  return (
-    <ul aria-hidden={hidden}>
-      {strip.map((item) => (
-        <li key={item}>{item}</li>
-      ))}
-    </ul>
-  );
-}
 
 /** The hero, the skyline and the project list. They share one piece of state: the project being pointed at. */
 export function HomeBoard({ skyline }: { skyline: Skyline | null }) {
@@ -53,12 +43,11 @@ export function HomeBoard({ skyline }: { skyline: Skyline | null }) {
         {skyline && <SkylineCanvas data={skyline} highlight={lit} />}
       </section>
 
-      <div className="strip">
-        <div className="strip-run">
-          <Strip />
-          <Strip hidden />
-        </div>
-      </div>
+      <ul className="strip" aria-label="What the work covers">
+        {strip.map((item) => (
+          <li key={item}>{item}</li>
+        ))}
+      </ul>
 
       <section className="band" id="work" aria-labelledby="work-heading">
         <div className="band-head">

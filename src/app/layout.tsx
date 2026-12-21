@@ -7,8 +7,9 @@ import { openGraph, site } from "@/lib/site";
 import "./globals.css";
 import "./diagrams.css";
 
-// The width axis is what lets the headlines run condensed.
-const sans = Archivo({ subsets: ["latin"], style: ["normal", "italic"], axes: ["wdth"], variable: "--font-sans" });
+// The width axis is what lets the headlines run condensed. No italic file: the few slanted
+// lines in the diagrams are slanted by the browser, which saves 90 KB on every page.
+const sans = Archivo({ subsets: ["latin"], axes: ["wdth"], variable: "--font-sans" });
 const mono = Geist_Mono({ subsets: ["latin"], variable: "--font-mono" });
 
 export const metadata: Metadata = {
