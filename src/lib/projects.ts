@@ -53,7 +53,7 @@ export const projects: Project[] = [
     id: "kontexture-ui",
     title: "Kontexture UI",
     kind: "github",
-    discipline: "Design system case study",
+    discipline: "Design systems engineering",
     skills: ["Design systems"],
     repos: ["MyLightIsOn/kontexture-ui"],
     blurb: "A design system, written up as a case study. The write-up is in progress.",
