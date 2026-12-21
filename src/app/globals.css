@@ -154,6 +154,11 @@ button {
   flex: none;
 }
 
+/* Only on a phone, where the nav folds away behind it. */
+.menu-button {
+  display: none;
+}
+
 .site-top nav ul {
   display: flex;
   height: 100%;
@@ -1017,48 +1022,67 @@ button {
     scroll-padding-top: 12px;
   }
 
+  /* Name and menu button, then the role, then the nav once the button opens it. */
   .site-top {
     position: static;
-    flex-direction: column;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
   }
 
   .site-id {
-    flex-direction: column;
-    border-bottom: var(--rule) solid var(--ink);
+    display: contents;
   }
 
   .site-name {
     padding-block: 14px;
   }
 
+  .menu-button {
+    display: grid;
+    place-items: center;
+    grid-area: 1 / 2;
+    width: 56px;
+    border-left: var(--rule) solid var(--ink);
+  }
+
+  .menu-button:hover,
+  .menu-button[aria-expanded="true"] {
+    background: var(--ink);
+    color: var(--paper);
+  }
+
   .site-role {
     display: flex;
+    grid-column: 1 / -1;
     padding: 10px var(--pad);
     border-left: 0;
     border-top: var(--rule) solid var(--ink);
   }
 
+  .site-top nav {
+    display: none;
+    grid-column: 1 / -1;
+    border-top: var(--rule) solid var(--ink);
+  }
+
+  .site-top.open nav {
+    display: block;
+  }
+
   .site-top nav ul {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    display: block;
   }
 
   .site-top nav li {
     border-left: 0;
-    border-right: var(--rule) solid var(--ink);
   }
 
-  .site-top nav li:nth-child(3n) {
-    border-right: 0;
-  }
-
-  .site-top nav li:nth-child(-n + 3) {
-    border-bottom: var(--rule) solid var(--ink);
+  .site-top nav li + li {
+    border-top: var(--rule) solid var(--ink);
   }
 
   .site-top nav a {
-    padding: 14px 10px;
-    text-align: center;
+    padding: 16px var(--pad);
   }
 
   /* Three lines on a phone, so the letters can be far bigger. */

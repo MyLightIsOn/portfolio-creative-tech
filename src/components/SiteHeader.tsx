@@ -1,19 +1,38 @@
+"use client";
+
 import Link from "next/link";
+import { useRef, useState } from "react";
 import { site } from "@/lib/site";
 
 const nav = [{ label: "Work", href: "/#work" }, { label: "Writing", href: "/writing" }, ...site.links];
 
-/** The grid of cells across the top of every page. */
+/** The grid of cells across the top of every page. On a phone the nav folds away behind a menu button. */
 export function SiteHeader({ current }: { current?: "Work" | "Writing" | "Email" }) {
+  const [open, setOpen] = useState(false);
+  const button = useRef<HTMLButtonElement>(null);
+  const close = () => setOpen(false);
+
   return (
-    <header className="site-top">
+    <header
+      className={open ? "site-top open" : "site-top"}
+      onKeyDown={(e) => {
+        if (e.key !== "Escape" || !open) return;
+        close();
+        button.current?.focus();
+      }}
+    >
       <div className="site-id">
         <Link href="/" className="site-name">
           {site.name}
         </Link>
         <p className="site-role">{site.role}</p>
       </div>
-      <nav aria-label="Site">
+      <button ref={button} type="button" className="menu-button" aria-label="Menu" aria-expanded={open} aria-controls="site-nav" onClick={() => setOpen(!open)}>
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="3" aria-hidden="true">
+          <path d={open ? "M4 4 20 20M20 4 4 20" : "M2 5H22M2 12H22M2 19H22"} />
+        </svg>
+      </button>
+      <nav id="site-nav" aria-label="Site">
         <ul>
           {nav.map((item) => {
             const external = item.href.startsWith("http") || item.href.endsWith(".pdf");
@@ -24,7 +43,8 @@ export function SiteHeader({ current }: { current?: "Work" | "Writing" | "Email"
                     {item.label} <span aria-hidden="true">↗</span>
                   </a>
                 ) : (
-                  <Link href={item.href} aria-current={current === item.label ? "page" : undefined}>
+                  // Work points at this page on the home page, so the menu has to close itself.
+                  <Link href={item.href} aria-current={current === item.label ? "page" : undefined} onClick={close}>
                     {item.label}
                   </Link>
                 )}
