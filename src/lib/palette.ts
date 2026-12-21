@@ -28,7 +28,7 @@ export const palettes = {
 
 export type PaletteName = keyof typeof palettes;
 
-export const ACTIVE: PaletteName = "concrete";
+export const ACTIVE: PaletteName = "signal";
 
 export const palette: Palette = palettes[ACTIVE];
 
