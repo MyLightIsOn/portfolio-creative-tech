@@ -51,6 +51,18 @@ a {
   text-decoration: none;
 }
 
+/* Anything that can be clicked shows the pointer and underlines its text while the mouse is on it. */
+a,
+button {
+  cursor: pointer;
+}
+
+:is(a, button):hover {
+  text-decoration: underline;
+  text-decoration-thickness: max(2px, 0.07em);
+  text-underline-offset: max(3px, 0.12em);
+}
+
 ul,
 ol {
   list-style: none;
@@ -62,7 +74,6 @@ button {
   background: none;
   border: 0;
   border-radius: 0;
-  cursor: pointer;
 }
 
 /* Small uppercase labels. */
@@ -315,7 +326,7 @@ button {
   height: clamp(190px, 36vh, 400px);
   margin: 28px var(--pad) 10px;
   font-family: var(--mono);
-  cursor: crosshair;
+  cursor: pointer;
   touch-action: pan-y;
 }
 
@@ -615,6 +626,14 @@ button {
 .foot-shout:hover {
   background: var(--accent);
   color: var(--on-accent);
+  text-decoration: none;
+}
+
+/* The words, not the arrow. */
+.foot-shout:hover > :not(.arrow) {
+  text-decoration: underline;
+  text-decoration-thickness: 0.07em;
+  text-underline-offset: 0.12em;
 }
 
 .foot-shout:hover .arrow {
@@ -1015,6 +1034,14 @@ button {
 .next:hover {
   background: var(--ink);
   color: var(--paper);
+  text-decoration: none;
+}
+
+/* The title alone, at a weight that suits its size. */
+.next:hover .next-title {
+  text-decoration: underline;
+  text-decoration-thickness: 0.07em;
+  text-underline-offset: 0.12em;
 }
 
 .next:hover .next-arrow {
