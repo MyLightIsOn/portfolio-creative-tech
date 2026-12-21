@@ -1,0 +1,1445 @@
+/* ---------- Diagrams drawn in code ---------- */
+
+.dg {
+  --warm: var(--accent);
+  --cool: var(--ink);
+  padding: 26px 28px 24px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  color: var(--soft);
+  font: 14px/1.5 var(--sans);
+}
+
+.dg .warm {
+  --c: var(--warm);
+  --ct: var(--accent-text);
+}
+
+.dg .cool {
+  --c: var(--cool);
+  --ct: var(--ink);
+}
+
+.dg .gold {
+  --c: var(--gold);
+  --ct: var(--gold);
+}
+
+.dg-axis,
+.dg-label,
+.dg-pill,
+.dg-legend,
+.dg-over,
+.dg .tag,
+.dg dt,
+.dg .fails span {
+  font: 10.5px/1.4 var(--mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.dg-axis {
+  margin: 0;
+  color: var(--muted);
+}
+
+.dg-axis.y {
+  margin-bottom: 10px;
+}
+
+.dg-axis.x {
+  margin-top: 10px;
+  text-align: right;
+}
+
+.dg-plot {
+  position: relative;
+  aspect-ratio: 16 / 8;
+  border-left: 1px solid var(--ink);
+  border-bottom: 1px solid var(--ink);
+}
+
+.dg-plot svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.dg-plot svg * {
+  vector-effect: non-scaling-stroke;
+  fill: none;
+}
+
+.dg-plot .warm-fill {
+  fill: color-mix(in oklab, var(--warm) 17%, transparent);
+}
+
+.dg-plot .cool-fill {
+  fill: color-mix(in oklab, var(--cool) 13%, transparent);
+}
+
+.dg-plot .target,
+.dg-plot .capability {
+  stroke: var(--gold);
+  stroke-width: 1.25;
+  stroke-dasharray: 5 5;
+}
+
+.dg-plot .trust {
+  stroke: var(--ink);
+  stroke-width: 2.25;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.dg-label,
+.dg-dot,
+.dg-zone,
+.dg-pill {
+  position: absolute;
+}
+
+.dg-label {
+  color: var(--ct, var(--soft));
+  white-space: nowrap;
+}
+
+.dg-label.end,
+.dg-zone.end {
+  translate: -100% 0;
+  text-align: right;
+}
+
+.dg-zone.end {
+  translate: -100% -100%;
+}
+
+.dg-dot {
+  width: 9px;
+  height: 9px;
+  background: var(--c, var(--ink));
+  box-shadow: 0 0 0 4px var(--paper);
+  translate: -50% -50%;
+}
+
+.dg-zone {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 36%;
+}
+
+.dg-zone strong {
+  color: var(--ct);
+  font: 900 26px/1.1 var(--display);
+  font-stretch: 75%;
+  text-transform: uppercase;
+}
+
+.dg-zone span {
+  font-size: 13.5px;
+  line-height: 1.4;
+  text-wrap: balance;
+}
+
+.dg-pill {
+  padding: 6px 12px;
+  background: var(--paper);
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  white-space: nowrap;
+  translate: -50% -50%;
+}
+
+.dg-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 22px;
+  margin-top: 18px;
+  padding: 16px 0 0;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+}
+
+.paper .dg-legend li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+}
+
+.dg-legend li::before {
+  content: "";
+  flex: none;
+  width: 10px;
+  height: 10px;
+  background: color-mix(in oklab, var(--c) 45%, transparent);
+  border: 1px solid var(--c);
+}
+
+/* Three components */
+
+.dg-triad ol {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.paper .dg-triad ol li {
+  position: relative;
+  margin: 0;
+  padding: 30px 22px 20px 0;
+  border-top: 1px solid var(--ink);
+}
+
+.dg-triad li::before {
+  content: "";
+  position: absolute;
+  top: -5px;
+  left: 0;
+  width: 9px;
+  height: 9px;
+  background: var(--ink);
+  box-shadow: 0 0 0 4px var(--paper);
+}
+
+.dg-triad li.origin {
+}
+
+.dg-triad li.origin::before {
+  background: var(--warm);
+  box-shadow: 0 0 0 4px var(--paper);
+}
+
+.dg-triad h3 {
+  color: var(--ink);
+  font: 900 26px/1.1 var(--display);
+  font-stretch: 75%;
+  text-transform: uppercase;
+}
+
+.dg-triad li.origin h3 {
+  color: var(--accent-text);
+}
+
+.paper .dg-triad p {
+  margin: 0;
+}
+
+.paper .dg-triad .asks {
+  margin-top: 8px;
+  color: var(--soft);
+  font: italic 17px/1.35 var(--display);
+}
+
+.paper .dg-triad .fails {
+  margin-top: 16px;
+  font-size: 13.5px;
+  line-height: 1.45;
+}
+
+.dg .fails span {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--muted);
+}
+
+.paper .dg .dg-spread {
+  margin: 22px 0 0;
+  padding: 12px 16px;
+  background: color-mix(in oklab, var(--warm) 8%, transparent);
+  color: var(--ink);
+  font-size: 13.5px;
+  text-align: right;
+}
+
+.dg-spread span {
+  margin-right: 6px;
+  color: var(--accent-text);
+}
+
+/* Two outputs */
+
+.paper .dg-over {
+  margin: 0 0 18px;
+  color: var(--muted);
+  text-align: center;
+}
+
+.dg .pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.dg .pair section {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 18px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+}
+
+.dg .pair header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.dg .pair h3 {
+  color: var(--ink);
+  font: 900 22px/1.15 var(--display);
+  font-stretch: 75%;
+  text-transform: uppercase;
+}
+
+.dg .tag {
+  padding: 3px 9px;
+  border: 1px solid color-mix(in oklab, var(--c) 55%, transparent);
+  color: var(--ct);
+}
+
+/* Both samples share one frame on purpose: the point is that they look alike. */
+.dg .sample {
+  flex: 1;
+  min-height: 118px;
+  padding: 14px;
+  background: var(--paper);
+  border: 1px solid var(--ink);
+  color: var(--ink);
+}
+
+.dg .sample.log {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font: 12.5px/1.5 var(--mono);
+}
+
+.dg .sample.log span + span {
+  color: var(--muted);
+}
+
+.dg .sample.log b {
+  margin-top: 6px;
+  font-weight: 600;
+}
+
+.dg .sample.prose {
+  font: 15.5px/1.5 var(--display);
+}
+
+.dg dl {
+  display: grid;
+  gap: 2px;
+}
+
+.dg dt {
+  color: var(--muted);
+}
+
+.dg dd {
+  margin-bottom: 8px;
+  color: var(--soft);
+}
+
+.dg dd:last-child {
+  margin-bottom: 0;
+}
+
+@media (max-width: 720px) {
+  .dg {
+    padding: 18px 16px;
+  }
+
+  .dg-plot {
+    aspect-ratio: 1 / 0.95;
+  }
+
+  .dg-zone {
+    width: 56%;
+  }
+
+  .dg-zone strong {
+    font-size: 22px;
+  }
+
+  .dg-zone span {
+    font-size: 12.5px;
+  }
+
+  .dg-triad ol,
+  .dg .pair {
+    grid-template-columns: 1fr;
+  }
+
+  /* Stacked, the rail runs down the left instead of along the top. */
+  .paper .dg-triad ol li {
+    padding: 0 0 24px 24px;
+    border-top: 0;
+    border-left: 1px solid var(--ink);
+  }
+
+  .dg-triad li::before {
+    top: 8px;
+    left: -5px;
+  }
+
+  .dg-triad li.origin {
+  }
+
+  .paper .dg .dg-spread {
+    margin-top: 0;
+    text-align: left;
+  }
+
+  .dg-spread span {
+    display: inline-block;
+    rotate: 90deg;
+  }
+}
+
+/* Shared by the list-style diagrams */
+
+.paper .dg ol,
+.paper .dg ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.paper .dg li {
+  margin: 0;
+  padding: 0;
+}
+
+.paper .dg p {
+  margin: 0;
+}
+
+.paper .dg .dg-over {
+  margin-bottom: 18px;
+}
+
+.paper .dg .gist {
+  color: var(--soft);
+  font: italic 16.5px/1.4 var(--display);
+}
+
+/* Layers */
+
+.paper .dg-layers ol {
+  max-width: 620px;
+  margin-inline: auto;
+}
+
+.dg-layers .layer {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 4px 16px;
+  align-items: center;
+  padding: 16px 18px;
+  background: color-mix(in oklab, var(--c) 7%, var(--paper));
+  border: 1px solid color-mix(in oklab, var(--c) 35%, var(--line));
+}
+
+.dg-layers h3 {
+  color: var(--ink);
+  font: 900 24px/1.1 var(--display);
+  font-stretch: 75%;
+  text-transform: uppercase;
+}
+
+.dg-layers .layer p {
+  grid-column: 1;
+  font-size: 13.5px;
+}
+
+.dg-layers .tag {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+}
+
+.paper .dg-layers .link {
+  padding: 8px 0 8px 20px;
+  color: var(--muted);
+  font: italic 15px/1.2 var(--display);
+}
+
+/* Score bars */
+
+.paper .dg-bars li {
+  display: grid;
+  grid-template-columns: minmax(0, 230px) 1fr 104px;
+  gap: 4px 18px;
+  align-items: center;
+  padding: 11px 0;
+  border-top: 1px solid var(--line);
+}
+
+.dg-bars .what {
+  display: flex;
+  flex-direction: column;
+}
+
+.dg-bars strong {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.dg-bars .what span {
+  color: var(--muted);
+  font-size: 12.5px;
+  line-height: 1.4;
+}
+
+.dg-bars .track {
+  position: relative;
+  height: 12px;
+  background: var(--wash);
+}
+
+.dg-bars .track i {
+  position: absolute;
+  inset: 0 auto 0 0;
+  background: var(--ink);
+}
+
+.dg-bars .track .range {
+  background: repeating-linear-gradient(135deg, var(--ink) 0 3px, transparent 3px 6px);
+}
+
+.dg-bars .marked .track i {
+  background: var(--tint);
+}
+
+.dg-bars .marked strong {
+  color: var(--accent-text);
+}
+
+.dg-bars .score {
+  color: var(--ink);
+  font: 500 14px/1.3 var(--mono);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.dg-bars .score span {
+  display: block;
+  color: var(--muted);
+  font-size: 11.5px;
+  font-weight: 400;
+}
+
+.paper .dg-bars .apart {
+  margin-top: 14px;
+}
+
+.paper .dg-bars .apart li {
+  border-top: 1px dashed var(--ink);
+}
+
+.dg-bars .apart .track i {
+  background: none;
+  border: 1px solid var(--ink);
+}
+
+/* Two kinds of failure */
+
+.dg-split ul {
+  display: grid;
+  gap: 10px;
+}
+
+.paper .dg-split ul li {
+  display: grid;
+  grid-template-columns: 44px 1fr;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+  font-size: 13.5px;
+  line-height: 1.45;
+}
+
+.dg-split b {
+  color: var(--ink);
+  font: 500 12.5px/1.6 var(--mono);
+}
+
+/* Spectrum */
+
+.paper .dg-bands > ol {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+  padding-top: 20px;
+  border-top: 2px solid;
+}
+
+.dg-bands h3 {
+  color: var(--ink);
+  font: 900 22px/1.15 var(--display);
+  font-stretch: 75%;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+.paper .dg-bands .gist {
+  margin: 8px 0 14px;
+  font-size: 15.5px;
+}
+
+.paper .dg-bands ul li {
+  padding: 8px 0;
+  border-top: 1px solid var(--line);
+  font-size: 13.5px;
+  line-height: 1.4;
+}
+
+.paper .dg-axis.scale {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 18px;
+}
+
+.dg-axis.scale span:first-child::before {
+  content: "← ";
+}
+
+.dg-axis.scale span:last-child::after {
+  content: " →";
+}
+
+/* One square per question */
+
+.dg-waffle .cells {
+  display: grid;
+  grid-template-columns: repeat(14, 1fr);
+  gap: 6px;
+  max-width: 560px;
+  margin: 0 auto;
+}
+
+.dg-waffle .cells i {
+  aspect-ratio: 1;
+  border: 1px solid color-mix(in oklab, var(--warm) 70%, transparent);
+}
+
+.dg-waffle .cells .hit {
+  background: var(--tint);
+  border-color: transparent;
+  opacity: 0.9;
+}
+
+.dg-waffle dl {
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  max-width: 560px;
+  margin: 22px auto 0;
+}
+
+.dg-waffle dt {
+  color: var(--accent-text);
+  font: 900 44px/1 var(--display);
+  font-stretch: 75%;
+  text-transform: uppercase;
+  letter-spacing: 0;
+}
+
+.dg-waffle .miss dt {
+  color: var(--accent-text);
+}
+
+.dg-waffle dd {
+  margin: 6px 0 0;
+  font-size: 13.5px;
+  line-height: 1.4;
+}
+
+@media (max-width: 720px) {
+  .dg-layers .layer {
+    grid-template-columns: 1fr;
+  }
+
+  .dg-layers .tag {
+    grid-column: 1;
+    grid-row: auto;
+    justify-self: start;
+    margin-top: 6px;
+  }
+
+  .paper .dg-bars li {
+    grid-template-columns: 1fr auto;
+  }
+
+  .dg-bars .what {
+    grid-column: 1 / -1;
+  }
+
+  .dg-bars .score {
+    display: flex;
+    gap: 8px;
+    align-items: baseline;
+  }
+
+  .paper .dg-bands > ol {
+    grid-template-columns: 1fr;
+    gap: 26px;
+    padding: 0 0 0 18px;
+    border-top: 0;
+    border-left: 2px solid;
+  }
+
+  .paper .dg-axis.scale {
+    display: none;
+  }
+
+  .dg-waffle .cells {
+    grid-template-columns: repeat(10, 1fr);
+    gap: 5px;
+  }
+
+  .dg-waffle dt {
+    font-size: 36px;
+  }
+}
+
+/* ---------- Diagrams: accessible design systems ---------- */
+
+.dg .sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Levels: a filled layer is specified, a dashed one is missing. */
+
+.dg-layers li + li {
+  margin-top: 10px;
+}
+
+.dg-layers li:has(.link) + li {
+  margin-top: 0;
+}
+
+.dg-layers .layer.empty {
+  background: none;
+  border: 1px dashed var(--ink);
+}
+
+.dg-layers .layer.empty h3 {
+  color: var(--soft);
+}
+
+.dg-layers .layer.partial {
+  background: linear-gradient(90deg, color-mix(in oklab, var(--c) 9%, var(--paper)) 50%, transparent 50%);
+  border-style: solid dashed solid solid;
+}
+
+/* Waffle: wider grid and chips */
+
+.dg-waffle.wide .cells {
+  grid-template-columns: repeat(20, 1fr);
+  gap: 5px;
+}
+
+.paper .dg .chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  max-width: 560px;
+  margin: 20px auto 0;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+
+.paper .dg .chips li {
+  padding: 4px 11px;
+  border: 1px solid var(--ink);
+  font-size: 12.5px;
+}
+
+/* Loop */
+
+.paper .dg-loop ol {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 34px;
+}
+
+.paper .dg-loop ol li {
+  position: relative;
+  padding: 16px 18px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+}
+
+.dg-loop ol li + li::before {
+  content: "→";
+  position: absolute;
+  top: 50%;
+  left: -34px;
+  width: 34px;
+  color: var(--accent-text);
+  font-size: 18px;
+  text-align: center;
+  translate: 0 -50%;
+}
+
+.dg-loop h3 {
+  color: var(--ink);
+  font: 900 21px/1.15 var(--display);
+  font-stretch: 75%;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+.paper .dg-loop ol p {
+  margin-top: 8px;
+  font-size: 13.5px;
+  line-height: 1.45;
+}
+
+/* The return path: a line that leaves the last step and climbs back into the first. */
+.paper .dg-loop .return {
+  position: relative;
+  height: 34px;
+  margin: 0 16.6%;
+  border: 1px solid color-mix(in oklab, var(--tint) 60%, transparent);
+  border-top: 0;
+  text-align: center;
+}
+
+.dg-loop .return::before {
+  content: "↑";
+  position: absolute;
+  top: -5px;
+  left: -6px;
+  color: var(--accent-text);
+  font-size: 14px;
+  line-height: 1;
+}
+
+.dg-loop .return span {
+  position: relative;
+  top: 22px;
+  padding: 0 12px;
+  background: var(--paper);
+  color: var(--accent-text);
+  font: italic 15px/1 var(--display);
+}
+
+.paper .dg-loop .exit {
+  margin-top: 30px;
+  padding: 12px 14px;
+  border: 1px dashed var(--ink);
+  font-size: 13.5px;
+}
+
+.dg-loop .exit .tag {
+  margin-right: 8px;
+}
+
+/* Before and after on one scale */
+
+.dg-shift .track {
+  height: 14px;
+  background: linear-gradient(var(--ink), var(--ink)) center / 100% 1px no-repeat;
+}
+
+.dg-shift .track i {
+  inset: 6px auto auto auto;
+  height: 2px;
+  background: var(--tint);
+}
+
+.dg-shift .track b {
+  position: absolute;
+  top: 50%;
+  width: 11px;
+  height: 11px;
+  border: 1.5px solid var(--tint);
+  translate: -50% -50%;
+}
+
+.dg-shift .track .from {
+  background: var(--paper);
+}
+
+.dg-shift .track .to {
+  background: var(--tint);
+}
+
+.paper .dg-shift .apart-row {
+  margin-top: 12px;
+  border-top: 1px dashed var(--ink);
+}
+
+.dg-bars.dg-shift .score span {
+  display: inline;
+  font-size: inherit;
+}
+
+.dg-legend.dots li::before {
+  width: 9px;
+  height: 9px;
+  border: 1.5px solid var(--tint);
+  background: none;
+}
+
+.dg-legend.dots .to::before {
+  background: var(--tint);
+}
+
+/* Small counts under a chart */
+
+.paper .dg .dg-over.sub {
+  margin: 22px 0 12px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+
+.dg-stats {
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px !important;
+}
+
+.dg-stats dd {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font: 14px/1.3 var(--mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.dg-stats dd b {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.paper .dg-split ul.plain li {
+  grid-template-columns: 1fr;
+}
+
+@media (max-width: 720px) {
+  .dg-waffle.wide .cells {
+    grid-template-columns: repeat(10, 1fr);
+  }
+
+  .paper .dg-loop ol {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .dg-loop ol li + li::before {
+    content: "↓";
+    top: -30px;
+    left: 0;
+    width: 100%;
+    height: 30px;
+    line-height: 30px;
+    translate: none;
+  }
+
+  .paper .dg-loop .return {
+    height: auto;
+    margin: 12px 0 0;
+    padding: 10px 0 0;
+    border: 0;
+    border-top: 1px solid color-mix(in oklab, var(--tint) 60%, transparent);
+  }
+
+  .dg-loop .return::before {
+    content: "↺";
+    position: static;
+    margin-right: 6px;
+  }
+
+  .dg-loop .return span {
+    position: static;
+    padding: 0;
+    background: none;
+  }
+
+  .paper .dg-loop .exit {
+    margin-top: 18px;
+  }
+
+  .dg-loop .exit .tag {
+    display: inline-block;
+    margin-bottom: 6px;
+  }
+
+  .dg-stats {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.paper .dg-bars .dg-legend li {
+  display: flex;
+  padding: 0;
+  border: 0;
+}
+
+/* ---------- Diagrams: human in the loop ---------- */
+
+.dg-stats.ruled {
+  margin-top: 6px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+
+.paper .dg-triad .dg-over {
+  margin-bottom: 26px;
+}
+
+/* A row of dots for a small count */
+
+.dg .pips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 18px;
+  margin-top: 16px;
+  padding: 14px 18px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  font-size: 13.5px;
+}
+
+.dg .pips div {
+  display: flex;
+  gap: 5px;
+}
+
+.dg .pips i {
+  width: 11px;
+  height: 11px;
+  border: 1px solid color-mix(in oklab, var(--warm) 70%, transparent);
+}
+
+.dg .pips .hit {
+  background: var(--tint);
+  border-color: transparent;
+}
+
+.dg .pips b {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+/* Two opposite effects */
+
+.dg-conf .pair section {
+  gap: 10px;
+  align-items: center;
+  padding: 24px 18px;
+  text-align: center;
+}
+
+.paper .dg-conf .if {
+  color: var(--soft);
+  font: italic 18px/1.3 var(--display);
+}
+
+.paper .dg-conf .then {
+  color: var(--ct);
+  font: 900 26px/1.15 var(--display);
+  font-stretch: 75%;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+.dg-conf .then span {
+  display: block;
+  margin-bottom: 4px;
+  font: 400 22px/1 var(--sans);
+}
+
+/* What an interface trains */
+
+.dg-regime .head,
+.paper .dg-regime ol li {
+  display: grid;
+  grid-template-columns: 1fr 0.8fr 1.25fr;
+  gap: 8px 22px;
+}
+
+.dg-regime .head {
+  padding-bottom: 10px;
+  color: var(--muted);
+  font: 10.5px/1.4 var(--mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.paper .dg-regime ol li {
+  align-items: start;
+  padding: 16px 0;
+  border-top: 1px solid var(--line);
+}
+
+.paper .dg-regime .tool {
+  color: var(--ink);
+  font: 19px/1.25 var(--display);
+  text-wrap: balance;
+}
+
+.paper .dg-regime .trains {
+  color: var(--accent-text);
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.paper .dg-regime .instead {
+  padding-left: 14px;
+  border-left: 2px solid var(--tint);
+  color: var(--soft);
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+@media (max-width: 720px) {
+  .dg-regime .head {
+    display: none;
+  }
+
+  .paper .dg-regime ol li {
+    grid-template-columns: 1fr;
+  }
+
+  .paper .dg-regime .trains::before {
+    content: "Trains: ";
+    color: var(--muted);
+  }
+
+  .paper .dg-conf .then {
+    font-size: 22px;
+  }
+}
+
+/* A plain data table, used where a diagram is really rows and columns */
+.paper .dg-table table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+.paper .dg-table th,
+.paper .dg-table td {
+  padding: 0.5rem 0.75rem;
+  border-bottom: 1px solid var(--ink);
+  text-align: right;
+}
+.paper .dg-table th:first-child {
+  text-align: left;
+}
+
+/* Charts drawn with Recharts */
+
+.paper .dg-chart .dg-legend {
+  margin-top: 18px;
+}
+
+.dg-chart .dg-table {
+  position: absolute;
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.dg-chart .dg-legend li::before {
+  background: var(--c);
+}
+
+/* The Axis process: numbered steps down a spine, coloured by who made each one */
+
+.dg-chain {
+  max-width: 680px;
+  margin-inline: auto;
+  padding: 44px 40px 36px;
+}
+
+.dg-chain :is(.mine, .travels) {
+  --c: var(--ink);
+  --ct: var(--ink);
+}
+
+.dg-chain :is(.ai, .partial) {
+  --c: var(--accent);
+  --ct: var(--accent-text);
+}
+
+.dg-chain .planned {
+  --c: var(--muted);
+  --ct: var(--muted);
+}
+
+.paper .dg-chain p,
+.paper .dg-chain h3,
+.paper .dg-chain ul,
+.paper .dg-chain ol,
+.paper .dg-chain li {
+  margin: 0;
+  padding: 0;
+}
+
+.paper .dg-chain ul,
+.paper .dg-chain ol {
+  list-style: none;
+}
+
+.paper .dg-chain .eyebrow {
+  margin-bottom: 10px;
+  color: var(--muted);
+  font: 11px/1.4 var(--sans);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.paper .dg-chain .title {
+  color: var(--ink);
+  font: 900 28px/1.2 var(--display);
+  font-stretch: 75%;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+.paper .dg-chain .legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  margin: 18px 0 36px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.dg-chain .legend li {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.dg-chain .legend li::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  background: var(--c);
+}
+
+.paper .dg-chain ol li {
+  display: grid;
+  grid-template-columns: 44px 1fr;
+  column-gap: 20px;
+}
+
+.dg-chain .marker {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.dg-chain .num {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  color: var(--ct);
+  font: 17px/1 var(--display);
+  background: color-mix(in srgb, var(--c) 12%, var(--paper));
+  border: 1px solid color-mix(in srgb, var(--c) 55%, transparent);
+}
+
+.dg-chain .spine {
+  flex: 1;
+  width: 1px;
+  background: var(--line);
+}
+
+.dg-chain .box {
+  padding: 16px 20px;
+  background: var(--wash);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--c);
+}
+
+.dg-chain .planned .num {
+  border-style: dashed;
+}
+
+.dg-chain .planned .box {
+  background: transparent;
+  border-style: dashed;
+  border-left-style: solid;
+}
+
+.dg-chain .top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.paper .dg-chain h3 {
+  color: var(--ink);
+  font: 900 20px/1.3 var(--display);
+  font-stretch: 75%;
+  text-transform: uppercase;
+}
+
+.dg-chain .tag {
+  padding: 4px 9px;
+  border: 0;
+  background: color-mix(in srgb, var(--c) 12%, transparent);
+  font: 600 10px/1.4 var(--sans);
+  letter-spacing: 0.12em;
+  white-space: nowrap;
+}
+
+.paper .dg-chain .box p {
+  margin-top: 6px;
+  color: var(--muted);
+  font: 14px/1.5 var(--sans);
+}
+
+.paper .dg-chain .link {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 0;
+  color: var(--muted);
+  font: italic 12px/1.4 var(--sans);
+}
+
+.dg-chain .link span {
+  font-style: normal;
+  opacity: 0.6;
+}
+
+@media (max-width: 520px) {
+  .dg-chain {
+    padding: 28px 18px;
+  }
+
+  .paper .dg-chain ol li {
+    grid-template-columns: 34px 1fr;
+    column-gap: 12px;
+  }
+
+  .dg-chain .num {
+    width: 34px;
+    height: 34px;
+    font-size: 14px;
+  }
+
+  .paper .dg-chain .title {
+    font-size: 23px;
+  }
+
+  .dg-chain .top {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+}
+
+
+/* ---------- Brutalist pass: heavier frames, flat fills, no soft tints on small text ---------- */
+
+.dg {
+  --tint: var(--accent);
+  border-width: var(--rule);
+  color: var(--ink);
+}
+
+.dg-label {
+  color: var(--ink);
+}
+
+.dg-plot {
+  border-left-width: var(--rule);
+  border-bottom-width: var(--rule);
+}
+
+.dg-plot .warm-fill {
+  fill: color-mix(in oklab, var(--warm) 26%, transparent);
+}
+
+.dg-plot .trust {
+  stroke-width: 3;
+  stroke-linejoin: miter;
+  stroke-linecap: butt;
+}
+
+.dg-legend li::before {
+  background: var(--c);
+}
+
+.dg-chain .num {
+  background: var(--c);
+  border: 0;
+  color: var(--paper);
+  font: 900 18px/1 var(--display);
+  font-stretch: 75%;
+}
+
+.dg-chain .ai .num,
+.dg-chain .ai .tag,
+.dg-chain .partial .num,
+.dg-chain .partial .tag {
+  color: var(--on-accent);
+}
+
+.dg-chain .spine {
+  width: var(--rule);
+}
+
+.dg-chain .box {
+  background: var(--paper);
+  border: var(--rule) solid var(--ink);
+  border-left: 10px solid var(--c);
+}
+
+.dg-chain .planned .box {
+  border-left-style: solid;
+}
+
+.dg-chain .tag {
+  background: var(--c);
+  color: var(--paper);
+  font-family: var(--mono);
+}
+
+.paper .dg-chain .eyebrow,
+.paper .dg-chain .legend,
+.paper .dg-chain .link {
+  font-family: var(--mono);
+  font-style: normal;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.paper .dg-chain .link {
+  font-size: 11px;
+}
+
+.paper .dg-chain .box p {
+  color: var(--ink);
+}
+
+/* Keeps the chart's hidden table from widening the page. */
+.dg-chart {
+  position: relative;
+}

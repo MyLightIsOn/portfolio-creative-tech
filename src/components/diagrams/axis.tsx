@@ -28,8 +28,8 @@ export function LoggerTiming() {
       title="Mean seconds to log an issue"
       unit="s"
       series={[
-        { key: "logger", name: "A11y Logger", color: "#8fb8ff" },
-        { key: "current", name: "Current tool", color: "#6b7595" },
+        { key: "logger", name: "A11y Logger", color: "var(--accent)" },
+        { key: "current", name: "Current tool", color: "var(--ink)" },
       ]}
       data={[
         { name: "Easy", logger: 58, current: 55 },

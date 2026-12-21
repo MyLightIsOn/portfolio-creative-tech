@@ -1,12 +1,15 @@
 import { Analytics } from "@vercel/analytics/next";
 import type { Metadata } from "next";
-import { Geist, Geist_Mono, Newsreader } from "next/font/google";
+import { Archivo, Geist_Mono } from "next/font/google";
+import { PaletteSwitcher } from "@/components/PaletteSwitcher";
+import { palette, paletteVars } from "@/lib/palette";
 import { openGraph, site } from "@/lib/site";
 import "./globals.css";
+import "./diagrams.css";
 
-const sans = Geist({ subsets: ["latin"], variable: "--font-sans" });
+// The width axis is what lets the headlines run condensed.
+const sans = Archivo({ subsets: ["latin"], style: ["normal", "italic"], axes: ["wdth"], variable: "--font-sans" });
 const mono = Geist_Mono({ subsets: ["latin"], variable: "--font-mono" });
-const serif = Newsreader({ subsets: ["latin"], style: ["normal", "italic"], axes: ["opsz"], variable: "--font-serif" });
 
 export const metadata: Metadata = {
   title: { default: `${site.name} | ${site.role}`, template: `%s | ${site.name}` },
@@ -17,9 +20,10 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${sans.variable} ${mono.variable} ${serif.variable}`}>
+    <html lang="en" className={`${sans.variable} ${mono.variable}`} style={paletteVars(palette) as React.CSSProperties}>
       <body>
         {children}
+        {process.env.NODE_ENV === "development" && <PaletteSwitcher />}
         <Analytics />
       </body>
     </html>

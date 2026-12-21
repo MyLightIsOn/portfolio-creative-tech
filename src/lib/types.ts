@@ -32,18 +32,21 @@ export type Block =
   /** A diagram drawn in code, by its name in `src/components/diagrams`. It carries its own text alternative. */
   | { type: "diagram"; name: string; caption: string };
 
-export type ProjectKind = "github" | "design" | "research" | "paper" | "capstone";
+export type ProjectKind = "github" | "design" | "paper";
 
-/**
- * GitHub projects own repos, and their commits become stars. Everything else has no repos,
- * so no stars.
- */
+/** GitHub projects own repos, and their commits can be picked out in the skyline. */
 export type Project = {
   id: string;
   title: string;
-  tint: string;
   kind: ProjectKind;
   repos: string[];
+  /** What the project shows about my skills, in a few words. Shown beside the title. */
+  discipline?: string;
+  skills?: string[];
+  /** One or two sentences for the home page. */
+  blurb?: string;
   summary?: string;
   links?: { label: string; href: string }[];
+  /** The page is a stand-in until the case study is written. */
+  placeholder?: boolean;
 };

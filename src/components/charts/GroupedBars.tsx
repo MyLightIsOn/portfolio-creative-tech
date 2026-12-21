@@ -33,13 +33,13 @@ export function GroupedBars({ title, data, series, unit = "" }: Props) {
           <YAxis type="category" dataKey="name" width={84} axisLine={false} tickLine={false} tick={{ fill: "var(--ink)", fontSize: 14 }} />
           <Tooltip
             formatter={format}
-            cursor={{ fill: "#ffffff0a", stroke: "none" }}
-            contentStyle={{ background: "#0d1120", border: "1px solid var(--line)", borderRadius: 8 }}
+            cursor={{ fill: "var(--wash)", stroke: "none" }}
+            contentStyle={{ background: "var(--paper)", border: "2px solid var(--ink)", borderRadius: 0 }}
             labelStyle={{ color: "var(--ink)" }}
-            itemStyle={{ color: "var(--soft)" }}
+            itemStyle={{ color: "var(--ink)" }}
           />
           {series.map((s) => (
-            <Bar key={s.key} dataKey={s.key} name={s.name} fill={s.color} radius={[0, 4, 4, 0]}>
+            <Bar key={s.key} dataKey={s.key} name={s.name} fill={s.color}>
               <LabelList dataKey={s.key} position="right" formatter={format} fill="var(--ink)" fontSize={12.5} fontFamily="var(--mono)" />
             </Bar>
           ))}

@@ -1,13 +1,12 @@
-/** Placeholder details: edit these. */
 export const site = {
   name: "Lawrence Moore",
   role: "Creative Technologist & Design Engineer",
-  description: "A galaxy made from every commit.",
+  description: "Design engineer. Product design, front-end engineering, accessibility and AI systems.",
   links: [
-    { label: "Email", href: "/email" },
     { label: "Résumé", href: "/lawrence-moore-resume.pdf" },
     { label: "GitHub", href: "https://github.com/MyLightIsOn" },
     { label: "LinkedIn", href: "https://www.linkedin.com/in/lawrence-moore-ux" },
+    { label: "Email", href: "/email" },
   ],
 };
 

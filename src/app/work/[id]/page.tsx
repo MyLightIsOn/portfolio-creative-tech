@@ -2,59 +2,11 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PaperBody } from "@/components/PaperBody";
-import { SiteLinks } from "@/components/SiteLinks";
-import { body as trustBody } from "@/content/trust-as-resource";
-import { body as designSystemsBody } from "@/content/accessible-design-systems";
-import { body as loopBody } from "@/content/human-in-the-loop";
-import { body as ttBody } from "@/content/tt-auditor";
-import { body as axisBody } from "@/content/axis-a11y";
-import { body as jewelryBody } from "@/content/jewelry-app";
-import { body as mandarinBody } from "@/content/mandarin-app";
-import { body as panoplyBody } from "@/content/panoply-english";
-import { body as mysteryBody } from "@/content/mobile-mystery-house";
-import { body as governanceBody } from "@/content/a11y-governance";
-import { body as policyBody } from "@/content/ai-policy-brief";
-import { body as capstoneBody } from "@/content/ai-capstone";
-import { featuredProjects, KIND, pages, research, writing } from "@/lib/projects";
-import { openGraph, site } from "@/lib/site";
-import type { Block } from "@/lib/types";
-
-/** Full text for projects that have it. Kept out of projects.ts so the home page does not ship it. */
-const bodies: Record<string, Block[]> = {
-  "axis-a11y": axisBody,
-  "panoply-english": panoplyBody,
-  "mobile-mystery-house": mysteryBody,
-  "jewelry-app": jewelryBody,
-  "mandarin-app": mandarinBody,
-  "a11y-governance": governanceBody,
-  "ai-policy-brief": policyBody,
-  "ai-capstone": capstoneBody,
-  "trust-as-resource": trustBody,
-  "tt-auditor": ttBody,
-  "accessible-design-systems": designSystemsBody,
-  "human-in-the-loop": loopBody,
-};
-
-const WORDS_PER_MINUTE = 230;
-
-/** Reading time for the prose only: references and captions are not read start to finish. */
-function minutesToRead(blocks: Block[]): number {
-  const words = blocks
-    .flatMap((block) => (block.type === "ol" || block.type === "ul" ? block.items : block.type === "p" || block.type === "h2" || block.type === "h3" || block.type === "quote" ? [block.text] : []))
-    .join(" ")
-    .split(/\s+/).length;
-  return Math.max(1, Math.round(words / WORDS_PER_MINUTE));
-}
-
-function BackButton() {
-  return (
-    <Link href="/" className="back-button" aria-label="Back to the galaxy" title="Back to the galaxy">
-      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-        <path d="M19 12H5M11 6l-6 6 6 6" />
-      </svg>
-    </Link>
-  );
-}
+import { SiteFooter } from "@/components/SiteFooter";
+import { SiteHeader } from "@/components/SiteHeader";
+import { bodies, minutesToRead } from "@/content";
+import { KIND, pages, projects, writing } from "@/lib/projects";
+import { openGraph } from "@/lib/site";
 
 type Props = { params: Promise<{ id: string }> };
 
@@ -77,57 +29,73 @@ export default async function CaseStudy({ params }: Props) {
 
   const body = bodies[project.id];
   // Keep readers inside the same shelf: papers lead to papers, projects to projects.
-  const shelf = [featuredProjects, research, writing].find((list) => list.includes(project))!;
-  const next = shelf[(shelf.indexOf(project) + 1) % shelf.length];
+  const paper = project.kind === "paper";
+  const shelf = paper ? writing : projects;
+  const position = shelf.indexOf(project);
+  const next = shelf[(position + 1) % shelf.length];
 
   return (
-    <main className="case" style={{ "--tint": project.tint } as React.CSSProperties}>
+    <main className="case">
       <div className="reading-progress" aria-hidden="true" />
-      <div className="case-bar">
-        <BackButton />
-        <span className="case-owner">
-          {site.name} - {site.role}
-        </span>
-      </div>
+      <SiteHeader current={paper ? "Writing" : "Work"} />
+
+      <header className="case-head">
+        <p className="crumbs">
+          <Link href={paper ? "/writing" : "/#work"}>
+            <span aria-hidden="true">←</span> {paper ? "All writing" : "All work"}
+          </Link>
+          <span>
+            {KIND[project.kind]} {String(position + 1).padStart(2, "0")}/{String(shelf.length).padStart(2, "0")}
+          </span>
+          {body && !project.placeholder && <span>{minutesToRead(body)} min read</span>}
+        </p>
+        <h1 className={project.title.length > 30 ? "long" : undefined}>{project.title}</h1>
+        <div className="case-intro">
+          <div className="facts">
+            <p className="disc">{project.discipline ?? "Research article"}</p>
+            {project.skills && (
+              <ul className="chips">
+                {project.skills.map((skill) => (
+                  <li key={skill}>{skill}</li>
+                ))}
+              </ul>
+            )}
+            {project.links && project.links.length > 0 && (
+              <ul className="project-links">
+                {project.links.map((link) => (
+                  <li key={link.label}>
+                    <a href={link.href}>
+                      {link.label} <span aria-hidden="true">↗</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+          {project.summary && <p className="summary">{project.summary}</p>}
+        </div>
+      </header>
 
       <article className="case-col">
-        <header className="case-head">
-          <p className="kicker">
-            <span>{KIND[project.kind]}</span>
-            {body && <span>{minutesToRead(body)} min read</span>}
+        {project.placeholder && (
+          <p className="draft-note">
+            <strong>Placeholder.</strong> This case study is not written yet. What follows is an outline.
           </p>
-          <h1>{project.title}</h1>
-          {project.summary && <p className="summary">{project.summary}</p>}
-          {project.links && project.links.length > 0 && (
-            <ul className="project-links">
-              {project.links.map((link) => (
-                <li key={link.label}>
-                  <a href={link.href}>
-                    {link.label} <span aria-hidden="true">↗</span>
-                  </a>
-                </li>
-              ))}
-            </ul>
-          )}
-        </header>
-        {body ? <PaperBody blocks={body} /> : <p className="soon">Case study coming soon.</p>}
+        )}
+        {body ? <PaperBody blocks={body} /> : <p className="draft-note">Case study coming soon.</p>}
       </article>
 
-      <footer className="case-foot case-col">
-        {next && next !== project && (
-          <Link href={`/work/${next.id}`} className="next" style={{ "--tint": next.tint } as React.CSSProperties}>
-            <span className="next-label">Next {KIND[next.kind].toLowerCase()}</span>
-            <span className="next-title">{next.title}</span>
-            <span className="next-arrow" aria-hidden="true">
-              →
-            </span>
-          </Link>
-        )}
-        <div className="foot-row">
-          <BackButton />
-          <SiteLinks />
-        </div>
-      </footer>
+      {next && next !== project && (
+        <Link href={`/work/${next.id}`} className="next">
+          <span className="next-label">Next {KIND[next.kind].toLowerCase()}</span>
+          <span className={`next-title${next.title.length > 30 ? " long" : ""}`}>{next.title}</span>
+          {next.discipline && <span className="next-disc">{next.discipline}</span>}
+          <span className="next-arrow" aria-hidden="true">
+            →
+          </span>
+        </Link>
+      )}
+      <SiteFooter />
     </main>
   );
 }

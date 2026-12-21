@@ -1,4 +1,4 @@
-import { galaxyProjects } from "./projects";
+import { repoProjects } from "./projects";
 import type { Commit, Dataset, Repo } from "./types";
 
 /** Stand-in data for working on the visuals without tokens. Never used in production. */
@@ -9,7 +9,7 @@ export function sampleDataset(count = 6000): Dataset {
     isPrivate: i % 2 === 0,
     languages: ["TypeScript", "CSS"],
     total: 0,
-    project: galaxyProjects[i]?.id ?? null,
+    project: repoProjects[i]?.id ?? null,
   }));
   const end = Date.now() / 1000;
   const commits: Commit[] = Array.from({ length: count }, (_, i) => {
