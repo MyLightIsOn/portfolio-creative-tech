@@ -1,7 +1,6 @@
 import { Analytics } from "@vercel/analytics/next";
 import type { Metadata } from "next";
 import { Archivo, Geist_Mono } from "next/font/google";
-import { PaletteSwitcher } from "@/components/PaletteSwitcher";
 import { palette, paletteVars } from "@/lib/palette";
 import { openGraph, site } from "@/lib/site";
 import "./globals.css";
@@ -24,7 +23,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" className={`${sans.variable} ${mono.variable}`} style={paletteVars(palette) as React.CSSProperties}>
       <body>
         {children}
-        {process.env.NODE_ENV === "development" && <PaletteSwitcher />}
         <Analytics />
       </body>
     </html>

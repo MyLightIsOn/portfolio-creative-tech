@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { useState } from "react";
 import { projects } from "@/lib/projects";
-import { site } from "@/lib/site";
 import type { Skyline } from "@/lib/skyline";
 import { SkylineCanvas } from "./SkylineCanvas";
 
@@ -18,28 +17,16 @@ export function HomeBoard({ skyline }: { skyline: Skyline | null }) {
   return (
     <>
       <section className="hero">
-        <div className="hero-top">
-          <h1 className="shout">
-            <span className="line">
-              <span>I design it.</span>
+        <h1 className="shout">
+          <span className="line">
+            <span>I design it.</span>
+          </span>
+          <span className="line">
+            <span>
+              Then I <em>build it.</em>
             </span>
-            <span className="line">
-              <span>
-                Then I <em>build it.</em>
-              </span>
-            </span>
-          </h1>
-          <div className="hero-meta">
-            <p className="label">
-              <i className="sq" aria-hidden="true" />
-              {site.role}
-            </p>
-            <p className="lede">Product design, front-end engineering, accessibility and AI systems. Four projects below, each labeled with what it shows.</p>
-            <a href="#work" className="jump">
-              Selected work <span aria-hidden="true">↓</span>
-            </a>
-          </div>
-        </div>
+          </span>
+        </h1>
         {skyline && <SkylineCanvas data={skyline} highlight={lit} />}
       </section>
 

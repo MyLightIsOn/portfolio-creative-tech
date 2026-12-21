@@ -68,7 +68,7 @@ button {
 /* Small uppercase labels. */
 .label,
 .site-top nav,
-.hero-meta .jump,
+.site-role,
 .skyline-head :is(.note, .readout, .rebuild),
 .band-head :is(p, a, span),
 .work .num,
@@ -80,8 +80,7 @@ button {
 .next-label,
 .next-disc,
 .copy,
-.draft-note,
-.palette-switch {
+.draft-note {
   font: 500 12px/1.4 var(--mono);
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -127,6 +126,11 @@ button {
   border-bottom: var(--rule) solid var(--ink);
 }
 
+.site-id {
+  display: flex;
+  min-width: 0;
+}
+
 .site-name {
   display: flex;
   align-items: center;
@@ -134,6 +138,20 @@ button {
   font-size: 22px;
   letter-spacing: -0.01em;
   white-space: nowrap;
+}
+
+/* Runs to two lines when the nav leaves it no room for one. */
+.site-role {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  padding: 0 clamp(12px, 1.6vw, 24px);
+  border-left: var(--rule) solid var(--ink);
+  text-wrap: balance;
+}
+
+.site-top nav {
+  flex: none;
 }
 
 .site-top nav ul {
@@ -164,56 +182,9 @@ button {
 
 /* ---------- Home: hero ---------- */
 
-.hero-top {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-}
-
-/* A narrow column beside the headline: who, what, and the way down. */
-.hero-meta {
-  display: flex;
-  flex-direction: column;
-  border-left: var(--rule) solid var(--ink);
-}
-
-.hero-meta > * {
-  padding: 18px clamp(14px, 1.6vw, 24px);
-}
-
-.hero-meta .label {
-  display: grid;
-  grid-template-columns: auto 1fr;
-  border-bottom: var(--rule) solid var(--ink);
-}
-
-.hero-meta .sq {
-  margin-top: 0.25em;
-}
-
-.hero-meta .lede {
-  flex: 1;
-  font-size: 15px;
-  line-height: 1.4;
-  text-wrap: pretty;
-}
-
-.hero-meta .jump {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 10px;
-  background: var(--ink);
-  color: var(--paper);
-}
-
-.hero-meta .jump:hover {
-  background: var(--accent);
-  color: var(--on-accent);
-}
-
 .shout {
   padding: clamp(20px, 3vw, 44px) var(--pad) clamp(12px, 2vw, 28px);
-  font-size: clamp(44px, 11.9vw, 250px);
+  font-size: clamp(44px, 12.6vw, 250px);
   line-height: 0.86;
   letter-spacing: -0.035em;
 }
@@ -998,44 +969,12 @@ button {
   translate: 0.12em 0;
 }
 
-/* ---------- Development: palette switcher ---------- */
-
-.palette-switch {
-  position: fixed;
-  right: 12px;
-  bottom: 12px;
-  z-index: 9;
-  padding: 9px 12px;
-  background: var(--paper);
-  border: var(--rule) solid var(--ink);
-  box-shadow: 4px 4px 0 var(--ink);
-}
-
 /* ---------- Smaller screens ---------- */
 
-@media (max-width: 1100px) {
-  .hero-top {
-    grid-template-columns: 1fr;
-  }
-
-  .hero-meta {
-    order: -1;
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr) auto;
-    border-left: 0;
-    border-bottom: var(--rule) solid var(--ink);
-  }
-
-  .hero-meta .label {
-    border-bottom: 0;
-  }
-
-  .hero-meta > * + * {
-    border-left: var(--rule) solid var(--ink);
-  }
-
-  .shout {
-    font-size: clamp(44px, 12.6vw, 250px);
+/* No room beside the nav until the header stacks. */
+@media (max-width: 1000px) {
+  .site-role {
+    display: none;
   }
 }
 
@@ -1083,9 +1022,20 @@ button {
     flex-direction: column;
   }
 
+  .site-id {
+    flex-direction: column;
+    border-bottom: var(--rule) solid var(--ink);
+  }
+
   .site-name {
     padding-block: 14px;
-    border-bottom: var(--rule) solid var(--ink);
+  }
+
+  .site-role {
+    display: flex;
+    padding: 10px var(--pad);
+    border-left: 0;
+    border-top: var(--rule) solid var(--ink);
   }
 
   .site-top nav ul {
@@ -1109,18 +1059,6 @@ button {
   .site-top nav a {
     padding: 14px 10px;
     text-align: center;
-  }
-
-  .hero-meta {
-    order: 0;
-    grid-template-columns: 1fr;
-    border-top: var(--rule) solid var(--ink);
-    border-bottom: 0;
-  }
-
-  .hero-meta > * + * {
-    border-left: 0;
-    border-top: var(--rule) solid var(--ink);
   }
 
   /* Three lines on a phone, so the letters can be far bigger. */

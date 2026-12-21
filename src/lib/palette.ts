@@ -1,7 +1,6 @@
 /**
  * Every colour on the site comes from here: the pages, the diagrams, the commit skyline and
  * the share images. To try a palette, edit one below or add your own, then set ACTIVE.
- * In `next dev` the button in the bottom-right corner cycles through them live.
  */
 export type Palette = {
   /** The page background. */

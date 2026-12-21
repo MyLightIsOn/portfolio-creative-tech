@@ -7,9 +7,12 @@ const nav = [{ label: "Work", href: "/#work" }, { label: "Writing", href: "/writ
 export function SiteHeader({ current }: { current?: "Work" | "Writing" | "Email" }) {
   return (
     <header className="site-top">
-      <Link href="/" className="site-name">
-        {site.name}
-      </Link>
+      <div className="site-id">
+        <Link href="/" className="site-name">
+          {site.name}
+        </Link>
+        <p className="site-role">{site.role}</p>
+      </div>
       <nav aria-label="Site">
         <ul>
           {nav.map((item) => {
