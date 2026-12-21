@@ -8,16 +8,15 @@ const WEEK = 7 * 86_400;
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 /** Room under the baseline for the year labels. */
 const AXIS = 24;
-/** How long the columns take to start, first to last. */
+/** Every block starts falling at a random moment inside this window. */
 const BUILD_MS = 2600;
-const ROW_MS = 16;
 const DROP_MS = 240;
 const DROP_PX = 56;
 /** Past 2x the extra pixels cost more to fill than they show. */
 const MAX_DPR = 2;
 const number = new Intl.NumberFormat("en-US");
 
-type Grid = { group: number; cols: number; pitch: number; cell: number; rows: number; unit: number; totals: number[]; shares: Record<string, number[]>; running: number[] };
+type Grid = { group: number; cols: number; pitch: number; cell: number; rows: number; unit: number; totals: number[]; heights: number[]; offsets: number[]; shares: Record<string, number[]> };
 
 /** Fits the weeks to the width: narrow screens put two or more weeks in one column. */
 function layout(data: Skyline, width: number, height: number): Grid {
@@ -31,14 +30,18 @@ function layout(data: Skyline, width: number, height: number): Grid {
   const bucket = (weeks: number[]) => Array.from({ length: cols }, (_, c) => weeks.slice(c * group, (c + 1) * group).reduce((sum, n) => sum + n, 0));
   const totals = bucket(data.weeks);
   const unit = Math.max(1, ...totals) / rows;
-  let sum = 0;
-  const running = totals.map((n) => (sum += n));
+  const heights = totals.map((n) => blocks(n, unit));
+  // Where each column's blocks begin in one flat list of every block.
+  const offsets = [0];
+  for (const height of heights) offsets.push(offsets[offsets.length - 1] + height);
   const shares = Object.fromEntries(Object.entries(data.byProject).map(([id, weeks]) => [id, bucket(weeks)]));
-  return { group, cols, pitch, cell, rows, unit, totals, shares, running };
+  return { group, cols, pitch, cell, rows, unit, totals, heights, offsets, shares };
 }
 
 /** Any week with commits gets at least one block. */
-const blocks = (count: number, unit: number) => (count > 0 ? Math.max(1, Math.round(count / unit)) : 0);
+function blocks(count: number, unit: number) {
+  return count > 0 ? Math.max(1, Math.round(count / unit)) : 0;
+}
 
 type Props = { data: Skyline; highlight: string | null };
 
@@ -51,7 +54,7 @@ export function SkylineCanvas({ data, highlight }: Props) {
   const counter = useRef<HTMLSpanElement>(null);
   const readout = useRef<HTMLParagraphElement>(null);
   // Everything the drawing needs, kept out of React state so a frame never waits on a render.
-  const view = useRef({ grid: null as Grid | null, width: 0, height: 0, started: 0, built: false, settled: 0, shown: -1, hover: -1, blink: false, highlight, colors: { ink: "#000", accent: "#f00", muted: "#666" }, font: "monospace" });
+  const view = useRef({ grid: null as Grid | null, width: 0, height: 0, started: 0, built: false, delays: new Float32Array(0), landed: new Uint8Array(0), shown: -1, hover: -1, blink: false, highlight, colors: { ink: "#000", accent: "#f00", muted: "#666" }, font: "monospace" });
   const frame = useRef(0);
 
   const label = useCallback(
@@ -62,34 +65,40 @@ export function SkylineCanvas({ data, highlight }: Props) {
     [data],
   );
 
-  /** Adds columns `from` up to `to` to the canvas. Returns the first one with a block still falling. */
-  const columns = useCallback((ctx: CanvasRenderingContext2D, from: number, to: number, elapsed: number) => {
+  /**
+   * Adds the blocks that have started to the canvas and returns how many commits they stand for.
+   * With `moving`, only columns with a block still to land are cleared and drawn again.
+   */
+  const columns = useCallback((ctx: CanvasRenderingContext2D, elapsed: number, moving: boolean) => {
     const v = view.current;
-    const { cols, pitch, cell, unit, totals, shares } = v.grid!;
+    const { cols, pitch, cell, unit, totals, heights, offsets, shares } = v.grid!;
     const base = v.height - AXIS;
     const share = v.highlight ? shares[v.highlight] : null;
     // One path a colour: three fills a frame however many blocks there are.
     const ink = new Path2D();
     const dim = new Path2D();
     const hot = new Path2D();
-    let moving = to;
-    for (let c = from; c < to; c++) {
-      const begin = (c / cols) * BUILD_MS;
-      if (elapsed < begin) {
-        moving = Math.min(moving, c);
-        break;
-      }
-      const height = blocks(totals[c], unit);
+    let count = 0;
+    for (let c = 0; c < cols; c++) {
+      const height = heights[c];
+      const first = offsets[c];
+      if (v.landed[c]) count += totals[c];
+      if (height === 0 || elapsed < v.delays[first] || (moving && v.landed[c])) continue;
       const mine = share ? Math.min(height, blocks(share[c], unit)) : 0;
       const x = Math.round(c * pitch);
-      for (let r = 0; r < height; r++) {
-        const t = Math.min(1, (elapsed - begin - r * ROW_MS) / DROP_MS);
-        if (t < 1) moving = Math.min(moving, c);
+      if (moving) ctx.clearRect(x, 0, cell, base);
+      let landed = 1;
+      let r = 0;
+      for (; r < height; r++) {
+        const t = Math.min(1, (elapsed - v.delays[first + r]) / DROP_MS);
+        if (t < 1) landed = 0;
         if (t <= 0) break;
         const fall = (1 - t) ** 3 * DROP_PX;
         const lit = share ? r < mine : c === v.hover || (c === cols - 1 && r === height - 1 && v.blink);
         (lit ? hot : share ? dim : ink).rect(x, Math.round(base - (r + 1) * pitch - fall), cell, cell);
       }
+      if (!v.landed[c]) count += Math.round((totals[c] * r) / height);
+      v.landed[c] = landed;
     }
     ctx.fillStyle = v.colors.ink;
     ctx.fill(ink);
@@ -98,7 +107,7 @@ export function SkylineCanvas({ data, highlight }: Props) {
     ctx.globalAlpha = 1;
     ctx.fillStyle = v.colors.accent;
     ctx.fill(hot);
-    return moving;
+    return count;
   }, []);
 
   /** The ground, then a label wherever a quarter begins and there is room for one. */
@@ -136,25 +145,19 @@ export function SkylineCanvas({ data, highlight }: Props) {
       const v = view.current;
       const ctx = canvas.current?.getContext("2d");
       if (!ctx || !v.grid) return;
-      const { cols, pitch, running } = v.grid;
       const dpr = Math.min(MAX_DPR, window.devicePixelRatio || 1);
-      const base = v.height - AXIS;
       const elapsed = v.built ? Infinity : now - v.started;
-      const reached = Math.min(cols - 1, Math.floor((elapsed / BUILD_MS) * cols));
 
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      let total: number;
       if (step && !v.built) {
-        const from = v.settled;
-        const left = Math.round(from * pitch);
-        ctx.clearRect(left, 0, v.width - left, base);
-        v.settled = columns(ctx, from, reached + 1, elapsed);
+        total = columns(ctx, elapsed, true);
       } else {
         ctx.clearRect(0, 0, v.width, v.height);
-        columns(ctx, 0, cols, elapsed);
+        total = columns(ctx, elapsed, false);
         axis(ctx);
       }
 
-      const total = reached < 0 ? 0 : running[reached];
       if (total !== v.shown && counter.current) {
         v.shown = total;
         counter.current.textContent = number.format(total);
@@ -164,10 +167,12 @@ export function SkylineCanvas({ data, highlight }: Props) {
   );
 
   const tick = useCallback(
-    (now: number) => {
+    () => {
+      // The same clock as every other draw, so a column is never marked landed ahead of time.
+      const now = performance.now();
       const v = view.current;
       if (!v.grid || v.built) return;
-      if (now - v.started > BUILD_MS + v.grid.rows * ROW_MS + DROP_MS) {
+      if (now - v.started > BUILD_MS + DROP_MS) {
         v.built = true;
         draw(now);
         return;
@@ -182,15 +187,23 @@ export function SkylineCanvas({ data, highlight }: Props) {
     if (readout.current) readout.current.textContent = lastCommitLabel(data.last, data.generatedAt, new Date()) ?? "Hover a column";
   }, [data]);
 
+  /** A new random moment for every block. Sorted within a column, so each one lands on the block below it. */
+  const shuffle = useCallback((grid: Grid) => {
+    const v = view.current;
+    v.delays = new Float32Array(grid.offsets[grid.cols]);
+    grid.heights.forEach((height, c) => v.delays.set(Float32Array.from({ length: height }, () => Math.random() * BUILD_MS).sort(), grid.offsets[c]));
+    v.landed = new Uint8Array(grid.cols);
+  }, []);
+
   const build = useCallback(() => {
     const v = view.current;
     cancelAnimationFrame(frame.current);
+    if (v.grid) shuffle(v.grid);
     v.built = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     v.started = performance.now();
-    v.settled = 0;
     draw(v.started);
     frame.current = requestAnimationFrame(tick);
-  }, [draw, tick]);
+  }, [draw, tick, shuffle]);
 
   useEffect(() => {
     const el = canvas.current!;
@@ -210,6 +223,7 @@ export function SkylineCanvas({ data, highlight }: Props) {
       v.width = width;
       v.height = height;
       v.grid = layout(data, width, height);
+      shuffle(v.grid);
       v.shown = -1;
       draw(performance.now());
     };
@@ -240,7 +254,7 @@ export function SkylineCanvas({ data, highlight }: Props) {
       themed.disconnect();
       clearInterval(blink);
     };
-  }, [data, draw, build, idle]);
+  }, [data, draw, build, idle, shuffle]);
 
   useEffect(() => {
     view.current.highlight = highlight;
