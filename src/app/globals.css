@@ -207,14 +207,37 @@ button {
   color: var(--on-accent);
 }
 
-/* The label names the theme the button switches to. */
-.theme-toggle .to-light,
-:root[data-theme="dark"] .theme-toggle .to-dark {
-  display: none;
+/* A square switch: the knob sits left when off, and right on an accent track when dark mode is on. */
+.site-top nav .theme-toggle {
+  display: flex;
+  align-items: center;
+  gap: 10px;
 }
 
-:root[data-theme="dark"] .theme-toggle .to-light {
-  display: inline;
+.switch {
+  flex: none;
+  width: 34px;
+  height: 18px;
+  padding: 2px;
+  border: var(--rule) solid currentColor;
+}
+
+.switch::before {
+  content: "";
+  display: block;
+  width: 10px;
+  height: 10px;
+  background: currentColor;
+  transition: translate 0.15s steps(3);
+}
+
+:root[data-theme="dark"] .switch {
+  background: var(--accent);
+}
+
+:root[data-theme="dark"] .switch::before {
+  background: var(--on-accent);
+  translate: 16px 0;
 }
 
 .sr-only {
@@ -1385,7 +1408,8 @@ html:has(.lightbox[open]) {
     animation: none;
   }
 
-  .next-arrow {
+  .next-arrow,
+  .switch::before {
     transition: none;
   }
 }
