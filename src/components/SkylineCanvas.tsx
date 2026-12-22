@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef } from "react";
-import { commitCount, formatDay, lastCommitLabel } from "@/lib/format";
+import { contributionCount, formatDay, lastContributionLabel } from "@/lib/format";
 import type { Skyline } from "@/lib/skyline";
 
 const WEEK = 7 * 86_400;
@@ -19,7 +19,7 @@ const FADE_STEPS = 8;
 const MAX_DPR = 2;
 const number = new Intl.NumberFormat("en-US");
 
-type Grid = { group: number; cols: number; pitch: number; cell: number; rows: number; unit: number; totals: number[]; heights: number[]; offsets: number[]; shares: Record<string, number[]> };
+type Grid = { group: number; cols: number; pitch: number; cell: number; rows: number; unit: number; totals: number[]; heights: number[]; offsets: number[] };
 
 /** Fits the weeks to the width: narrow screens put two or more weeks in one column. */
 function layout(data: Skyline, width: number, height: number): Grid {
@@ -37,49 +37,46 @@ function layout(data: Skyline, width: number, height: number): Grid {
   // Where each column's blocks begin in one flat list of every block.
   const offsets = [0];
   for (const height of heights) offsets.push(offsets[offsets.length - 1] + height);
-  const shares = Object.fromEntries(Object.entries(data.byProject).map(([id, weeks]) => [id, bucket(weeks)]));
-  return { group, cols, pitch, cell, rows, unit, totals, heights, offsets, shares };
+  return { group, cols, pitch, cell, rows, unit, totals, heights, offsets };
 }
 
-/** Any week with commits gets at least one block. */
+/** Any week with contributions gets at least one block. */
 function blocks(count: number, unit: number) {
   return count > 0 ? Math.max(1, Math.round(count / unit)) : 0;
 }
 
-type Props = { data: Skyline; highlight: string | null };
+type Props = { data: Skyline };
 
 /**
- * Recent commits as a skyline: one column a week, stacked from blocks that drop into place.
- * Hovering a column reads out its week; `highlight` picks out one project's share.
+ * A year of contributions as a skyline: one column a week, stacked from blocks that drop into place.
+ * Hovering a column reads out its week.
  */
-export function SkylineCanvas({ data, highlight }: Props) {
+export function SkylineCanvas({ data }: Props) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const counter = useRef<HTMLSpanElement>(null);
   const readout = useRef<HTMLParagraphElement>(null);
   // Everything the drawing needs, kept out of React state so a frame never waits on a render.
-  const view = useRef({ grid: null as Grid | null, width: 0, height: 0, started: 0, built: false, delays: new Float32Array(0), landed: new Uint8Array(0), shown: -1, hover: -1, blink: false, highlight, colors: { ink: "#000", accent: "#f00", muted: "#666" }, font: "monospace" });
+  const view = useRef({ grid: null as Grid | null, width: 0, height: 0, started: 0, built: false, delays: new Float32Array(0), landed: new Uint8Array(0), shown: -1, hover: -1, blink: false, colors: { ink: "#000", accent: "#f00", muted: "#666" }, font: "monospace" });
   const frame = useRef(0);
 
   const label = useCallback(
     (grid: Grid, col: number) => {
       const from = formatDay(data.start + col * grid.group * WEEK);
-      return `${grid.group === 1 ? "Week of" : `${grid.group} weeks from`} ${from} · ${commitCount(grid.totals[col])}`;
+      return `${grid.group === 1 ? "Week of" : `${grid.group} weeks from`} ${from} · ${contributionCount(grid.totals[col])}`;
     },
     [data],
   );
 
   /**
-   * Adds the blocks that have started to the canvas and returns how many commits they stand for.
+   * Adds the blocks that have started to the canvas and returns how many contributions they stand for.
    * With `moving`, only columns with a block still falling or fading are cleared and drawn again.
    */
   const columns = useCallback((ctx: CanvasRenderingContext2D, elapsed: number, moving: boolean) => {
     const v = view.current;
-    const { cols, pitch, cell, unit, totals, heights, offsets, shares } = v.grid!;
+    const { cols, pitch, cell, totals, heights, offsets } = v.grid!;
     const base = v.height - AXIS;
-    const share = v.highlight ? shares[v.highlight] : null;
     // One path a colour or fade step, so the number of fills does not grow with the number of blocks.
     const ink = new Path2D();
-    const dim = new Path2D();
     const hot = new Path2D();
     // Accent laid over landed blocks, strongest first.
     const warm = Array.from({ length: FADE_STEPS }, () => new Path2D());
@@ -89,7 +86,6 @@ export function SkylineCanvas({ data, highlight }: Props) {
       const first = offsets[c];
       if (v.landed[c]) count += totals[c];
       if (height === 0 || elapsed < v.delays[first] || (moving && v.landed[c])) continue;
-      const mine = share ? Math.min(height, blocks(share[c], unit)) : 0;
       const x = Math.round(c * pitch);
       if (moving) ctx.clearRect(x, 0, cell, base);
       let landed = 1;
@@ -101,13 +97,13 @@ export function SkylineCanvas({ data, highlight }: Props) {
         if (cooled < 1) landed = 0;
         if (t <= 0) break;
         const fall = (1 - t) ** 3 * DROP_PX;
-        const lit = share ? r < mine : c === v.hover || (c === cols - 1 && r === height - 1 && v.blink);
+        const lit = c === v.hover || (c === cols - 1 && r === height - 1 && v.blink);
         const y = Math.round(base - (r + 1) * pitch - fall);
         if (lit || t < 1) {
           hot.rect(x, y, cell, cell);
           continue;
         }
-        (share ? dim : ink).rect(x, y, cell, cell);
+        ink.rect(x, y, cell, cell);
         if (cooled < 1) warm[Math.floor(cooled * FADE_STEPS)].rect(x, y, cell, cell);
       }
       if (!v.landed[c]) count += Math.round((totals[c] * r) / height);
@@ -115,9 +111,6 @@ export function SkylineCanvas({ data, highlight }: Props) {
     }
     ctx.fillStyle = v.colors.ink;
     ctx.fill(ink);
-    ctx.globalAlpha = 0.14;
-    ctx.fill(dim);
-    ctx.globalAlpha = 1;
     ctx.fillStyle = v.colors.accent;
     ctx.fill(hot);
     warm.forEach((path, step) => {
@@ -202,7 +195,7 @@ export function SkylineCanvas({ data, highlight }: Props) {
   );
 
   const idle = useCallback(() => {
-    if (readout.current) readout.current.textContent = lastCommitLabel(data.last, data.generatedAt, new Date()) ?? "Hover a column";
+    if (readout.current) readout.current.textContent = lastContributionLabel(data.last, data.generatedAt, new Date()) ?? "Hover a column";
   }, [data]);
 
   /** A new random moment for every block. Sorted within a column, so each one lands on the block below it. */
@@ -274,11 +267,6 @@ export function SkylineCanvas({ data, highlight }: Props) {
     };
   }, [data, draw, build, idle, shuffle]);
 
-  useEffect(() => {
-    view.current.highlight = highlight;
-    draw(performance.now());
-  }, [highlight, draw]);
-
   const hover = (col: number) => {
     const v = view.current;
     if (!v.grid || col === v.hover) return;
@@ -288,14 +276,11 @@ export function SkylineCanvas({ data, highlight }: Props) {
     draw(performance.now());
   };
 
-  const years = Math.round(data.weeks.length / 52);
-  const span = years === 1 ? "year" : `${years === 2 ? "two" : years} years`;
-
   return (
     <div className="skyline">
       <div className="skyline-head">
         <p className="count">
-          <span ref={counter}>{data.total.toLocaleString("en-US")}</span> commits
+          <span ref={counter}>{data.total.toLocaleString("en-US")}</span> contributions
         </p>
         <p className="readout" ref={readout} aria-hidden="true" />
         <button type="button" className="rebuild" onClick={build}>
@@ -305,7 +290,7 @@ export function SkylineCanvas({ data, highlight }: Props) {
       <canvas
         ref={canvas}
         role="img"
-        aria-label={`A skyline of ${commitCount(data.total)} from the last ${span}, one column for each week. Taller columns are busier weeks.`}
+        aria-label={`A skyline of ${contributionCount(data.total)} in the last year, one column for each week. Taller columns are busier weeks.`}
         onPointerMove={(e) => {
           const v = view.current;
           if (!v.grid) return;

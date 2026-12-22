@@ -1,7 +1,4 @@
-"use client";
-
 import Link from "next/link";
-import { useState } from "react";
 import { projects } from "@/lib/projects";
 import type { Skyline } from "@/lib/skyline";
 import { SkylineCanvas } from "./SkylineCanvas";
@@ -9,11 +6,8 @@ import { SkylineCanvas } from "./SkylineCanvas";
 /** What the four projects show between them. */
 const strip = [...new Set(projects.flatMap((p) => (p.discipline ? [p.discipline] : [])))];
 
-/** The hero, the skyline and the project list. They share one piece of state: the project being pointed at. */
+/** The hero, the skyline and the project list. */
 export function HomeBoard({ skyline }: { skyline: Skyline | null }) {
-  const [active, setActive] = useState<string | null>(null);
-  const lit = active && skyline?.byProject[active] ? active : null;
-
   return (
     <>
       <section className="hero">
@@ -27,7 +21,7 @@ export function HomeBoard({ skyline }: { skyline: Skyline | null }) {
             </span>
           </span>
         </h1>
-        {skyline && <SkylineCanvas data={skyline} highlight={lit} />}
+        {skyline && <SkylineCanvas data={skyline} />}
       </section>
 
       <ul className="strip" aria-label="What the work covers">
@@ -39,18 +33,18 @@ export function HomeBoard({ skyline }: { skyline: Skyline | null }) {
       <section className="band" id="work" aria-labelledby="work-heading">
         <div className="band-head">
           <h2 id="work-heading">Selected work</h2>
-          <p>{skyline ? "Point at a project to light up its commits above" : "Four projects"}</p>
+          <p>Four projects</p>
           <span>({String(projects.length).padStart(2, "0")})</span>
         </div>
-        <ol className="work" onPointerLeave={() => setActive(null)}>
+        <ol className="work">
           {projects.map((project, i) => (
-            <li key={project.id} className={active === project.id ? "on" : undefined} onPointerEnter={(e) => e.pointerType === "mouse" && setActive(project.id)}>
+            <li key={project.id}>
               <span className="num" aria-hidden="true">
                 {String(i + 1).padStart(2, "0")}
               </span>
               <div className="what">
                 <h3>
-                  <Link href={`/work/${project.id}`} onFocus={() => setActive(project.id)} onBlur={() => setActive(null)}>
+                  <Link href={`/work/${project.id}`}>
                     {project.title}
                   </Link>
                 </h3>

@@ -2,17 +2,16 @@ import { HomeBoard } from "@/components/HomeBoard";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { WritingList } from "@/components/WritingList";
-import { getDataset } from "@/lib/cached";
-import { repoProjects } from "@/lib/projects";
-import { sampleDataset } from "@/lib/sample";
+import { getContributions } from "@/lib/cached";
+import { sampleContributions } from "@/lib/sample";
 import { buildSkyline } from "@/lib/skyline";
 
 export const revalidate = 3600;
 
 export default async function Home() {
-  const loaded = await getDataset();
-  const data = loaded ?? (process.env.NODE_ENV === "development" ? sampleDataset() : null);
-  const skyline = data && buildSkyline(data, repoProjects.map((p) => p.id));
+  const loaded = await getContributions();
+  const data = loaded ?? (process.env.NODE_ENV === "development" ? sampleContributions() : null);
+  const skyline = data && buildSkyline(data.days, data.generatedAt);
 
   return (
     <main className="home">

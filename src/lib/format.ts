@@ -10,15 +10,17 @@ export const formatDay = (epochSeconds: number) => day.format(epochSeconds * 100
 
 export const commitCount = (n: number) => `${n.toLocaleString("en-US")} ${n === 1 ? "commit" : "commits"}`;
 
-/** null when the data is too old to say anything about recent work. */
-export function lastCommitLabel(lastEpochSeconds: number, generatedAt: string, now: Date): string | null {
+export const contributionCount = (n: number) => `${n.toLocaleString("en-US")} ${n === 1 ? "contribution" : "contributions"}`;
+
+const isoDay = new Intl.DateTimeFormat("en-CA", { year: "numeric", month: "2-digit", day: "2-digit", timeZone: TIME_ZONE });
+
+/** `last` is YYYY-MM-DD. null when the data is too old to say anything about recent work. */
+export function lastContributionLabel(last: string, generatedAt: string, now: Date): string | null {
   if (now.getTime() - Date.parse(generatedAt) > DAY * 1000) return null;
-  const seconds = Math.max(0, now.getTime() / 1000 - lastEpochSeconds);
-  const ago = (n: number, unit: string) => `last commit ${n} ${unit}${n === 1 ? "" : "s"} ago`;
-  if (seconds < 60) return "last commit just now";
-  if (seconds < 3600) return ago(Math.floor(seconds / 60), "minute");
-  if (seconds < DAY) return ago(Math.floor(seconds / 3600), "hour");
-  return ago(Math.floor(seconds / DAY), "day");
+  const days = Math.max(0, Math.round((Date.parse(isoDay.format(now)) - Date.parse(last)) / (DAY * 1000)));
+  if (days === 0) return "last contribution today";
+  if (days === 1) return "last contribution yesterday";
+  return `last contribution ${days} days ago`;
 }
 
 export function summaryText({ commits }: Dataset): string {

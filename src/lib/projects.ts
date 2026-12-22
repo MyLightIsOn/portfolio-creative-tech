@@ -97,8 +97,5 @@ export const writing: Project[] = [
 /** What each kind of page is called. */
 export const KIND: Record<ProjectKind, string> = { github: "Case study", design: "Case study", paper: "Paper" };
 
-/** Only these have commits to show in the skyline. */
-export const repoProjects = projects.filter((p) => p.repos.length > 0);
-
 /** Everything with a page at /work/[id]. */
 export const pages = [...projects, ...writing];
