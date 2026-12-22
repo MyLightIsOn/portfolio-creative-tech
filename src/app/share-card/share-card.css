@@ -1,0 +1,130 @@
+/* The share picture's artwork. Sized for 1200 by 630 and nothing else. */
+.card {
+  display: flex;
+  flex-direction: column;
+  width: 1200px;
+  height: 630px;
+  overflow: hidden;
+  background: var(--paper);
+}
+
+.card header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 92px;
+  padding: 0 56px;
+  border-bottom: 3px solid var(--ink);
+}
+
+.card .who,
+.card h1 {
+  font-family: var(--display);
+  font-weight: 900;
+  font-stretch: 75%;
+  text-transform: uppercase;
+}
+
+.card .who {
+  font-size: 40px;
+  letter-spacing: -0.01em;
+}
+
+.card .role {
+  font: 500 20px/1 var(--mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.card h1 {
+  flex: 1;
+  padding: 36px 56px 0;
+  font-size: 164px;
+  line-height: 0.92;
+  letter-spacing: -0.035em;
+}
+
+.card .row {
+  display: block;
+  white-space: nowrap;
+}
+
+.card .pen {
+  position: relative;
+  display: inline-block;
+  line-height: 0.86;
+  color: transparent;
+}
+
+.card .pen svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* The fill covers the inner half of the stroke, so the font's inner seams do not show. */
+.card .pen tspan {
+  fill: var(--paper);
+  stroke-width: 0.055em;
+  paint-order: stroke;
+}
+
+.card .built {
+  position: relative;
+  z-index: 0;
+  display: inline-block;
+  /* Headroom, so most of the colour sits above the letters. */
+  padding: 0.12em 0.07em 0;
+  color: var(--paper);
+  /* Shows through the hairlines between settled squares. */
+  background: var(--ink);
+}
+
+.card .squares {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  display: grid;
+  grid-auto-rows: 1fr;
+}
+
+.card .squares i {
+  scale: 1.03;
+}
+
+/* Squares still on their way down. */
+.card .built b {
+  position: absolute;
+  z-index: -1;
+  width: 22px;
+  height: 22px;
+}
+
+.card .weeks {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  height: 132px;
+  margin: 0 56px 30px;
+  border-bottom: 3px solid var(--ink);
+}
+
+.card .weeks div {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 3px;
+  width: 15px;
+  padding-bottom: 4px;
+}
+
+.card .weeks i {
+  width: 15px;
+  height: 12px;
+}
+
+/* The development server's badge is not part of the picture. */
+nextjs-portal {
+  display: none;
+}
