@@ -279,9 +279,6 @@ export function SkylineCanvas({ data, highlight }: Props) {
         <p className="count">
           <span ref={counter}>{data.total.toLocaleString("en-US")}</span> commits
         </p>
-        <p className="note">
-          The last {span}, stacked by week. {data.allTime.toLocaleString("en-US")} since {data.firstYear}.
-        </p>
         <p className="readout" ref={readout} aria-hidden="true" />
         <button type="button" className="rebuild" onClick={build}>
           Rebuild <span aria-hidden="true">↻</span>

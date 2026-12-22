@@ -80,7 +80,7 @@ button {
 .label,
 .site-top nav,
 .site-role,
-.skyline-head :is(.note, .readout, .rebuild),
+.skyline-head :is(.readout, .rebuild),
 .band-head :is(p, a, span),
 .work .num,
 .disc,
@@ -105,7 +105,6 @@ button {
 .band-head h2,
 .work h3,
 .papers :is(h2, h3),
-.foot-shout,
 .address,
 .case-head h1,
 .next-title {
@@ -270,7 +269,7 @@ button {
 
 .skyline-head {
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: stretch;
   border-bottom: var(--rule) solid var(--ink);
 }
@@ -603,42 +602,6 @@ button {
 }
 
 /* ---------- Footer ---------- */
-
-.foot-shout {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 24px;
-  padding: clamp(20px, 3vw, 44px) var(--pad);
-  border-bottom: var(--rule) solid var(--ink);
-  font-size: clamp(52px, 12.4vw, 260px);
-  line-height: 0.86;
-  letter-spacing: -0.035em;
-}
-
-.foot-shout .arrow {
-  font-family: var(--sans);
-  font-weight: 400;
-  font-stretch: 100%;
-  transition: translate 0.15s steps(3);
-}
-
-.foot-shout:hover {
-  background: var(--accent);
-  color: var(--on-accent);
-  text-decoration: none;
-}
-
-/* The words, not the arrow. */
-.foot-shout:hover > :not(.arrow) {
-  text-decoration: underline;
-  text-decoration-thickness: 0.07em;
-  text-underline-offset: 0.12em;
-}
-
-.foot-shout:hover .arrow {
-  translate: 0.12em 0;
-}
 
 .foot-row {
   display: flex;
@@ -1081,14 +1044,6 @@ button {
   .work .go {
     grid-column: 3;
   }
-
-  .skyline-head {
-    grid-template-columns: auto minmax(0, 1fr) auto;
-  }
-
-  .skyline-head .note {
-    display: none;
-  }
 }
 
 @media (max-width: 720px) {
@@ -1267,7 +1222,6 @@ button {
     animation: none;
   }
 
-  .foot-shout .arrow,
   .next-arrow {
     transition: none;
   }

@@ -16,7 +16,7 @@ export default function Email() {
         <h1 className="shout">Email me</h1>
       </header>
       <EmailPanel />
-      <SiteFooter shout={false} />
+      <SiteFooter />
     </main>
   );
 }
