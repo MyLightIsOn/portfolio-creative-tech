@@ -2,7 +2,7 @@ import type { Block } from "@/lib/types";
 import { body as designSystemsBody } from "./accessible-design-systems";
 import { body as axisBody } from "./axis-a11y";
 import { body as loopBody } from "./human-in-the-loop";
-import { body as inferenceBody } from "./inference-sandbox";
+import { body as inferenceBody } from "./inference-lab";
 import { body as jewelryBody } from "./jewelry-app";
 import { body as kontextureBody } from "./kontexture-ui";
 import { body as trustBody } from "./trust-as-resource";
@@ -11,7 +11,7 @@ import { body as ttBody } from "./tt-auditor";
 /** Full text by project id. Kept out of projects.ts so client components do not ship it. */
 export const bodies: Record<string, Block[]> = {
   "axis-a11y": axisBody,
-  "inference-sandbox": inferenceBody,
+  "inference-lab": inferenceBody,
   "jewelry-app": jewelryBody,
   "kontexture-ui": kontextureBody,
   "trust-as-resource": trustBody,

@@ -23,20 +23,16 @@ export const projects: Project[] = [
     links: [{ label: "Try WCAG Picker", href: "https://www.wcagpicker.com/" }],
   },
   {
-    id: "inference-sandbox",
-    title: "Inference Sandbox",
+    id: "inference-lab",
+    title: "Inference Lab",
     kind: "github",
     discipline: "AI system design",
-    skills: ["Multi-agent workflows", "Model comparison", "Node-based editor", "TypeScript"],
-    repos: ["MyLightIsOn/dnd-ai-prototype", "MyLightIsOn/inference-sandbox"],
-    blurb: "A canvas for wiring up multi-agent AI workflows, running them against real models and comparing the outputs side by side.",
+    skills: ["Model evaluation", "Multi-agent workflows", "AI observability", "TypeScript"],
+    repos: ["MyLightIsOn/agent-workflow-sandbox"],
+    blurb: "A canvas for building multi-agent AI workflows, running them on real models, and comparing speed, cost and output side by side.",
     summary:
-      "A visual, node-based editor for designing, running and evaluating multi-agent AI workflows. Connect prompts, agents, tools, routers and human review on a canvas, then run the same workflow against several models and compare what comes back.",
-    links: [
-      { label: "Open the live demo", href: "https://dnd-ai-prototype.vercel.app" },
-      { label: "Code on GitHub", href: "https://github.com/MyLightIsOn/dnd-ai-prototype" },
-    ],
-    placeholder: true,
+      "An open-source visual editor for building, running and evaluating multi-agent AI workflows. I built it to test models and prompts for an AI tool at work without sending every experiment through code review, and used it to report speed, cost and output quality to the people deciding whether the tool was worth building.",
+    links: [{ label: "Code on GitHub", href: "https://github.com/MyLightIsOn/agent-workflow-sandbox" }],
   },
   {
     id: "jewelry-app",
