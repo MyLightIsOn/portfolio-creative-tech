@@ -1,10 +1,9 @@
-import Link from "next/link";
 import { HomeBoard } from "@/components/HomeBoard";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { WritingList } from "@/components/WritingList";
 import { getDataset } from "@/lib/cached";
-import { repoProjects, writing } from "@/lib/projects";
+import { repoProjects } from "@/lib/projects";
 import { sampleDataset } from "@/lib/sample";
 import { buildSkyline } from "@/lib/skyline";
 
@@ -23,7 +22,6 @@ export default async function Home() {
         <div className="band-head">
           <h2 id="writing-heading">Writing</h2>
           <p>Research articles on AI, trust and accessibility</p>
-          <Link href="/writing">All {writing.length} →</Link>
         </div>
         <WritingList />
       </section>

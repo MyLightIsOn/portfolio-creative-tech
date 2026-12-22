@@ -81,7 +81,7 @@ button {
 .site-top nav,
 .site-role,
 .skyline-head :is(.readout, .rebuild),
-.band-head :is(p, a, span),
+.band-head :is(p, span),
 .work .num,
 .disc,
 .chips,
@@ -391,11 +391,6 @@ button {
 .band-head p {
   flex: 1;
   color: var(--muted);
-}
-
-.band-head a:hover {
-  background: var(--ink);
-  color: var(--paper);
 }
 
 /* ---------- Home: the four projects ---------- */
