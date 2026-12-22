@@ -199,7 +199,7 @@ button {
 
 .shout {
   padding: clamp(20px, 3vw, 44px) var(--pad) clamp(12px, 2vw, 28px);
-  font-size: clamp(44px, 12.6vw, 250px);
+  font-size: clamp(44px, 12.6vw, 120px);
   line-height: 0.86;
   letter-spacing: -0.035em;
 }
@@ -1116,7 +1116,7 @@ button {
 
   /* Three lines on a phone, so the letters can be far bigger. */
   .shout {
-    font-size: clamp(44px, 19.5vw, 150px);
+    font-size: clamp(44px, 19.5vw, 120px);
   }
 
   .shout em {
