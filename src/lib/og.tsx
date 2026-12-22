@@ -1,10 +1,11 @@
-import { darkPalette } from "./palette";
+import { darkPalette, hues, type Hue } from "./palette";
 
 export const OG_SIZE = { width: 1200, height: 630 };
 
 /** The frame every share picture uses: a ruled sheet with a label on top, a block of the accent, and the owner at the foot. Always dark, like the site by default. */
-export function OgSheet({ label, title, foot }: { label: string; title: string; foot: string }) {
-  const { paper, ink, accent } = darkPalette;
+export function OgSheet({ label, title, foot, hue }: { label: string; title: string; foot: string; hue?: Hue }) {
+  const { paper, ink } = darkPalette;
+  const { accent } = hue ? hues[hue].dark : darkPalette;
   const rule = `4px solid ${ink}`;
   return (
     <div style={{ display: "flex", flexDirection: "column", width: "100%", height: "100%", background: paper, color: ink, border: `12px solid ${ink}` }}>

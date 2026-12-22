@@ -12,5 +12,5 @@ export default async function Image({ params }: { params: Promise<{ id: string }
   const { id } = await params;
   const project = pages.find((p) => p.id === id);
   if (!project) notFound();
-  return new ImageResponse(<OgSheet label={project.discipline ?? KIND[project.kind]} title={project.title} foot={`${site.name}. ${site.role}.`} />, OG_SIZE);
+  return new ImageResponse(<OgSheet hue={project.hue} label={project.discipline ?? KIND[project.kind]} title={project.title} foot={`${site.name}. ${site.role}.`} />, OG_SIZE);
 }

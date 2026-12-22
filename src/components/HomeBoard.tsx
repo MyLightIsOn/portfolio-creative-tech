@@ -3,8 +3,8 @@ import { projects } from "@/lib/projects";
 import type { Skyline } from "@/lib/skyline";
 import { SkylineCanvas } from "./SkylineCanvas";
 
-/** What the four projects show between them. */
-const strip = [...new Set(projects.flatMap((p) => (p.discipline ? [p.discipline] : [])))];
+/** What the four projects show between them, each in its project's colour. */
+const strip = [...new Map(projects.flatMap((p) => (p.discipline ? [[p.discipline, p.hue] as const] : [])))];
 
 /** The hero, the skyline and the project list. */
 export function HomeBoard({ skyline }: { skyline: Skyline | null }) {
@@ -25,8 +25,10 @@ export function HomeBoard({ skyline }: { skyline: Skyline | null }) {
       </section>
 
       <ul className="strip" aria-label="What the work covers">
-        {strip.map((item) => (
-          <li key={item}>{item}</li>
+        {strip.map(([item, hue]) => (
+          <li key={item} data-hue={hue}>
+            {item}
+          </li>
         ))}
       </ul>
 
@@ -38,7 +40,7 @@ export function HomeBoard({ skyline }: { skyline: Skyline | null }) {
         </div>
         <ol className="work">
           {projects.map((project, i) => (
-            <li key={project.id}>
+            <li key={project.id} data-hue={project.hue}>
               <span className="num" aria-hidden="true">
                 {String(i + 1).padStart(2, "0")}
               </span>

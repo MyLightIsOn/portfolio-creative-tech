@@ -1,7 +1,7 @@
 /*
  * Colours are not set here. The palette values (--paper, --ink, --accent, --on-accent,
  * --accent-text, --muted, --accent-on-ink) come from src/lib/palette.ts, one set for each theme,
- * and everything below is built from them.
+ * and everything below is built from them. Anything marked data-hue swaps the accent for its own.
  */
 :root {
   --rule: 2px;
@@ -164,6 +164,9 @@ button {
 
 .site-top nav {
   flex: none;
+  /* Held here so the switch keeps the page's accent, whatever colour its menu item hovers in. */
+  --switch: var(--accent);
+  --on-switch: var(--on-accent);
 }
 
 /* Only on a phone, where the nav folds away behind it. */
@@ -174,10 +177,6 @@ button {
 .site-top nav ul {
   display: flex;
   height: 100%;
-}
-
-.site-top nav li {
-  border-left: var(--rule) solid var(--ink);
 }
 
 .site-top nav :is(a, button) {
@@ -196,15 +195,21 @@ button {
   cursor: pointer;
 }
 
-.site-top nav :is(a, button):hover,
 .site-name:hover {
   background: var(--ink);
   color: var(--paper);
 }
 
-.site-top nav a[aria-current] {
+/* Each item carries its own data-hue. */
+.site-top nav :is(a, button):hover {
   background: var(--accent);
   color: var(--on-accent);
+}
+
+/* The page you are on: white in the dark theme, black in the light one. */
+.site-top nav a[aria-current] {
+  background: var(--ink);
+  color: var(--paper);
 }
 
 /* A square switch: the knob sits left when off, and right on an accent track when dark mode is on. */
@@ -232,11 +237,11 @@ button {
 }
 
 :root[data-theme="dark"] .switch {
-  background: var(--accent);
+  background: var(--switch);
 }
 
 :root[data-theme="dark"] .switch::before {
-  background: var(--on-accent);
+  background: var(--on-switch);
   translate: 16px 0;
 }
 
@@ -545,8 +550,14 @@ button {
 
 .work > li:hover,
 .work > li:focus-within {
-  background: var(--ink);
-  color: var(--paper);
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+/* The badge would vanish into the fill, so it turns inside out. */
+.work > li:is(:hover, :focus-within) .disc {
+  background: var(--on-accent);
+  color: var(--accent);
 }
 
 /* On a wide screen the projects are four cells, two by two, like the papers. */
@@ -626,22 +637,31 @@ button {
   text-wrap: pretty;
 }
 
+.papers .meta span:first-child::before {
+  content: "";
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  margin-right: 10px;
+  background: var(--accent);
+}
+
 .papers li:is(:hover, :focus-within) {
-  background: var(--ink);
-  color: var(--paper);
+  background: var(--accent);
+  color: var(--on-accent);
 }
 
 .papers li:is(:hover, :focus-within) .sum {
   color: inherit;
 }
 
-.papers li:is(:hover, :focus-within) .go {
-  color: var(--accent-on-ink);
+.papers li:is(:hover, :focus-within) .meta span:first-child::before {
+  background: currentColor;
 }
 
-/* A focused row is an ink block, pale in the dark theme. */
-:root[data-theme="dark"] :is(.work > li, .papers li):has(a:focus-visible) {
-  outline-color: var(--accent-on-ink);
+/* A focused row is filled with its colour, so the ring takes the text's. */
+:is(.work > li, .papers li):has(a:focus-visible) {
+  outline-color: var(--on-accent);
 }
 
 /* ---------- Footer ---------- */
@@ -1184,6 +1204,16 @@ html:has(.lightbox[open]) {
   border-top: var(--rule) solid var(--ink);
 }
 
+/* A themed page carries its colour into the hovers around it. */
+.case :is(.site-name, .links a, .links button, .lightbox-bar button):hover {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.next:hover .next-title {
+  color: var(--accent-text);
+}
+
 /* ---------- Smaller screens ---------- */
 
 /* No room beside the nav until the header stacks. */
@@ -1268,10 +1298,6 @@ html:has(.lightbox[open]) {
 
   .site-top nav ul {
     display: block;
-  }
-
-  .site-top nav li {
-    border-left: 0;
   }
 
   .site-top nav li + li {

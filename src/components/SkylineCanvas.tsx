@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef } from "react";
 import { contributionCount, formatDay } from "@/lib/format";
+import { HUES } from "@/lib/palette";
 import type { Skyline } from "@/lib/skyline";
 
 const WEEK = 7 * 86_400;
@@ -12,12 +13,14 @@ const AXIS = 24;
 const BUILD_MS = 2600;
 const DROP_MS = 240;
 const DROP_PX = 56;
-/** A block lands in the accent colour, then cools to ink in this many steps. */
+/** A block falls and lands in one of the theme colours, then cools to ink in this many steps. */
 const FADE_MS = 700;
 const FADE_STEPS = 8;
 /** Past 2x the extra pixels cost more to fill than they show. */
 const MAX_DPR = 2;
 const number = new Intl.NumberFormat("en-US");
+/** The colour a column takes under the pointer. They go round in order, so neighbours always differ. */
+const hoverHue = (col: number) => col % HUES.length;
 
 type Grid = { group: number; cols: number; column: number; per: number; pitch: number; cell: number; totals: number[]; heights: number[]; offsets: number[] };
 
@@ -68,7 +71,7 @@ export function SkylineCanvas({ data }: Props) {
   const counter = useRef<HTMLSpanElement>(null);
   const readout = useRef<HTMLParagraphElement>(null);
   // Everything the drawing needs, kept out of React state so a frame never waits on a render.
-  const view = useRef({ grid: null as Grid | null, width: 0, height: 0, started: 0, built: false, delays: new Float32Array(0), landed: new Uint8Array(0), shown: -1, hover: -1, blink: false, colors: { ink: "#000", accent: "#f00", muted: "#666" }, font: "monospace" });
+  const view = useRef({ grid: null as Grid | null, width: 0, height: 0, started: 0, built: false, delays: new Float32Array(0), tints: new Uint8Array(0), landed: new Uint8Array(0), shown: -1, hover: -1, blink: false, colors: { ink: "#000", accent: "#f00", muted: "#666", hues: [] as string[] }, font: "monospace" });
   const frame = useRef(0);
 
   const label = useCallback(
@@ -89,9 +92,10 @@ export function SkylineCanvas({ data }: Props) {
     const base = v.height - AXIS;
     // One path a colour or fade step, so the number of fills does not grow with the number of blocks.
     const ink = new Path2D();
-    const hot = new Path2D();
-    // Accent laid over landed blocks, strongest first.
-    const warm = Array.from({ length: FADE_STEPS }, () => new Path2D());
+    const lit = new Path2D();
+    const falling = HUES.map(() => new Path2D());
+    // Each block's colour laid over it once landed, strongest first.
+    const warm = Array.from({ length: FADE_STEPS }, () => HUES.map(() => new Path2D()));
     let count = 0;
     for (let c = 0; c < cols; c++) {
       const height = heights[c];
@@ -110,15 +114,18 @@ export function SkylineCanvas({ data }: Props) {
         if (t <= 0) continue;
         started++;
         const fall = (1 - t) ** 3 * DROP_PX;
-        const lit = c === v.hover || (c === cols - 1 && r === height - 1 && v.blink);
+        const hovered = c === v.hover;
+        const blinking = c === cols - 1 && r === height - 1 && v.blink;
+        const tint = v.tints[first + r];
         const x = left + (r % per) * pitch;
         const y = Math.round(base - (Math.floor(r / per) + 1) * pitch - fall);
-        if (lit || t < 1) {
-          hot.rect(x, y, cell, cell);
+        if (hovered || blinking || t < 1) {
+          const path = hovered ? falling[hoverHue(c)] : blinking ? lit : falling[tint];
+          path.rect(x, y, cell, cell);
           continue;
         }
         ink.rect(x, y, cell, cell);
-        if (cooled < 1) warm[Math.floor(cooled * FADE_STEPS)].rect(x, y, cell, cell);
+        if (cooled < 1) warm[Math.floor(cooled * FADE_STEPS)][tint].rect(x, y, cell, cell);
       }
       if (!v.landed[c]) count += Math.round((totals[c] * started) / height);
       v.landed[c] = landed;
@@ -126,10 +133,17 @@ export function SkylineCanvas({ data }: Props) {
     ctx.fillStyle = v.colors.ink;
     ctx.fill(ink);
     ctx.fillStyle = v.colors.accent;
-    ctx.fill(hot);
-    warm.forEach((path, step) => {
-      ctx.globalAlpha = 1 - (step + 0.5) / FADE_STEPS;
+    ctx.fill(lit);
+    falling.forEach((path, hue) => {
+      ctx.fillStyle = v.colors.hues[hue];
       ctx.fill(path);
+    });
+    warm.forEach((paths, step) => {
+      ctx.globalAlpha = 1 - (step + 0.5) / FADE_STEPS;
+      paths.forEach((path, hue) => {
+        ctx.fillStyle = v.colors.hues[hue];
+        ctx.fill(path);
+      });
     });
     ctx.globalAlpha = 1;
     return count;
@@ -221,6 +235,7 @@ export function SkylineCanvas({ data }: Props) {
         times.forEach((time, row) => (v.delays[grid.offsets[c] + row * grid.per + stack] = time));
       }
     });
+    v.tints = Uint8Array.from({ length: grid.offsets[grid.cols] }, () => Math.floor(Math.random() * HUES.length));
     v.landed = new Uint8Array(grid.cols);
   }, []);
 
@@ -240,7 +255,7 @@ export function SkylineCanvas({ data }: Props) {
 
     const readColors = () => {
       const style = getComputedStyle(el);
-      v.colors = { ink: style.getPropertyValue("--ink").trim(), accent: style.getPropertyValue("--accent").trim(), muted: style.getPropertyValue("--muted").trim() };
+      v.colors = { ink: style.getPropertyValue("--ink").trim(), accent: style.getPropertyValue("--accent").trim(), muted: style.getPropertyValue("--muted").trim(), hues: HUES.map((hue) => style.getPropertyValue(`--hue-${hue}`).trim()) };
       v.font = style.fontFamily;
     };
     const resize = () => {
@@ -288,7 +303,12 @@ export function SkylineCanvas({ data }: Props) {
     const v = view.current;
     if (!v.grid || col === v.hover) return;
     v.hover = col;
-    if (readout.current) readout.current.textContent = col < 0 ? "" : label(v.grid, col);
+    if (readout.current) {
+      readout.current.textContent = col < 0 ? "" : label(v.grid, col);
+      // The square beside the words takes the column's colour.
+      if (col < 0) delete readout.current.dataset.hue;
+      else readout.current.dataset.hue = HUES[hoverHue(col)];
+    }
     draw(performance.now());
   };
 

@@ -1,3 +1,5 @@
+import type { Hue } from "./palette";
+
 export type RawCommit = { oid: string; date: string };
 
 export type RawRepo = {
@@ -40,6 +42,8 @@ export type Project = {
   title: string;
   kind: ProjectKind;
   repos: string[];
+  /** The theme colour of its card and page. */
+  hue: Hue;
   /** What the project shows about my skills, in a few words. Shown beside the title. */
   discipline?: string;
   skills?: string[];

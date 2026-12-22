@@ -4,6 +4,7 @@ import type { Project, ProjectKind } from "./types";
 export const projects: Project[] = [
   {
     id: "axis-a11y",
+    hue: "red",
     title: "Axis A11Y",
     kind: "github",
     discipline: "0→1 product design + engineering",
@@ -24,6 +25,7 @@ export const projects: Project[] = [
   },
   {
     id: "inference-lab",
+    hue: "blue",
     title: "Inference Lab",
     kind: "github",
     discipline: "AI system design",
@@ -39,6 +41,7 @@ export const projects: Project[] = [
   },
   {
     id: "jewelry-app",
+    hue: "yellow",
     title: "Jewelry App Design",
     kind: "design",
     discipline: "Design team leadership",
@@ -50,6 +53,7 @@ export const projects: Project[] = [
   },
   {
     id: "kontexture-ui",
+    hue: "green",
     title: "Kontexture UI",
     kind: "github",
     discipline: "Design systems engineering",
@@ -66,6 +70,7 @@ export const projects: Project[] = [
 export const writing: Project[] = [
   {
     id: "trust-as-resource",
+    hue: "red",
     title: "Trust as a resource AI products borrow and rarely repay",
     kind: "paper",
     repos: [],
@@ -73,6 +78,7 @@ export const writing: Project[] = [
   },
   {
     id: "tt-auditor",
+    hue: "blue",
     title: "Can a machine apply a structured conformance method? Notes from training AI on Trusted Tester",
     kind: "paper",
     repos: [],
@@ -81,6 +87,7 @@ export const writing: Project[] = [
   },
   {
     id: "accessible-design-systems",
+    hue: "yellow",
     title: "For Accessibility, Design Systems Are a Problem.",
     kind: "paper",
     repos: [],
@@ -89,6 +96,7 @@ export const writing: Project[] = [
   },
   {
     id: "human-in-the-loop",
+    hue: "green",
     title: "Human in the Loop, Expert Out of Practice",
     kind: "paper",
     repos: [],

@@ -2,11 +2,15 @@
 
 import Link from "next/link";
 import { useRef, useState } from "react";
+import { HUES } from "@/lib/palette";
 import { site } from "@/lib/site";
 import { EmailButton } from "./EmailButton";
 import { ThemeToggle } from "./ThemeToggle";
 
 const nav = [{ label: "Home", href: "/" }, ...site.links];
+
+/** Each menu item takes the next theme colour on hover. */
+const hue = (i: number) => HUES[i % HUES.length];
 
 /** The grid of cells across the top of every page. On a phone the nav folds away behind a menu button. */
 /** `home` marks the Home link, on the home page only. */
@@ -37,10 +41,10 @@ export function SiteHeader({ home = false }: { home?: boolean }) {
       </button>
       <nav id="site-nav" aria-label="Site">
         <ul>
-          {nav.map((item) => {
+          {nav.map((item, i) => {
             const external = item.href.startsWith("http") || item.href.endsWith(".pdf");
             return (
-              <li key={item.label}>
+              <li key={item.label} data-hue={hue(i)}>
                 {external ? (
                   <a href={item.href} target="_blank" rel="noreferrer" onClick={close}>
                     {item.label} <span aria-hidden="true">↗</span>
@@ -54,10 +58,10 @@ export function SiteHeader({ home = false }: { home?: boolean }) {
               </li>
             );
           })}
-          <li>
+          <li data-hue={hue(nav.length)}>
             <EmailButton />
           </li>
-          <li>
+          <li data-hue={hue(nav.length + 1)}>
             <ThemeToggle />
           </li>
         </ul>

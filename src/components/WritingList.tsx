@@ -7,7 +7,7 @@ export function WritingList({ level: Title = "h3" }: { level?: "h2" | "h3" }) {
   return (
     <ol className="papers">
       {writing.map((paper, i) => (
-        <li key={paper.id}>
+        <li key={paper.id} data-hue={paper.hue}>
           <p className="meta">
             <span>P.{String(i + 1).padStart(2, "0")}</span>
             <span>{minutesToRead(bodies[paper.id])} min read</span>

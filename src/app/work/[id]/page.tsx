@@ -35,7 +35,7 @@ export default async function CaseStudy({ params }: Props) {
   const next = shelf[(position + 1) % shelf.length];
 
   return (
-    <main className="case">
+    <main className="case" data-hue={project.hue}>
       <div className="reading-progress" aria-hidden="true" />
       <SiteHeader />
 
@@ -79,7 +79,7 @@ export default async function CaseStudy({ params }: Props) {
       </article>
 
       {next && next !== project && (
-        <Link href={`/work/${next.id}`} className="next">
+        <Link href={`/work/${next.id}`} className="next" data-hue={next.hue}>
           <span className="next-label">Next {KIND[next.kind].toLowerCase()}</span>
           <span className="next-title">{next.title}</span>
           {next.discipline && <span className="next-disc">{next.discipline}</span>}
