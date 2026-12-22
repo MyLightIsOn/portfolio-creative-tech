@@ -15,7 +15,7 @@ export default async function Home() {
 
   return (
     <main className="home">
-      <SiteHeader current="Work" />
+      <SiteHeader home />
       <HomeBoard skyline={skyline} />
       <section className="band" aria-labelledby="writing-heading">
         <div className="band-head">

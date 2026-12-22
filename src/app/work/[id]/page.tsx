@@ -37,7 +37,7 @@ export default async function CaseStudy({ params }: Props) {
   return (
     <main className="case">
       <div className="reading-progress" aria-hidden="true" />
-      <SiteHeader current={paper ? "Writing" : "Work"} />
+      <SiteHeader />
 
       <article className="case-col">
         <header className="case-head">

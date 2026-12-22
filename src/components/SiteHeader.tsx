@@ -5,10 +5,11 @@ import { useRef, useState } from "react";
 import { site } from "@/lib/site";
 import { EmailButton } from "./EmailButton";
 
-const nav = [{ label: "Work", href: "/#work" }, { label: "Writing", href: "/writing" }, ...site.links];
+const nav = [{ label: "Home", href: "/" }, ...site.links];
 
 /** The grid of cells across the top of every page. On a phone the nav folds away behind a menu button. */
-export function SiteHeader({ current }: { current?: "Work" | "Writing" }) {
+/** `home` marks the Home link, on the home page only. */
+export function SiteHeader({ home = false }: { home?: boolean }) {
   const [open, setOpen] = useState(false);
   const button = useRef<HTMLButtonElement>(null);
   const close = () => setOpen(false);
@@ -44,8 +45,8 @@ export function SiteHeader({ current }: { current?: "Work" | "Writing" }) {
                     {item.label} <span aria-hidden="true">↗</span>
                   </a>
                 ) : (
-                  // Work points at this page on the home page, so the menu has to close itself.
-                  <Link href={item.href} aria-current={current === item.label ? "page" : undefined} onClick={close}>
+                  // Home points at this page on the home page, so the menu has to close itself.
+                  <Link href={item.href} aria-current={home && item.href === "/" ? "page" : undefined} onClick={close}>
                     {item.label}
                   </Link>
                 )}

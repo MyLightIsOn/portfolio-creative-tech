@@ -8,7 +8,7 @@ export const metadata: Metadata = { title: "Writing", description: "Four researc
 export default function Writing() {
   return (
     <main className="home">
-      <SiteHeader current="Writing" />
+      <SiteHeader />
       <header className="page-head">
         <p className="label">
           <i className="sq" aria-hidden="true" /> Four research articles
