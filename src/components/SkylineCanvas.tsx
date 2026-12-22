@@ -91,12 +91,12 @@ export function SkylineCanvas({ data }: Props) {
     const v = view.current;
     const { cols, column, per, pitch, cell, totals, heights, offsets } = v.grid!;
     const base = v.height - AXIS;
-    // One path a colour or fade step, so the number of fills does not grow with the number of blocks.
-    const ink = new Path2D();
-    const lit = new Path2D();
-    const falling = HUES.map(() => new Path2D());
+    // Corners of the blocks, gathered by colour and fade step so the fill style changes only a few times.
+    const ink: number[] = [];
+    const lit: number[] = [];
+    const falling: number[][] = HUES.map(() => []);
     // Each block's colour laid over it once landed, strongest first.
-    const warm = Array.from({ length: FADE_STEPS }, () => HUES.map(() => new Path2D()));
+    const warm: number[][][] = Array.from({ length: FADE_STEPS }, () => HUES.map(() => []));
     let count = 0;
     for (let c = 0; c < cols; c++) {
       const height = heights[c];
@@ -121,30 +121,27 @@ export function SkylineCanvas({ data }: Props) {
         const x = left + (r % per) * pitch;
         const y = Math.round(base - (Math.floor(r / per) + 1) * pitch - fall);
         if (hovered || blinking || t < 1) {
-          const path = hovered ? falling[hoverHue(c)] : blinking ? lit : falling[tint];
-          path.rect(x, y, cell, cell);
+          const group = hovered ? falling[hoverHue(c)] : blinking ? lit : falling[tint];
+          group.push(x, y);
           continue;
         }
-        ink.rect(x, y, cell, cell);
-        if (cooled < 1) warm[Math.floor(cooled * FADE_STEPS)][tint].rect(x, y, cell, cell);
+        ink.push(x, y);
+        if (cooled < 1) warm[Math.floor(cooled * FADE_STEPS)][tint].push(x, y);
       }
       if (!v.landed[c]) count += Math.round((totals[c] * started) / height);
       v.landed[c] = landed;
     }
-    ctx.fillStyle = v.colors.ink;
-    ctx.fill(ink);
-    ctx.fillStyle = v.colors.accent;
-    ctx.fill(lit);
-    falling.forEach((path, hue) => {
-      ctx.fillStyle = v.colors.hues[hue];
-      ctx.fill(path);
-    });
-    warm.forEach((paths, step) => {
+    // One fillRect a block. Safari takes over 100 ms to fill one path holding thousands of them.
+    const fill = (corners: number[], color: string) => {
+      ctx.fillStyle = color;
+      for (let i = 0; i < corners.length; i += 2) ctx.fillRect(corners[i], corners[i + 1], cell, cell);
+    };
+    fill(ink, v.colors.ink);
+    fill(lit, v.colors.accent);
+    falling.forEach((corners, hue) => fill(corners, v.colors.hues[hue]));
+    warm.forEach((groups, step) => {
       ctx.globalAlpha = 1 - (step + 0.5) / FADE_STEPS;
-      paths.forEach((path, hue) => {
-        ctx.fillStyle = v.colors.hues[hue];
-        ctx.fill(path);
-      });
+      groups.forEach((corners, hue) => fill(corners, v.colors.hues[hue]));
     });
     ctx.globalAlpha = 1;
     return count;
