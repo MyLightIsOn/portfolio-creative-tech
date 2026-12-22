@@ -39,7 +39,7 @@ export function SiteHeader({ current }: { current?: "Work" | "Writing" | "Email"
             return (
               <li key={item.label}>
                 {external ? (
-                  <a href={item.href}>
+                  <a href={item.href} target="_blank" rel="noreferrer" onClick={close}>
                     {item.label} <span aria-hidden="true">↗</span>
                   </a>
                 ) : (
