@@ -583,16 +583,16 @@ button {
   text-wrap: pretty;
 }
 
-.papers li:hover {
+.papers li:is(:hover, :focus-within) {
   background: var(--ink);
   color: var(--paper);
 }
 
-.papers li:hover .sum {
+.papers li:is(:hover, :focus-within) .sum {
   color: inherit;
 }
 
-.papers li:hover .go {
+.papers li:is(:hover, :focus-within) .go {
   color: var(--accent);
 }
 
