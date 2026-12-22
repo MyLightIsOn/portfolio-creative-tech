@@ -39,41 +39,37 @@ export default async function CaseStudy({ params }: Props) {
       <div className="reading-progress" aria-hidden="true" />
       <SiteHeader current={paper ? "Writing" : "Work"} />
 
-      <header className="case-head">
-        <h1 className={project.title.length > 30 ? "long" : undefined}>{project.title}</h1>
-        <p className="case-meta">
-          <span>
-            {KIND[project.kind]} {String(position + 1).padStart(2, "0")}/{String(shelf.length).padStart(2, "0")}
-          </span>
-          {body && !project.placeholder && <span>{minutesToRead(body)} min read</span>}
-        </p>
-        <div className="case-intro">
-          <div className="facts">
-            <p className="disc">{project.discipline ?? "Research article"}</p>
-            {project.skills && (
-              <ul className="chips">
-                {project.skills.map((skill) => (
-                  <li key={skill}>{skill}</li>
-                ))}
-              </ul>
-            )}
-            {project.links && project.links.length > 0 && (
-              <ul className="project-links">
-                {project.links.map((link) => (
-                  <li key={link.label}>
-                    <a href={link.href}>
-                      {link.label} <span aria-hidden="true">↗</span>
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            )}
-          </div>
-          {project.summary && <p className="summary">{project.summary}</p>}
-        </div>
-      </header>
-
       <article className="case-col">
+        <header className="case-head">
+          <h1 className={project.title.length > 30 ? "long" : undefined}>{project.title}</h1>
+          <p className="case-meta">
+            <span>
+              {KIND[project.kind]} {String(position + 1).padStart(2, "0")}/{String(shelf.length).padStart(2, "0")}
+            </span>
+            {body && !project.placeholder && <span>{minutesToRead(body)} min read</span>}
+          </p>
+          <p className="disc">{project.discipline ?? "Research article"}</p>
+          {project.skills && (
+            <ul className="chips">
+              {project.skills.map((skill) => (
+                <li key={skill}>{skill}</li>
+              ))}
+            </ul>
+          )}
+          {project.summary && <p className="summary">{project.summary}</p>}
+          {project.links && project.links.length > 0 && (
+            <ul className="project-links">
+              {project.links.map((link) => (
+                <li key={link.label}>
+                  <a href={link.href}>
+                    {link.label} <span aria-hidden="true">↗</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          )}
+        </header>
+
         {project.placeholder && (
           <p className="draft-note">
             <strong>Placeholder.</strong> This case study is not written yet. What follows is an outline.
