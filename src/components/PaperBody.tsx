@@ -1,6 +1,6 @@
-import Image from "next/image";
 import type { Block } from "@/lib/types";
 import { diagrams, type DiagramName } from "./diagrams";
+import { Lightbox } from "./Lightbox";
 import { RichText } from "./RichText";
 
 export function PaperBody({ blocks }: { blocks: Block[] }) {
@@ -46,7 +46,9 @@ export function PaperBody({ blocks }: { blocks: Block[] }) {
           case "figure":
             return (
               <figure key={i} className={block.height > block.width && !block.full ? "tall" : undefined}>
-                <Image src={block.src} alt={block.alt} width={block.width} height={block.height} sizes="(max-width: 920px) 100vw, 880px" />
+                <Lightbox src={block.src} alt={block.alt} width={block.width} height={block.height}>
+                  <RichText text={block.caption} />
+                </Lightbox>
                 <figcaption>
                   <RichText text={block.caption} />
                 </figcaption>
