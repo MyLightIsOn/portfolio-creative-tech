@@ -12,6 +12,9 @@ const AXIS = 24;
 const BUILD_MS = 2600;
 const DROP_MS = 240;
 const DROP_PX = 56;
+/** A block lands in the accent colour, then cools to ink in this many steps. */
+const FADE_MS = 700;
+const FADE_STEPS = 8;
 /** Past 2x the extra pixels cost more to fill than they show. */
 const MAX_DPR = 2;
 const number = new Intl.NumberFormat("en-US");
@@ -67,17 +70,19 @@ export function SkylineCanvas({ data, highlight }: Props) {
 
   /**
    * Adds the blocks that have started to the canvas and returns how many commits they stand for.
-   * With `moving`, only columns with a block still to land are cleared and drawn again.
+   * With `moving`, only columns with a block still falling or fading are cleared and drawn again.
    */
   const columns = useCallback((ctx: CanvasRenderingContext2D, elapsed: number, moving: boolean) => {
     const v = view.current;
     const { cols, pitch, cell, unit, totals, heights, offsets, shares } = v.grid!;
     const base = v.height - AXIS;
     const share = v.highlight ? shares[v.highlight] : null;
-    // One path a colour: three fills a frame however many blocks there are.
+    // One path a colour or fade step, so the number of fills does not grow with the number of blocks.
     const ink = new Path2D();
     const dim = new Path2D();
     const hot = new Path2D();
+    // Accent laid over landed blocks, strongest first.
+    const warm = Array.from({ length: FADE_STEPS }, () => new Path2D());
     let count = 0;
     for (let c = 0; c < cols; c++) {
       const height = heights[c];
@@ -90,12 +95,20 @@ export function SkylineCanvas({ data, highlight }: Props) {
       let landed = 1;
       let r = 0;
       for (; r < height; r++) {
-        const t = Math.min(1, (elapsed - v.delays[first + r]) / DROP_MS);
-        if (t < 1) landed = 0;
+        const age = elapsed - v.delays[first + r];
+        const t = Math.min(1, age / DROP_MS);
+        const cooled = Math.max(0, (age - DROP_MS) / FADE_MS);
+        if (cooled < 1) landed = 0;
         if (t <= 0) break;
         const fall = (1 - t) ** 3 * DROP_PX;
         const lit = share ? r < mine : c === v.hover || (c === cols - 1 && r === height - 1 && v.blink);
-        (lit ? hot : share ? dim : ink).rect(x, Math.round(base - (r + 1) * pitch - fall), cell, cell);
+        const y = Math.round(base - (r + 1) * pitch - fall);
+        if (lit || t < 1) {
+          hot.rect(x, y, cell, cell);
+          continue;
+        }
+        (share ? dim : ink).rect(x, y, cell, cell);
+        if (cooled < 1) warm[Math.floor(cooled * FADE_STEPS)].rect(x, y, cell, cell);
       }
       if (!v.landed[c]) count += Math.round((totals[c] * r) / height);
       v.landed[c] = landed;
@@ -107,6 +120,11 @@ export function SkylineCanvas({ data, highlight }: Props) {
     ctx.globalAlpha = 1;
     ctx.fillStyle = v.colors.accent;
     ctx.fill(hot);
+    warm.forEach((path, step) => {
+      ctx.globalAlpha = 1 - (step + 0.5) / FADE_STEPS;
+      ctx.fill(path);
+    });
+    ctx.globalAlpha = 1;
     return count;
   }, []);
 
@@ -172,7 +190,7 @@ export function SkylineCanvas({ data, highlight }: Props) {
       const now = performance.now();
       const v = view.current;
       if (!v.grid || v.built) return;
-      if (now - v.started > BUILD_MS + DROP_MS) {
+      if (now - v.started > BUILD_MS + DROP_MS + FADE_MS) {
         v.built = true;
         draw(now);
         return;
