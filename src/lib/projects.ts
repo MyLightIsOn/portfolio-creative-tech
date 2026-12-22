@@ -32,7 +32,10 @@ export const projects: Project[] = [
     blurb: "A canvas for building multi-agent AI workflows, running them on real models, and comparing speed, cost and output side by side.",
     summary:
       "An open-source visual editor for building, running and evaluating multi-agent AI workflows. I built it to test models and prompts for an AI tool at work without sending every experiment through code review, and used it to report speed, cost and output quality to the people deciding whether the tool was worth building.",
-    links: [{ label: "Code on GitHub", href: "https://github.com/MyLightIsOn/agent-workflow-sandbox" }],
+    links: [
+      { label: "Try Inference Lab", href: "https://agent-workflow-sandbox.vercel.app/" },
+      { label: "Code on GitHub", href: "https://github.com/MyLightIsOn/agent-workflow-sandbox" },
+    ],
   },
   {
     id: "jewelry-app",
