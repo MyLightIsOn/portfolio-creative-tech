@@ -179,13 +179,23 @@ button {
   border-left: var(--rule) solid var(--ink);
 }
 
-.site-top nav a {
+.site-top nav :is(a, button) {
   display: block;
   padding: 19px clamp(12px, 1.6vw, 24px);
   white-space: nowrap;
 }
 
-.site-top nav a:hover,
+/* Buttons do not pick these up from the nav around them. */
+.site-top nav button {
+  width: 100%;
+  height: 100%;
+  text-align: left;
+  text-transform: inherit;
+  letter-spacing: inherit;
+  cursor: pointer;
+}
+
+.site-top nav :is(a, button):hover,
 .site-name:hover {
   background: var(--ink);
   color: var(--paper);
@@ -602,13 +612,20 @@ button {
   gap: 6px 24px;
 }
 
-.links a {
+.links button {
+  padding: 0;
+  text-transform: inherit;
+  letter-spacing: inherit;
+  cursor: pointer;
+}
+
+.links :is(a, button) {
   text-decoration: underline;
   text-decoration-thickness: 2px;
   text-underline-offset: 4px;
 }
 
-.links a:hover {
+.links :is(a, button):hover {
   background: var(--ink);
   color: var(--paper);
 }
@@ -628,24 +645,68 @@ button {
   padding-bottom: clamp(16px, 2.4vw, 36px);
 }
 
-.email-panel {
+/* ---------- Email modal ---------- */
+
+html:has(.email-modal[open]) {
+  overflow: hidden;
+}
+
+.email-modal {
+  width: min(420px, 100% - 32px);
+  margin: auto;
+  padding: 0;
+  background: var(--paper);
+  color: var(--ink);
+  border: var(--rule) solid var(--ink);
+}
+
+.email-modal::backdrop {
+  background: rgb(0 0 0 / 0.6);
+}
+
+.email-bar {
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: clamp(24px, 3vw, 40px);
-  min-height: 34vh;
-  padding: clamp(28px, 4vw, 64px) var(--pad) clamp(36px, 5vw, 80px);
+  justify-content: space-between;
+  align-items: stretch;
   border-bottom: var(--rule) solid var(--ink);
 }
 
+.email-bar h2 {
+  padding: 14px 20px;
+  font: 500 12px/1.4 var(--mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.email-bar button {
+  min-width: 48px;
+  border-left: var(--rule) solid var(--ink);
+  cursor: pointer;
+}
+
+.email-bar button:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.email-body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+  padding: 24px 20px 28px;
+}
+
 .address {
-  font-size: clamp(30px, 6.6vw, 124px);
-  line-height: 0.95;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  font-size: clamp(20px, 6.4vw, 28px);
+  line-height: 1;
   text-transform: none;
   text-decoration: underline;
   text-decoration-color: var(--accent);
-  text-decoration-thickness: 0.07em;
-  text-underline-offset: 0.12em;
+  text-decoration-thickness: 0.1em;
+  text-underline-offset: 0.14em;
 }
 
 .address:hover {
@@ -1169,7 +1230,7 @@ html:has(.lightbox[open]) {
     border-top: var(--rule) solid var(--ink);
   }
 
-  .site-top nav a {
+  .site-top nav :is(a, button) {
     padding: 16px var(--pad);
   }
 

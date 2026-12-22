@@ -3,11 +3,12 @@
 import Link from "next/link";
 import { useRef, useState } from "react";
 import { site } from "@/lib/site";
+import { EmailButton } from "./EmailButton";
 
 const nav = [{ label: "Work", href: "/#work" }, { label: "Writing", href: "/writing" }, ...site.links];
 
 /** The grid of cells across the top of every page. On a phone the nav folds away behind a menu button. */
-export function SiteHeader({ current }: { current?: "Work" | "Writing" | "Email" }) {
+export function SiteHeader({ current }: { current?: "Work" | "Writing" }) {
   const [open, setOpen] = useState(false);
   const button = useRef<HTMLButtonElement>(null);
   const close = () => setOpen(false);
@@ -51,6 +52,9 @@ export function SiteHeader({ current }: { current?: "Work" | "Writing" | "Email"
               </li>
             );
           })}
+          <li>
+            <EmailButton />
+          </li>
         </ul>
       </nav>
     </header>
