@@ -1201,6 +1201,15 @@ html:has(.lightbox[open]) {
     grid-template-columns: minmax(0, 1fr) auto;
   }
 
+  /* "Contributions" and the Rebuild button have to share the row. */
+  .skyline-head .count {
+    font-size: clamp(15px, 5.1vw, 20px);
+  }
+
+  .skyline-head > * {
+    padding-inline: 12px;
+  }
+
   .skyline-head .readout {
     grid-row: 2;
     grid-column: 1 / -1;

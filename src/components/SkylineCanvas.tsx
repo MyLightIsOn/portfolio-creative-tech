@@ -19,30 +19,42 @@ const FADE_STEPS = 8;
 const MAX_DPR = 2;
 const number = new Intl.NumberFormat("en-US");
 
-type Grid = { group: number; cols: number; pitch: number; cell: number; rows: number; unit: number; totals: number[]; heights: number[]; offsets: number[] };
+type Grid = { group: number; cols: number; column: number; per: number; pitch: number; cell: number; totals: number[]; heights: number[]; offsets: number[] };
 
-/** Fits the weeks to the width: narrow screens put two or more weeks in one column. */
+/**
+ * Fits the weeks to the width. Wide screens draw one block a contribution, in columns several
+ * blocks across. Phones have no room for that, so there a column is a single stack of scaled blocks.
+ */
 function layout(data: Skyline, width: number, height: number): Grid {
-  const minPitch = width < 640 ? 6 : 9;
-  const group = Math.max(1, Math.ceil(data.weeks.length / Math.floor(width / minPitch)));
+  const narrow = width < 640;
+  const group = Math.max(1, Math.ceil(data.weeks.length / Math.floor(width / (narrow ? 6 : 9))));
   const cols = Math.ceil(data.weeks.length / group);
-  const pitch = width / cols;
-  // Whole pixels, and never wide enough to touch the next column, so one column can be redrawn alone.
-  const cell = pitch >= 8 ? Math.ceil(pitch - 2) : Math.max(1, Math.floor(pitch - 1));
-  const rows = Math.max(4, Math.floor((height - AXIS) / pitch));
-  const bucket = (weeks: number[]) => Array.from({ length: cols }, (_, c) => weeks.slice(c * group, (c + 1) * group).reduce((sum, n) => sum + n, 0));
-  const totals = bucket(data.weeks);
-  const unit = Math.max(1, ...totals) / rows;
-  const heights = totals.map((n) => blocks(n, unit));
+  const column = width / cols;
+  const totals = Array.from({ length: cols }, (_, c) => data.weeks.slice(c * group, (c + 1) * group).reduce((sum, n) => sum + n, 0));
+  const busiest = Math.max(1, ...totals);
+  let per = 1;
+  let pitch = column;
+  let cell: number;
+  let heights: number[];
+  if (narrow) {
+    // Whole pixels, and never wide enough to touch the next column, so one column can be redrawn alone.
+    cell = column >= 8 ? Math.ceil(column - 2) : Math.max(1, Math.floor(column - 1));
+    const unit = busiest / Math.max(4, Math.floor((height - AXIS) / column));
+    // Any week with contributions gets at least one block.
+    heights = totals.map((n) => (n > 0 ? Math.max(1, Math.round(n / unit)) : 0));
+  } else {
+    // The biggest block that still lets the busiest week fit, with two pixels between weeks.
+    const inner = Math.max(1, Math.floor(column) - 2);
+    pitch = Math.max(1, Math.min(inner, 12));
+    while (pitch > 1 && Math.ceil(busiest / Math.floor(inner / pitch)) * pitch > height - AXIS) pitch--;
+    per = Math.max(1, Math.floor(inner / pitch));
+    cell = Math.max(1, pitch - 1);
+    heights = totals;
+  }
   // Where each column's blocks begin in one flat list of every block.
   const offsets = [0];
-  for (const height of heights) offsets.push(offsets[offsets.length - 1] + height);
-  return { group, cols, pitch, cell, rows, unit, totals, heights, offsets };
-}
-
-/** Any week with contributions gets at least one block. */
-function blocks(count: number, unit: number) {
-  return count > 0 ? Math.max(1, Math.round(count / unit)) : 0;
+  for (const blocks of heights) offsets.push(offsets[offsets.length - 1] + blocks);
+  return { group, cols, column, per, pitch, cell, totals, heights, offsets };
 }
 
 type Props = { data: Skyline };
@@ -73,7 +85,7 @@ export function SkylineCanvas({ data }: Props) {
    */
   const columns = useCallback((ctx: CanvasRenderingContext2D, elapsed: number, moving: boolean) => {
     const v = view.current;
-    const { cols, pitch, cell, totals, heights, offsets } = v.grid!;
+    const { cols, column, per, pitch, cell, totals, heights, offsets } = v.grid!;
     const base = v.height - AXIS;
     // One path a colour or fade step, so the number of fills does not grow with the number of blocks.
     const ink = new Path2D();
@@ -85,20 +97,22 @@ export function SkylineCanvas({ data }: Props) {
       const height = heights[c];
       const first = offsets[c];
       if (v.landed[c]) count += totals[c];
-      if (height === 0 || elapsed < v.delays[first] || (moving && v.landed[c])) continue;
-      const x = Math.round(c * pitch);
-      if (moving) ctx.clearRect(x, 0, cell, base);
+      if (height === 0 || (moving && v.landed[c])) continue;
+      const left = Math.round(c * column);
+      if (moving) ctx.clearRect(left, 0, (per - 1) * pitch + cell, base);
       let landed = 1;
-      let r = 0;
-      for (; r < height; r++) {
+      let started = 0;
+      for (let r = 0; r < height; r++) {
         const age = elapsed - v.delays[first + r];
         const t = Math.min(1, age / DROP_MS);
         const cooled = Math.max(0, (age - DROP_MS) / FADE_MS);
         if (cooled < 1) landed = 0;
-        if (t <= 0) break;
+        if (t <= 0) continue;
+        started++;
         const fall = (1 - t) ** 3 * DROP_PX;
         const lit = c === v.hover || (c === cols - 1 && r === height - 1 && v.blink);
-        const y = Math.round(base - (r + 1) * pitch - fall);
+        const x = left + (r % per) * pitch;
+        const y = Math.round(base - (Math.floor(r / per) + 1) * pitch - fall);
         if (lit || t < 1) {
           hot.rect(x, y, cell, cell);
           continue;
@@ -106,7 +120,7 @@ export function SkylineCanvas({ data }: Props) {
         ink.rect(x, y, cell, cell);
         if (cooled < 1) warm[Math.floor(cooled * FADE_STEPS)].rect(x, y, cell, cell);
       }
-      if (!v.landed[c]) count += Math.round((totals[c] * r) / height);
+      if (!v.landed[c]) count += Math.round((totals[c] * started) / height);
       v.landed[c] = landed;
     }
     ctx.fillStyle = v.colors.ink;
@@ -125,7 +139,7 @@ export function SkylineCanvas({ data }: Props) {
   const axis = useCallback(
     (ctx: CanvasRenderingContext2D) => {
       const v = view.current;
-      const { pitch, group } = v.grid!;
+      const { column, group } = v.grid!;
       const base = v.height - AXIS;
       ctx.fillStyle = v.colors.ink;
       ctx.fillRect(0, base, v.width, 2);
@@ -134,7 +148,7 @@ export function SkylineCanvas({ data }: Props) {
       const first = new Date(data.start * 1000);
       let edge = -Infinity;
       for (let date = new Date(Date.UTC(first.getUTCFullYear(), first.getUTCMonth() + 1, 1)); ; date = new Date(Date.UTC(date.getUTCFullYear(), date.getUTCMonth() + 1, 1))) {
-        const x = Math.round(((date.getTime() / 1000 - data.start) / (WEEK * group)) * pitch);
+        const x = Math.round(((date.getTime() / 1000 - data.start) / (WEEK * group)) * column);
         if (x > v.width - 44) break;
         if (date.getUTCMonth() % 3 !== 0 || x < edge + 64) continue;
         edge = x;
@@ -198,11 +212,19 @@ export function SkylineCanvas({ data }: Props) {
     if (readout.current) readout.current.textContent = lastContributionLabel(data.last, data.generatedAt, new Date()) ?? "Hover a column";
   }, [data]);
 
-  /** A new random moment for every block. Sorted within a column, so each one lands on the block below it. */
+  /**
+   * A new random moment for every block. A column is several thin stacks side by side; times are
+   * sorted within each stack, so blocks land on the one below without filling rows left to right.
+   */
   const shuffle = useCallback((grid: Grid) => {
     const v = view.current;
     v.delays = new Float32Array(grid.offsets[grid.cols]);
-    grid.heights.forEach((height, c) => v.delays.set(Float32Array.from({ length: height }, () => Math.random() * BUILD_MS).sort(), grid.offsets[c]));
+    grid.heights.forEach((height, c) => {
+      for (let stack = 0; stack < grid.per; stack++) {
+        const times = Float32Array.from({ length: Math.ceil((height - stack) / grid.per) }, () => Math.random() * BUILD_MS).sort();
+        times.forEach((time, row) => (v.delays[grid.offsets[c] + row * grid.per + stack] = time));
+      }
+    });
     v.landed = new Uint8Array(grid.cols);
   }, []);
 
@@ -294,7 +316,7 @@ export function SkylineCanvas({ data }: Props) {
         onPointerMove={(e) => {
           const v = view.current;
           if (!v.grid) return;
-          const col = Math.floor((e.clientX - e.currentTarget.getBoundingClientRect().left) / v.grid.pitch);
+          const col = Math.floor((e.clientX - e.currentTarget.getBoundingClientRect().left) / v.grid.column);
           hover(Math.max(0, Math.min(v.grid.cols - 1, col)));
         }}
         onPointerLeave={() => hover(-1)}
