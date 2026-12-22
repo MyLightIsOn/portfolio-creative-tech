@@ -31,8 +31,8 @@ export const ACTIVE: PaletteName = "signal";
 
 export const palette: Palette = palettes[ACTIVE];
 
-/** Dark mode: the same accent as the signal palette on a near-black page. */
-export const darkPalette: Palette = { paper: "#0c0c0c", ink: "#f1efe8", accent: "#ffd400", onAccent: "#0b0b0b", accentText: "#ffd400", muted: "#a3a199" };
+/** Dark mode: purple on a near-black page. accentOnInk is the deeper purple for marks on pale ink blocks. */
+export const darkPalette: Palette & { accentOnInk: string } = { paper: "#0c0c0c", ink: "#f1efe8", accent: "#bf80ff", onAccent: "#0b0b0b", accentText: "#bf80ff", muted: "#a3a199", accentOnInk: "#7b2fd0" };
 
 /** A palette as CSS declarations. */
 function declarations(p: Palette, accentOnInk: string): string {
@@ -41,8 +41,8 @@ function declarations(p: Palette, accentOnInk: string): string {
 
 /**
  * Both themes as CSS custom properties on <html>. --accent-on-ink is for accent marks on ink blocks,
- * which turn pale in the dark theme and so need the light theme's darkened accent.
+ * which turn pale in the dark theme and so need a darkened accent there.
  */
-export function themeCss(light: Palette, dark: Palette): string {
-  return `:root{color-scheme:light;${declarations(light, light.accent)}}:root[data-theme="dark"]{color-scheme:dark;${declarations(dark, light.accentText)}}`;
+export function themeCss(light: Palette, dark: Palette & { accentOnInk: string }): string {
+  return `:root{color-scheme:light;${declarations(light, light.accent)}}:root[data-theme="dark"]{color-scheme:dark;${declarations(dark, dark.accentOnInk)}}`;
 }

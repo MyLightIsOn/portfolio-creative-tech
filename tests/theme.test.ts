@@ -41,8 +41,8 @@ describe("themeCss", () => {
     const [light, dark] = themeCss(palette, darkPalette).split(':root[data-theme="dark"]');
     expect(light).toContain(`--paper:${palette.paper}`);
     expect(dark).toContain(`--paper:${darkPalette.paper}`);
-    // On ink, which is pale in the dark theme, the accent has to be the darkened one.
+    // On ink, which is pale in the dark theme, the accent has to be a darkened one.
     expect(light).toContain(`--accent-on-ink:${palette.accent}`);
-    expect(dark).toContain(`--accent-on-ink:${palette.accentText}`);
+    expect(dark).toContain(`--accent-on-ink:${darkPalette.accentOnInk}`);
   });
 });
