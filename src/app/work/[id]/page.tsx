@@ -40,16 +40,13 @@ export default async function CaseStudy({ params }: Props) {
       <SiteHeader current={paper ? "Writing" : "Work"} />
 
       <header className="case-head">
-        <p className="crumbs">
-          <Link href={paper ? "/writing" : "/#work"}>
-            <span aria-hidden="true">←</span> {paper ? "All writing" : "All work"}
-          </Link>
+        <h1 className={project.title.length > 30 ? "long" : undefined}>{project.title}</h1>
+        <p className="case-meta">
           <span>
             {KIND[project.kind]} {String(position + 1).padStart(2, "0")}/{String(shelf.length).padStart(2, "0")}
           </span>
           {body && !project.placeholder && <span>{minutesToRead(body)} min read</span>}
         </p>
-        <h1 className={project.title.length > 30 ? "long" : undefined}>{project.title}</h1>
         <div className="case-intro">
           <div className="facts">
             <p className="disc">{project.discipline ?? "Research article"}</p>
