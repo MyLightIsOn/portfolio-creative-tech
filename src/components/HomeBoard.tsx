@@ -59,9 +59,6 @@ export function HomeBoard({ skyline }: { skyline: Skyline | null }) {
                   ))}
                 </ul>
               </div>
-              <span className="go" aria-hidden="true">
-                ↗
-              </span>
             </li>
           ))}
         </ol>

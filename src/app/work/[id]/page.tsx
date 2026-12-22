@@ -61,7 +61,7 @@ export default async function CaseStudy({ params }: Props) {
             <ul className="project-links">
               {project.links.map((link) => (
                 <li key={link.label}>
-                  <a href={link.href}>
+                  <a href={link.href} target="_blank" rel="noreferrer">
                     {link.label} <span aria-hidden="true">↗</span>
                   </a>
                 </li>
