@@ -8,12 +8,9 @@ export type Skyline = {
   start: number;
   weeks: number[];
   total: number;
-  /** The newest day with a contribution, and when the data was read. */
-  last: string;
-  generatedAt: string;
 };
 
-export function buildSkyline(days: ContributionDay[], generatedAt: string): Skyline | null {
+export function buildSkyline(days: ContributionDay[]): Skyline | null {
   const noon = (date: string) => Date.parse(`${date}T12:00:00Z`) / 1000;
   const active = days.filter((day) => day.count > 0);
   if (active.length === 0) return null;
@@ -22,5 +19,5 @@ export function buildSkyline(days: ContributionDay[], generatedAt: string): Skyl
   const at = (date: string) => Math.floor((noon(date) - start) / (7 * DAY));
   const weeks = new Array<number>(at(days[days.length - 1].date) + 1).fill(0);
   for (const day of active) weeks[at(day.date)] += day.count;
-  return { start, weeks, total: weeks.reduce((sum, n) => sum + n, 0), last: active[active.length - 1].date, generatedAt };
+  return { start, weeks, total: weeks.reduce((sum, n) => sum + n, 0) };
 }

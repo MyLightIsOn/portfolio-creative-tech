@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef } from "react";
-import { contributionCount, formatDay, lastContributionLabel } from "@/lib/format";
+import { contributionCount, formatDay } from "@/lib/format";
 import type { Skyline } from "@/lib/skyline";
 
 const WEEK = 7 * 86_400;
@@ -208,10 +208,6 @@ export function SkylineCanvas({ data }: Props) {
     [draw],
   );
 
-  const idle = useCallback(() => {
-    if (readout.current) readout.current.textContent = lastContributionLabel(data.last, data.generatedAt, new Date()) ?? "Hover a column";
-  }, [data]);
-
   /**
    * A new random moment for every block. A column is several thin stacks side by side; times are
    * sorted within each stack, so blocks land on the one below without filling rows left to right.
@@ -263,7 +259,6 @@ export function SkylineCanvas({ data }: Props) {
 
     readColors();
     resize();
-    idle();
     build();
 
     const sized = new ResizeObserver(resize);
@@ -287,14 +282,13 @@ export function SkylineCanvas({ data }: Props) {
       themed.disconnect();
       clearInterval(blink);
     };
-  }, [data, draw, build, idle, shuffle]);
+  }, [data, draw, build, shuffle]);
 
   const hover = (col: number) => {
     const v = view.current;
     if (!v.grid || col === v.hover) return;
     v.hover = col;
-    if (col < 0) idle();
-    else if (readout.current) readout.current.textContent = label(v.grid, col);
+    if (readout.current) readout.current.textContent = col < 0 ? "" : label(v.grid, col);
     draw(performance.now());
   };
 

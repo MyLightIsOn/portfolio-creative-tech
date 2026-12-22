@@ -10,8 +10,8 @@ export const revalidate = 3600;
 
 export default async function Home() {
   const loaded = await getContributions();
-  const data = loaded ?? (process.env.NODE_ENV === "development" ? sampleContributions() : null);
-  const skyline = data && buildSkyline(data.days, data.generatedAt);
+  const days = loaded ?? (process.env.NODE_ENV === "development" ? sampleContributions() : null);
+  const skyline = days && buildSkyline(days);
 
   return (
     <main className="home">

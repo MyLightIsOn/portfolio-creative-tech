@@ -324,7 +324,7 @@ button {
   white-space: nowrap;
 }
 
-.skyline-head .readout::before {
+.skyline-head .readout:not(:empty)::before {
   content: "";
   flex: none;
   width: 9px;
@@ -1273,12 +1273,22 @@ html:has(.lightbox[open]) {
     white-space: nowrap;
   }
 
+  /* Laid over the top of the chart while a column is touched, so nothing moves and no row sits empty. */
+  .skyline-head {
+    position: relative;
+  }
+
   .skyline-head .readout {
-    grid-row: 2;
-    grid-column: 1 / -1;
-    min-width: 0;
-    border-left: 0;
-    border-top: var(--rule) solid var(--ink);
+    position: absolute;
+    top: 100%;
+    right: 0;
+    padding-block: 8px;
+    background: var(--paper);
+    border-bottom: var(--rule) solid var(--ink);
+  }
+
+  .skyline-head .readout:empty {
+    display: none;
   }
 
   .skyline canvas {
