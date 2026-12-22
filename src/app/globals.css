@@ -1,6 +1,7 @@
 /*
- * Colours are not set here. The six palette values (--paper, --ink, --accent, --on-accent,
- * --accent-text, --muted) come from src/lib/palette.ts, and everything below is built from them.
+ * Colours are not set here. The palette values (--paper, --ink, --accent, --on-accent,
+ * --accent-text, --muted, --accent-on-ink) come from src/lib/palette.ts, one set for each theme,
+ * and everything below is built from them.
  */
 :root {
   --rule: 2px;
@@ -206,6 +207,25 @@ button {
   color: var(--on-accent);
 }
 
+/* The label names the theme the button switches to. */
+.theme-toggle .to-light,
+:root[data-theme="dark"] .theme-toggle .to-dark {
+  display: none;
+}
+
+:root[data-theme="dark"] .theme-toggle .to-light {
+  display: inline;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
 /* ---------- Home: hero ---------- */
 
 .shout {
@@ -392,7 +412,7 @@ button {
   flex: none;
   width: 0.5em;
   height: 0.5em;
-  background: var(--accent);
+  background: var(--accent-on-ink);
 }
 
 /* ---------- Bands: a ruled heading over a list ---------- */
@@ -593,7 +613,12 @@ button {
 }
 
 .papers li:is(:hover, :focus-within) .go {
-  color: var(--accent);
+  color: var(--accent-on-ink);
+}
+
+/* A focused row is an ink block, pale in the dark theme. */
+:root[data-theme="dark"] :is(.work > li, .papers li):has(a:focus-visible) {
+  outline-color: var(--accent-on-ink);
 }
 
 /* ---------- Footer ---------- */

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRef, useState } from "react";
 import { site } from "@/lib/site";
 import { EmailButton } from "./EmailButton";
+import { ThemeToggle } from "./ThemeToggle";
 
 const nav = [{ label: "Home", href: "/" }, ...site.links];
 
@@ -55,6 +56,9 @@ export function SiteHeader({ home = false }: { home?: boolean }) {
           })}
           <li>
             <EmailButton />
+          </li>
+          <li>
+            <ThemeToggle />
           </li>
         </ul>
       </nav>

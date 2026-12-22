@@ -263,12 +263,12 @@ export function SkylineCanvas({ data }: Props) {
 
     const sized = new ResizeObserver(resize);
     sized.observe(el);
-    // The palette is a set of custom properties on <html>; redraw when they change.
+    // The palette is a set of custom properties on <html>; redraw when the theme changes.
     const themed = new MutationObserver(() => {
       readColors();
       draw(performance.now());
     });
-    themed.observe(document.documentElement, { attributes: true, attributeFilter: ["style"] });
+    themed.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
     // The newest block blinks once the skyline is standing.
     const blink = setInterval(() => {
       if (!v.built || document.hidden || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;

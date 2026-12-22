@@ -1,8 +1,9 @@
 import { Analytics } from "@vercel/analytics/next";
 import type { Metadata } from "next";
 import { Archivo, Geist_Mono } from "next/font/google";
-import { palette, paletteVars } from "@/lib/palette";
+import { darkPalette, palette, themeCss } from "@/lib/palette";
 import { openGraph, site } from "@/lib/site";
+import { themeScript } from "@/lib/theme";
 import "./globals.css";
 import "./diagrams.css";
 
@@ -20,7 +21,12 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${sans.variable} ${mono.variable}`} style={paletteVars(palette) as React.CSSProperties}>
+    // The script sets data-theme before React loads, which hydration has to be told to expect.
+    <html lang="en" className={`${sans.variable} ${mono.variable}`} suppressHydrationWarning>
+      <head>
+        <style dangerouslySetInnerHTML={{ __html: themeCss(palette, darkPalette) }} />
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
       <body>
         {children}
         <Analytics />
