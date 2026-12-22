@@ -3,10 +3,9 @@ import { darkPalette, palette, themeCss } from "../src/lib/palette";
 import { themeScript } from "../src/lib/theme";
 
 /** Runs the script that goes in <head> against a stand-in browser and returns the theme it set. */
-function run(stored: string | null | Error, systemDark: boolean) {
+function run(stored: string | null | Error) {
   const dataset: { theme?: string } = {};
   vi.stubGlobal("document", { documentElement: { dataset } });
-  vi.stubGlobal("matchMedia", () => ({ matches: systemDark }));
   vi.stubGlobal("localStorage", {
     getItem: () => {
       if (stored instanceof Error) throw stored;
@@ -20,19 +19,18 @@ function run(stored: string | null | Error, systemDark: boolean) {
 afterEach(() => vi.unstubAllGlobals());
 
 describe("themeScript", () => {
-  it("follows the system until a theme has been picked", () => {
-    expect(run(null, true)).toBe("dark");
-    expect(run(null, false)).toBe("light");
+  it("is dark until a theme has been picked", () => {
+    expect(run(null)).toBe("dark");
   });
 
-  it("lets the picked theme win over the system", () => {
-    expect(run("light", true)).toBe("light");
-    expect(run("dark", false)).toBe("dark");
+  it("keeps the picked theme", () => {
+    expect(run("light")).toBe("light");
+    expect(run("dark")).toBe("dark");
   });
 
-  it("follows the system when storage is blocked or holds something else", () => {
-    expect(run(new Error("blocked"), true)).toBe("dark");
-    expect(run("purple", false)).toBe("light");
+  it("is dark when storage is blocked or holds something else", () => {
+    expect(run(new Error("blocked"))).toBe("dark");
+    expect(run("purple")).toBe("dark");
   });
 });
 

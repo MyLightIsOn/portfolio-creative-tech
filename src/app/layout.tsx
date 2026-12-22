@@ -21,8 +21,8 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    // The script sets data-theme before React loads, which hydration has to be told to expect.
-    <html lang="en" className={`${sans.variable} ${mono.variable}`} suppressHydrationWarning>
+    // Dark unless the script finds that light was picked, which hydration has to be told to expect.
+    <html lang="en" className={`${sans.variable} ${mono.variable}`} data-theme="dark" suppressHydrationWarning>
       <head>
         <style dangerouslySetInnerHTML={{ __html: themeCss(palette, darkPalette) }} />
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
