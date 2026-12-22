@@ -302,11 +302,11 @@ export function SkylineCanvas({ data }: Props) {
     <div className="skyline">
       <div className="skyline-head">
         <p className="count">
-          <span ref={counter}>{data.total.toLocaleString("en-US")}</span> contributions
+          <span ref={counter}>{data.total.toLocaleString("en-US")}</span> contributions <small>in the last year</small>
         </p>
         <p className="readout" ref={readout} aria-hidden="true" />
         <button type="button" className="rebuild" onClick={build}>
-          Rebuild <span aria-hidden="true">↻</span>
+          <span className="word">Rebuild</span> <span aria-hidden="true">↻</span>
         </button>
       </div>
       <canvas

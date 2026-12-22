@@ -81,6 +81,7 @@ button {
 .site-top nav,
 .site-role,
 .skyline-head :is(.readout, .rebuild),
+.skyline-head .count small,
 .band-head :is(p, span),
 .work .num,
 .disc,
@@ -289,6 +290,18 @@ button {
   font-size: 26px;
   line-height: 1;
   white-space: nowrap;
+}
+
+/* Drops to its own line where the row has no room for it. */
+.skyline-head .count {
+  flex-wrap: wrap;
+  align-content: center;
+  row-gap: 4px;
+}
+
+.skyline-head .count small {
+  margin-left: 0.3em;
+  color: var(--muted);
 }
 
 .skyline-head .count span {
@@ -1208,6 +1221,22 @@ html:has(.lightbox[open]) {
 
   .skyline-head > * {
     padding-inline: 12px;
+  }
+
+  /* Just the arrow on a phone. The word stays for screen readers. */
+  .skyline-head .rebuild {
+    justify-content: center;
+    min-width: 48px;
+    font-size: 20px;
+  }
+
+  .skyline-head .rebuild .word {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
   }
 
   .skyline-head .readout {
