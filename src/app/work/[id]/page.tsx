@@ -81,7 +81,7 @@ export default async function CaseStudy({ params }: Props) {
       {next && next !== project && (
         <Link href={`/work/${next.id}`} className="next">
           <span className="next-label">Next {KIND[next.kind].toLowerCase()}</span>
-          <span className={`next-title${next.title.length > 30 ? " long" : ""}`}>{next.title}</span>
+          <span className="next-title">{next.title}</span>
           {next.discipline && <span className="next-disc">{next.discipline}</span>}
           <span className="next-arrow" aria-hidden="true">
             →
