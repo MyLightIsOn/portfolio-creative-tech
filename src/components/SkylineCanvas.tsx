@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef } from "react";
 import { contributionCount, formatDay } from "@/lib/format";
 import { HUES } from "@/lib/palette";
 import type { Skyline } from "@/lib/skyline";
+import { REBUILD } from "./BuildIt";
 
 const WEEK = 7 * 86_400;
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
@@ -319,7 +320,14 @@ export function SkylineCanvas({ data }: Props) {
           <span ref={counter}>{data.total.toLocaleString("en-US")}</span> contributions <small>in the last year</small>
         </p>
         <p className="readout" ref={readout} aria-hidden="true" />
-        <button type="button" className="rebuild" onClick={build}>
+        <button
+          type="button"
+          className="rebuild"
+          onClick={() => {
+            build();
+            window.dispatchEvent(new Event(REBUILD));
+          }}
+        >
           <span className="word">Rebuild</span> <span aria-hidden="true">↻</span>
         </button>
       </div>

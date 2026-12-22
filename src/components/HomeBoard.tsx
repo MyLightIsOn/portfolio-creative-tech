@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { projects } from "@/lib/projects";
 import type { Skyline } from "@/lib/skyline";
+import { BuildIt } from "./BuildIt";
+import { DesignIt } from "./DesignIt";
 import { SkylineCanvas } from "./SkylineCanvas";
 
 /** What the four projects show between them, each in its project's colour. */
@@ -13,11 +15,13 @@ export function HomeBoard({ skyline }: { skyline: Skyline | null }) {
       <section className="hero">
         <h1 className="shout">
           <span className="line">
-            <span>I design it.</span>
+            <span>
+              I <DesignIt>design</DesignIt> it.
+            </span>
           </span>
           <span className="line">
             <span>
-              Then I <em>build it.</em>
+              Then I <BuildIt>build it.</BuildIt>
             </span>
           </span>
         </h1>
