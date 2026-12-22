@@ -4,7 +4,6 @@ import { body as axisBody } from "./axis-a11y";
 import { body as loopBody } from "./human-in-the-loop";
 import { body as inferenceBody } from "./inference-lab";
 import { body as jewelryBody } from "./jewelry-app";
-import { body as kontextureBody } from "./kontexture-ui";
 import { body as trustBody } from "./trust-as-resource";
 import { body as ttBody } from "./tt-auditor";
 
@@ -13,7 +12,6 @@ export const bodies: Record<string, Block[]> = {
   "axis-a11y": axisBody,
   "inference-lab": inferenceBody,
   "jewelry-app": jewelryBody,
-  "kontexture-ui": kontextureBody,
   "trust-as-resource": trustBody,
   "tt-auditor": ttBody,
   "accessible-design-systems": designSystemsBody,

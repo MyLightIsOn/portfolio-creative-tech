@@ -72,10 +72,10 @@ export default async function CaseStudy({ params }: Props) {
 
         {project.placeholder && (
           <p className="draft-note">
-            <strong>Placeholder.</strong> This case study is not written yet. What follows is an outline.
+            <strong>Placeholder.</strong> This case study is being written and will be up shortly.
           </p>
         )}
-        {body ? <PaperBody blocks={body} /> : <p className="draft-note">Case study coming soon.</p>}
+        {body && <PaperBody blocks={body} />}
       </article>
 
       {next && next !== project && (
