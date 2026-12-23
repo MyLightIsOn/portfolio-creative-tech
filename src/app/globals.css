@@ -303,6 +303,8 @@ button {
 /* Dropped in from above the finished block; the line's clipping hides it until it arrives. */
 .words {
   display: inline-block;
+  /* Lets the pointer through to the squares behind. */
+  pointer-events: none;
   animation: land 0.35s cubic-bezier(0.3, 1.4, 0.5, 1) calc(var(--start) + 2.2s) both;
 }
 
@@ -353,6 +355,41 @@ button {
 @keyframes cool {
   from {
     background: var(--tint);
+  }
+}
+
+/* Unseen squares over the finished block. They fade in around the pointer and out more slowly behind it. */
+.glow {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  display: grid;
+  grid-auto-rows: 1fr;
+  visibility: hidden;
+  animation: reveal 1ms calc(var(--start) + 2.2s) forwards;
+}
+
+.glow i {
+  background: var(--tint);
+  opacity: 0;
+  transition: opacity 0.9s ease-out;
+}
+
+.glow i[data-near] {
+  opacity: 0.3;
+  transition-duration: 0.12s;
+}
+
+@media (hover: hover) {
+  .glow i:hover {
+    opacity: 1;
+    transition-duration: 0.12s;
+  }
+}
+
+@keyframes reveal {
+  to {
+    visibility: visible;
   }
 }
 
@@ -1556,6 +1593,15 @@ html:has(.lightbox[open]) {
 
   .blocks {
     display: none;
+  }
+
+  .glow {
+    visibility: visible;
+    animation: none;
+  }
+
+  .glow i {
+    transition: none;
   }
 
   .next-arrow,

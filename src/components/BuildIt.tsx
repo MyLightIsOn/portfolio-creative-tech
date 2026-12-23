@@ -20,6 +20,16 @@ const blocks = Array.from({ length: COLS * ROWS }, (_, i) => ({
   delay: Math.round((ROWS - 1 - Math.floor(i / COLS)) * ROW_MS + noise(i + 500) * JITTER_MS),
 }));
 
+/** Marks the squares touching the one under the pointer, or none, so they can light faintly. */
+function lightAround(grid: HTMLElement, square?: EventTarget) {
+  const at = square ? Array.prototype.indexOf.call(grid.children, square) : -1;
+  Array.from(grid.children, (child, i) => {
+    const across = Math.abs((i % COLS) - (at % COLS));
+    const down = Math.abs(Math.floor(i / COLS) - Math.floor(at / COLS));
+    child.toggleAttribute("data-near", at >= 0 && i !== at && across <= 1 && down <= 1);
+  });
+}
+
 /** How many times Rebuild has been pressed. Keying on it replays an animation. */
 export function useRebuilds() {
   const [builds, setBuilds] = useState(0);
@@ -33,7 +43,10 @@ export function useRebuilds() {
   return builds;
 }
 
-/** A block stacked from small squares, each falling in a theme colour and cooling to ink. Then the words drop onto it. */
+/**
+ * A block stacked from small squares, each falling in a theme colour and cooling to ink. Then the words drop onto it.
+ * Afterwards the square under the pointer shows its colour again, its neighbours faintly, and they fade as the pointer moves on.
+ */
 export function BuildIt({ children }: { children: string }) {
   const builds = useRebuilds();
 
@@ -44,6 +57,17 @@ export function BuildIt({ children }: { children: string }) {
       <span className="blocks" style={{ gridTemplateColumns: `repeat(${COLS}, 1fr)` }} aria-hidden="true">
         {blocks.map((block, i) => (
           <i key={i} style={{ "--tint": `var(--hue-${block.hue})`, "--delay": `${block.delay}ms` } as React.CSSProperties} />
+        ))}
+      </span>
+      <span
+        className="glow"
+        style={{ gridTemplateColumns: `repeat(${COLS}, 1fr)` }}
+        aria-hidden="true"
+        onPointerOver={(e) => e.pointerType === "mouse" && lightAround(e.currentTarget, e.target)}
+        onPointerLeave={(e) => lightAround(e.currentTarget)}
+      >
+        {blocks.map((block, i) => (
+          <i key={i} style={{ "--tint": `var(--hue-${block.hue})` } as React.CSSProperties} />
         ))}
       </span>
     </em>
