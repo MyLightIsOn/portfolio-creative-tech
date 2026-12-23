@@ -57,12 +57,15 @@ export const projects: Project[] = [
     title: "Kontexture UI",
     kind: "github",
     discipline: "Design systems engineering",
-    skills: ["Design systems"],
+    skills: ["Design tokens", "Web components", "Accessibility", "Figma"],
     repos: ["MyLightIsOn/kontexture-ui"],
-    blurb: "A design system, written up as a case study. The write-up is in progress.",
-    summary: "A design system case study. The write-up is in progress.",
-    links: [{ label: "Code on GitHub", href: "https://github.com/MyLightIsOn/kontexture-ui" }],
-    placeholder: true,
+    blurb: "A design system for React apps and browser extensions, built in the open. Tokens first, components next.",
+    summary:
+      "An open design system for web apps and browser extensions. So far: the decisions, the tokens in light and dark, the Figma variables and a public board. Components come next.",
+    links: [
+      { label: "Code on GitHub", href: "https://github.com/MyLightIsOn/kontexture-ui" },
+      { label: "Project board", href: "https://github.com/users/MyLightIsOn/projects/15" },
+    ],
   },
 ];
 
