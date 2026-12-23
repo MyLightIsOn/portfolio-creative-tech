@@ -292,6 +292,8 @@ button {
   /* Waits for the line to finish rising. A rebuild has nothing to wait for. */
   --start: 0.75s;
   color: var(--paper);
+  /* The pointer goes to the squares behind. Safari would otherwise give it to this box, in front of them. */
+  pointer-events: none;
   /* Once the last square has settled, one solid fill takes over from them, with no hairlines or ragged edges. */
   animation: solid 1ms calc(var(--start) + 2.2s) forwards;
 }
@@ -303,8 +305,6 @@ button {
 /* Dropped in from above the finished block; the line's clipping hides it until it arrives. */
 .words {
   display: inline-block;
-  /* Lets the pointer through to the squares behind. */
-  pointer-events: none;
   animation: land 0.35s cubic-bezier(0.3, 1.4, 0.5, 1) calc(var(--start) + 2.2s) both;
 }
 
@@ -370,6 +370,7 @@ button {
 }
 
 .glow i {
+  pointer-events: auto;
   background: var(--tint);
   opacity: 0;
   transition: opacity 0.9s ease-out;
