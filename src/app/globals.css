@@ -377,7 +377,7 @@ button {
 }
 
 .glow i[data-near] {
-  opacity: 0.3;
+  opacity: 0.6;
   transition-duration: 0.12s;
 }
 
