@@ -1,6 +1,6 @@
 export const site = {
   name: "Lawrence Moore",
-  role: "Creative Technologist & Design Engineer",
+  role: "Creative Technology & Design Engineering",
   description: "Design engineer. Product design, front-end engineering, accessibility and AI systems.",
   links: [
     { label: "Résumé", href: "/lawrence-moore-resume.pdf" },
