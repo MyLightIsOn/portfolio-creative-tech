@@ -552,7 +552,6 @@ button {
   height: clamp(190px, 36vh, 400px);
   margin: 28px var(--pad) 10px;
   font-family: var(--mono);
-  cursor: pointer;
   touch-action: pan-y;
 }
 
