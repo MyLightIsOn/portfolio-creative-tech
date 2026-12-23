@@ -405,21 +405,21 @@ button {
   --start: 0s;
 }
 
-/* The solid word left at the end. It also gives the box its width. The empty alt keeps it unread. */
+/* An unseen copy of the word that gives the box its width. The empty alt keeps it unread. */
 .draw::after {
   content: attr(data-word) / "";
-  animation: show 1ms calc(var(--start) + 1.8s) both;
+  visibility: hidden;
 }
 
-/* Faded out rather than removed once done, because it holds the word that gets read. */
+/* Takes the pointer only once the word is drawn and inked. */
 .draw svg {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   overflow: visible;
-  opacity: 0;
-  animation: show-until 1ms calc(var(--start) + 1.8s) both;
+  pointer-events: none;
+  animation: arm 1ms calc(var(--start) + 1.8s) forwards;
 }
 
 /* The fill is painted over the stroke, so only the outer half shows and no inner seams of the font do. */
@@ -429,6 +429,9 @@ button {
   stroke-width: 0.045em;
   stroke-dasharray: 4.5em;
   paint-order: stroke;
+  transition:
+    fill 0.2s,
+    stroke 0.2s;
   animation:
     trace 0.9s ease-in-out calc(var(--start) + var(--delay)) both,
     ink 0.4s linear calc(var(--start) + 1.4s) forwards;
@@ -451,15 +454,18 @@ button {
   }
 }
 
-@keyframes show {
-  from {
-    opacity: 0;
+/* A hovered letter goes back to its outline. !important is what beats the finished ink animation. */
+@media (hover: hover) {
+  .draw tspan:hover {
+    fill: var(--paper) !important;
+    stroke: var(--tint) !important;
+    stroke-dasharray: none;
   }
 }
 
-@keyframes show-until {
-  from {
-    opacity: 1;
+@keyframes arm {
+  to {
+    pointer-events: auto;
   }
 }
 
@@ -1581,10 +1587,19 @@ html:has(.lightbox[open]) {
   .shout em,
   .words,
   .blocks i,
-  .draw::after,
   .draw svg,
   .draw tspan {
     animation: none;
+  }
+
+  .draw svg {
+    pointer-events: auto;
+  }
+
+  .draw tspan {
+    fill: var(--ink);
+    stroke: transparent;
+    transition: none;
   }
 
   .shout em {
