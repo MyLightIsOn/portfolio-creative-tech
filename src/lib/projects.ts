@@ -59,7 +59,7 @@ export const projects: Project[] = [
     discipline: "Design systems engineering",
     skills: ["Design tokens", "Web components", "Accessibility", "Figma"],
     repos: ["MyLightIsOn/kontexture-ui"],
-    blurb: "A design system for React apps and browser extensions, built in the open. Tokens first, components next.",
+    blurb: "Building a design system for React apps and browser extensions from scratch as a refresher.",
     summary:
       "An open design system for web apps and browser extensions. So far: the decisions, the tokens in light and dark, a checked CSS build, the Figma variables and a public board. Components come next.",
     links: [
