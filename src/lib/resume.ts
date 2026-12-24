@@ -11,7 +11,8 @@ export type Job = {
   from: YearMonth;
   /** null while the job is still held. */
   to: YearMonth | null;
-  dates: string;
+  /** Where the bars stop, for a job whose end is only known to the year. Its dates then show years alone. */
+  drawnTo?: YearMonth;
   /** What the job was, in plain words. */
   role: string;
   /** The official title. */
@@ -22,6 +23,8 @@ export type Job = {
   lines: string[];
   /** Which of the three rows of names it sits on, on a wide screen. */
   row: 0 | 1 | 2;
+  /** The name ends where the job does, for jobs too near the right edge to start theirs there. */
+  end?: boolean;
 };
 
 export const LANES: { id: LaneId; name: string; hue: Hue }[] = [
@@ -37,7 +40,6 @@ export const JOBS: Job[] = [
     short: "Indiana AG",
     from: [2009, 1],
     to: [2011, 1],
-    dates: "2009 – 2011",
     role: "Graphic designer, starting to code",
     title: "Graphic Designer",
     employer: "Office of the Indiana Attorney General",
@@ -54,7 +56,7 @@ export const JOBS: Job[] = [
     short: "Galvin · Parse3 · Allegient",
     from: [2011, 1],
     to: [2014, 8],
-    dates: "2011 – 2014",
+    drawnTo: [2015, 2],
     role: "UI developer and engineer",
     title: "UI Developer; UI Engineer",
     employer: "Galvin Technologies, Parse3, freelance",
@@ -71,7 +73,6 @@ export const JOBS: Job[] = [
     short: "IUPUI",
     from: [2014, 8],
     to: [2016, 5],
-    dates: "2014 – 2016",
     role: "Teaching web design and development",
     title: "Graduate Teaching Assistant",
     employer: "IUPUI",
@@ -87,7 +88,6 @@ export const JOBS: Job[] = [
     short: "Proofpoint",
     from: [2015, 2],
     to: [2016, 7],
-    dates: "2015 – 2016",
     role: "Designer and front-end engineer",
     title: "Frontend Engineer",
     employer: "Proofpoint (joined as Emerging Threats)",
@@ -105,7 +105,6 @@ export const JOBS: Job[] = [
     short: "SparkMeter",
     from: [2016, 11],
     to: [2017, 11],
-    dates: "2016 – 2017",
     role: "Designer and front-end engineer",
     title: "Software Engineer (Frontend)",
     employer: "SparkMeter",
@@ -120,7 +119,6 @@ export const JOBS: Job[] = [
     short: "Medallia",
     from: [2018, 6],
     to: [2022, 6],
-    dates: "2018 – 2022",
     role: "Design engineer",
     title: "Design Engineer",
     employer: "Medallia",
@@ -138,7 +136,6 @@ export const JOBS: Job[] = [
     short: "Seismic",
     from: [2023, 1],
     to: [2024, 6],
-    dates: "2023 – 2024",
     role: "Product design and design engineer",
     title: "Senior Technical Program Manager",
     employer: "Seismic",
@@ -154,7 +151,6 @@ export const JOBS: Job[] = [
     short: "T-Mobile",
     from: [2024, 11],
     to: [2026, 4],
-    dates: "2024 – 2026",
     role: "Lead design engineer",
     title: "Senior Technical Product Manager",
     employer: "T-Mobile (contract)",
@@ -165,13 +161,13 @@ export const JOBS: Job[] = [
       "Led AI design workshops.",
     ],
     row: 0,
+    end: true,
   },
   {
     id: "pluralsight",
     short: "Pluralsight",
     from: [2026, 4],
     to: null,
-    dates: "2026 – now",
     role: "Design engineer building AI tools",
     title: "Senior Creative Technologist",
     employer: "Pluralsight",
@@ -182,7 +178,8 @@ export const JOBS: Job[] = [
       "Set technical direction for instructor-facing AI tools.",
       "Built AI tooling for the Pando design system."
     ],
-    row: 1,
+    row: 2,
+    end: true,
   },
 ];
 
@@ -216,12 +213,20 @@ export function at(date: YearMonth | null): number {
   );
 }
 
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+/** When a job was held, as written under its name and in its details. */
+export function period(job: Job): string {
+  const write = ([year, month]: YearMonth) => (job.drawnTo ? `${year}` : `${MONTHS[month - 1]} ${year}`);
+  return `${write(job.from)} – ${job.to ? write(job.to) : "now"}`;
+}
+
 /** The bars in one lane, oldest first. */
 export function segments(lane: LaneId) {
   return JOBS.flatMap((job) => {
     const work = job.lanes[lane];
     if (!work) return [];
     const left = at(work.from ?? job.from);
-    return [{ job, left, width: at(job.to) - left, side: work.side ?? false }];
+    return [{ job, left, width: at(job.drawnTo ?? job.to) - left, side: work.side ?? false }];
   });
 }

@@ -2,13 +2,13 @@
 
 import { type CSSProperties, useState } from "react";
 import { flushSync } from "react-dom";
-import { at, type Job, JOBS, LANES, segments, YEARS } from "@/lib/resume";
+import { at, type Job, JOBS, LANES, period, segments, YEARS } from "@/lib/resume";
 
 /** Custom properties for the stylesheet, which lays the chart out across or up the page. */
 const vars = (values: Record<string, string | number>) => values as CSSProperties;
 
 /** The job's start and length along the timeline. */
-const span = (job: Job) => ({ "--from": `${at(job.from)}%`, "--size": `${at(job.to) - at(job.from)}%` });
+const span = (job: Job) => ({ "--from": `${at(job.from)}%`, "--size": `${at(job.drawnTo ?? job.to) - at(job.from)}%` });
 
 const marks = Array.from({ length: (YEARS.to - YEARS.from) / 3 }, (_, i) => YEARS.from + i * 3);
 
@@ -53,13 +53,14 @@ export function ResumeTimeline() {
             <button
               key={job.id}
               type="button"
-              className={job.to ? "r-name" : "r-name end"}
+              className={job.end ? "r-name end" : "r-name"}
               data-job={job.id}
               style={vars({ ...span(job), "--row": job.row, "--mid": `${(at(job.from) + at(job.to)) / 2}%` })}
               onClick={() => pick(job.id)}
               aria-pressed={job.id === picked}
             >
               {job.short}
+              <span className="r-when">{period(job)}</span>
             </button>
           ))}
           {marks.map((year) => (
@@ -77,7 +78,7 @@ export function ResumeTimeline() {
         {JOBS.map((job) => (
           <article key={job.id} id={`job-${job.id}`} className="r-job" hidden={job.id !== picked}>
             <div>
-              <p className="label">{job.dates}</p>
+              <p className="label">{period(job)}</p>
               <h2>{job.role}</h2>
               <p className="r-title">
                 Official title: {job.title}, {job.employer}

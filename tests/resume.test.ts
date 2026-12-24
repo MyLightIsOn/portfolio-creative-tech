@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { at, EDUCATION, JOBS, LANES, segments } from "../src/lib/resume";
+import { at, EDUCATION, JOBS, LANES, period, segments } from "../src/lib/resume";
 
 const job = (id: string) => JOBS.find((j) => j.id === id)!;
 const lanesOf = (id: string) => Object.keys(job(id).lanes).sort();
@@ -33,6 +33,17 @@ describe("the résumé timeline", () => {
   it.each(LANES)("never overlaps within the $name lane", ({ id }) => {
     const found = segments(id);
     found.slice(1).forEach((s, i) => expect(s.left).toBeGreaterThanOrEqual(found[i].left + found[i].width - 1e-9));
+  });
+
+  it("gives dates to the month, as the bars are drawn", () => {
+    expect(period(job("t-mobile"))).toBe("Nov 2024 – Apr 2026");
+    expect(period(job("pluralsight"))).toBe("Apr 2026 – now");
+  });
+
+  it("gives only years where the months are not known, and draws no gap after them", () => {
+    expect(period(job("galvin"))).toBe("2011 – 2014");
+    const galvin = segments("design").find((s) => s.job.id === "galvin")!;
+    expect(galvin.left + galvin.width).toBeCloseTo(at(job("proofpoint").from));
   });
 
   it("keeps private details out", () => {

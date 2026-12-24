@@ -33,7 +33,7 @@
 
 .r-plot {
   position: relative;
-  height: 336px;
+  height: 388px;
 }
 
 /* Bars stop 4px short, so one job stays apart from the next. */
@@ -70,19 +70,21 @@
 
 .r-name {
   position: absolute;
-  top: calc(232px + var(--row) * 24px);
+  top: calc(232px + var(--row) * 40px);
   left: var(--from);
   padding: 0 6px;
   border-left: var(--rule) solid var(--ink);
+  text-align: left;
   white-space: nowrap;
 }
 
-/* The job still held ends at the edge of the chart, so its name does too. */
+/* Near the right edge, a name ends where its job does. */
 .r-name.end {
   left: auto;
-  right: 0;
+  right: calc(100% - var(--from) - var(--size));
   border-left: 0;
   border-right: var(--rule) solid var(--ink);
+  text-align: right;
 }
 
 /* The page's own rules for buttons do not pick these up. */
@@ -92,6 +94,12 @@ button.r-name {
   text-transform: uppercase;
 }
 
+.r-when {
+  display: block;
+  font-size: 10px;
+  letter-spacing: 0;
+}
+
 .r-name[aria-pressed="true"] {
   background: var(--ink);
   color: var(--paper);
@@ -99,7 +107,7 @@ button.r-name {
 
 .r-year {
   position: absolute;
-  top: 312px;
+  top: 364px;
   left: var(--from);
   color: var(--muted);
 }
@@ -215,11 +223,11 @@ button.r-name {
 
   /* These two ran side by side, so their names are pushed apart. */
   .r-name[data-job="iupui"] {
-    margin-bottom: -5px;
+    margin-bottom: -10px;
   }
 
   .r-name[data-job="proofpoint"] {
-    margin-bottom: 5px;
+    margin-bottom: 10px;
   }
 
   .r-year {
