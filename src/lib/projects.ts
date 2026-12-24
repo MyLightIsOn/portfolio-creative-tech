@@ -61,7 +61,7 @@ export const projects: Project[] = [
     repos: ["MyLightIsOn/kontexture-ui"],
     blurb: "A design system for React apps and browser extensions, built in the open. Tokens first, components next.",
     summary:
-      "An open design system for web apps and browser extensions. So far: the decisions, the tokens in light and dark, the Figma variables and a public board. Components come next.",
+      "An open design system for web apps and browser extensions. So far: the decisions, the tokens in light and dark, a checked CSS build, the Figma variables and a public board. Components come next.",
     links: [
       { label: "Code on GitHub", href: "https://github.com/MyLightIsOn/kontexture-ui" },
       { label: "Project board", href: "https://github.com/users/MyLightIsOn/projects/15" },
