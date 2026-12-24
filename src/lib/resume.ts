@@ -51,7 +51,7 @@ export const JOBS: Job[] = [
   },
   {
     id: "galvin",
-    short: "Galvin · Parse3· Allegient",
+    short: "Galvin · Parse3 · Allegient",
     from: [2011, 1],
     to: [2014, 8],
     dates: "2011 – 2014",
@@ -64,7 +64,7 @@ export const JOBS: Job[] = [
       "UI Engineer at Parse3.",
       "Freelance design work here and there.",
     ],
-    row: 1,
+    row: 2,
   },
   {
     id: "iupui",
@@ -144,7 +144,7 @@ export const JOBS: Job[] = [
     employer: "Seismic",
     lanes: { design: {}, build: { side: true }, lead: {}, teach: {} },
     lines: [
-      "Prototyped various inclusive navigation interface.",
+      "Prototyped various inclusive navigation interfaces.",
       "Taught designers inclusive design.",
     ],
     row: 1,
@@ -162,7 +162,7 @@ export const JOBS: Job[] = [
     lines: [
       "One of the lead design engineers on the MagentaA11y v2 rebuild.",
       "Built Figma MCP servers for design team.",
-      "Lead AI design workshops",
+      "Led AI design workshops.",
     ],
     row: 0,
   },
