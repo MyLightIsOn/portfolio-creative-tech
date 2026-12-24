@@ -164,9 +164,6 @@ button {
 
 .site-top nav {
   flex: none;
-  /* Held here so the switch keeps the page's accent, whatever colour its menu item hovers in. */
-  --switch: var(--accent);
-  --on-switch: var(--on-accent);
 }
 
 /* Only on a phone, where the nav folds away behind it. */
@@ -212,11 +209,25 @@ button {
   color: var(--paper);
 }
 
-/* A square switch: the knob sits left when off, and right on an accent track when dark mode is on. */
+/* A square light switch: knob right on a yellow track in light mode, left on a black one in dark. */
 .site-top nav .theme-toggle {
   display: flex;
   align-items: center;
   gap: 10px;
+}
+
+/* Both labels share one cell, so the header does not shift when the word changes. */
+.theme-label {
+  display: grid;
+}
+
+.theme-label > span {
+  grid-area: 1 / 1;
+}
+
+:root:not([data-theme="dark"]) .when-dark,
+:root[data-theme="dark"] .when-light {
+  visibility: hidden;
 }
 
 .switch {
@@ -225,6 +236,7 @@ button {
   height: 18px;
   padding: 2px;
   border: var(--rule) solid currentColor;
+  background: var(--hue-yellow);
 }
 
 .switch::before {
@@ -232,17 +244,18 @@ button {
   display: block;
   width: 10px;
   height: 10px;
-  background: currentColor;
+  /* Not currentColor, which would hide the knob on the black track while its menu item is hovered. */
+  background: var(--ink);
+  translate: 16px 0;
   transition: translate 0.15s steps(3);
 }
 
 :root[data-theme="dark"] .switch {
-  background: var(--switch);
+  background: var(--on-accent);
 }
 
 :root[data-theme="dark"] .switch::before {
-  background: var(--on-switch);
-  translate: 16px 0;
+  translate: 0;
 }
 
 .sr-only {
