@@ -1,25 +1,13 @@
 "use client";
 
-import { useLayoutEffect, useSyncExternalStore } from "react";
+import { useLayoutEffect } from "react";
 import { applyTheme, THEME_KEY, type Theme } from "@/lib/theme";
 
-function watchTheme(changed: () => void) {
-  const observer = new MutationObserver(changed);
-  observer.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
-  return () => observer.disconnect();
-}
-
 /**
- * The dark mode switch in the header. CSS draws its position from data-theme, so it is right from the
- * first paint; the state here is what screen readers are told.
+ * The light switch in the header. Its label names the mode you are in. CSS picks the label and draws
+ * the switch from data-theme, so both are right from the first paint.
  */
 export function ThemeToggle() {
-  const dark = useSyncExternalStore(
-    watchTheme,
-    () => document.documentElement.dataset.theme === "dark",
-    () => true,
-  );
-
   // The script in <head> has already done this. React clears <html> in development, so do it again.
   useLayoutEffect(() => applyTheme(THEME_KEY), []);
 
@@ -34,10 +22,16 @@ export function ThemeToggle() {
     }
   };
 
+  // The hidden label is left out of the button's name as well as off the screen.
   return (
-    <button type="button" role="switch" aria-checked={dark} className="theme-toggle" onClick={toggle}>
-      <span>
-        Dark<span className="sr-only"> mode</span>
+    <button type="button" className="theme-toggle" onClick={toggle}>
+      <span className="theme-label">
+        <span className="when-dark">
+          Dark<span className="sr-only"> mode. Switch to light mode</span>
+        </span>
+        <span className="when-light">
+          Light<span className="sr-only"> mode. Switch to dark mode</span>
+        </span>
       </span>
       <span className="switch" aria-hidden="true" />
     </button>

@@ -4,6 +4,7 @@ import { DsBaseline, DsCeiling, DsLevels, DsLoop, DsMeasurable, DsSpecification 
 import { HlConfidence, HlDecline, HlDependency, HlIronies, HlRegime, HlSkills } from "./hl";
 import { MysteryCompletions } from "./mystery";
 import { PanoplyBook } from "./panoply";
+import { ShadowBoundary } from "./shadow";
 import { TrustCalibration, TrustComponents, TrustLedger, TrustOutputs } from "./trust";
 import { TtFailures, TtHandoff, TtLayers, TtProgress, TtSpectrum } from "./tt";
 
@@ -12,6 +13,7 @@ export const diagrams = {
   "axis-chain": AxisChain,
   "logger-timing": LoggerTiming,
   "panoply-book": PanoplyBook,
+  "shadow-boundary": ShadowBoundary,
   "mystery-completions": MysteryCompletions,
   "trust-calibration": TrustCalibration,
   "trust-components": TrustComponents,
