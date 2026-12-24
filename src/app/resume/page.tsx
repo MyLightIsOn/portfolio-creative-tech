@@ -9,7 +9,7 @@ export const metadata: Metadata = { title: "Résumé", description: "What Lawren
 
 export default function Resume() {
   return (
-    <main className="home">
+    <main className="home r-page">
       <SiteHeader />
       <header className="page-head r-head">
         <h1 className="shout">Résumé</h1>

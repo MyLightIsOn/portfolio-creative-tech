@@ -1,6 +1,7 @@
 "use client";
 
 import { type CSSProperties, useState } from "react";
+import { flushSync } from "react-dom";
 import { at, type Job, JOBS, LANES, segments, YEARS } from "@/lib/resume";
 
 /** Custom properties for the stylesheet, which lays the chart out across or up the page. */
@@ -11,9 +12,19 @@ const span = (job: Job) => ({ "--from": `${at(job.from)}%`, "--size": `${at(job.
 
 const marks = Array.from({ length: (YEARS.to - YEARS.from) / 3 }, (_, i) => YEARS.from + i * 3);
 
+/** Scrolls only as far as it has to, so nothing moves when the details are already on screen. */
+export function revealJob(id: string, doc: Document = document) {
+  doc.getElementById(`job-${id}`)?.scrollIntoView({ block: "nearest" });
+}
+
 /** Four lanes of work over time, and the job picked from them. */
 export function ResumeTimeline() {
   const [picked, setPicked] = useState(JOBS[JOBS.length - 1].id);
+  const pick = (id: string) => {
+    // The panel has to be showing before it can be scrolled to.
+    flushSync(() => setPicked(id));
+    revealJob(id);
+  };
 
   return (
     <>
@@ -33,7 +44,7 @@ export function ResumeTimeline() {
                 data-hue={lane.hue}
                 style={vars({ "--lane": i, "--from": `${left}%`, "--size": `${width}%` })}
                 aria-hidden="true"
-                onClick={() => setPicked(job.id)}
+                onClick={() => pick(job.id)}
               />
             )),
           )}
@@ -45,7 +56,7 @@ export function ResumeTimeline() {
               className={job.to ? "r-name" : "r-name end"}
               data-job={job.id}
               style={vars({ ...span(job), "--row": job.row, "--mid": `${(at(job.from) + at(job.to)) / 2}%` })}
-              onClick={() => setPicked(job.id)}
+              onClick={() => pick(job.id)}
               aria-pressed={job.id === picked}
             >
               {job.short}
@@ -62,9 +73,9 @@ export function ResumeTimeline() {
       <noscript>
         <style>{".r-job[hidden]{display:grid}"}</style>
       </noscript>
-      <div aria-live="polite">
+      <div className="r-jobs" aria-live="polite">
         {JOBS.map((job) => (
-          <article key={job.id} className="r-job" hidden={job.id !== picked}>
+          <article key={job.id} id={`job-${job.id}`} className="r-job" hidden={job.id !== picked}>
             <div>
               <p className="label">{job.dates}</p>
               <h2>{job.role}</h2>

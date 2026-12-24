@@ -234,3 +234,61 @@ button.r-name {
     font-size: 9px;
   }
 }
+
+/* ---------- On paper: every job, newest first, dark on white in either theme ---------- */
+
+@media print {
+  /* Scoped to this page, since a stylesheet stays loaded after moving on to another. */
+  html:root:has(.r-page) {
+    --paper: #fff;
+    --ink: #000;
+    --muted: #444;
+    color-scheme: light;
+  }
+
+  /* Tight enough to come out as a short résumé rather than a poster. */
+  .r-page :is(.shout, .band-head h2) {
+    padding-block: 6px;
+    font-size: 26px;
+  }
+
+  .r-page .band-head {
+    padding-block: 8px 0;
+  }
+
+  .r-page :is(.r-job h2) {
+    margin: 2px 0;
+    font-size: 16px;
+  }
+
+  .r-page :is(.r-job, .r-school) {
+    padding-block: 8px;
+  }
+
+  .r-page .r-tags {
+    margin-top: 4px;
+  }
+
+  .r-page :is(.r-lines, .r-school) li {
+    padding: 1px 0;
+    border: 0;
+    font-size: 12px;
+  }
+
+  .r-page :is(.site-top nav, .menu-button, .r-head p, .r-chart, .r-key, .foot) {
+    display: none;
+  }
+
+  .r-page .r-jobs {
+    display: flex;
+    flex-direction: column-reverse;
+  }
+
+  .r-page :is(.r-job, .r-job[hidden]) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+    min-height: 0;
+    break-inside: avoid;
+  }
+}
