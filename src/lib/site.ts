@@ -3,7 +3,7 @@ export const site = {
   role: "Creative Technology & Design Engineering",
   description: "Design engineer. Product design, front-end engineering, accessibility and AI systems.",
   links: [
-    { label: "Résumé", href: "/lawrence-moore-resume.pdf" },
+    { label: "Résumé", href: "/resume" },
     { label: "GitHub", href: "https://github.com/MyLightIsOn" },
     { label: "LinkedIn", href: "https://www.linkedin.com/in/lawrence-moore-ux" },
   ],
