@@ -13,7 +13,7 @@ export default function Resume() {
       <SiteHeader />
       <header className="page-head r-head">
         <h1 className="shout">Résumé</h1>
-        <p>Titles change from company to company. This shows the work I was actually doing. Pick a job to see my part in it.</p>
+        <p>My titles don't reflect the hands on work I was doing so I designed this diagram to highlight that work. Pick a job to see my part in it.</p>
       </header>
       <ResumeTimeline />
       <section aria-labelledby="education">

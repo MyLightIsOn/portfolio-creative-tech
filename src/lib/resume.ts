@@ -41,13 +41,17 @@ export const JOBS: Job[] = [
     role: "Graphic designer, starting to code",
     title: "Graphic Designer",
     employer: "Office of the Indiana Attorney General",
-    lanes: { design: {}, build: { from: [2010, 10], side: true } },
-    lines: ["Graphic and print design.", "Started writing code on the side towards the end."],
+    lanes: { design: {}, build: { from: [2010, 5], side: true } },
+    lines: [
+      "Started as an internship towards the end of my bachelor's degree.",
+      "Graphic, print, and some web design.",
+      "Started teaching myself to code on the side.",
+    ],
     row: 0,
   },
   {
     id: "galvin",
-    short: "Galvin · Parse3",
+    short: "Galvin · Parse3· Allegient",
     from: [2011, 1],
     to: [2014, 8],
     dates: "2011 – 2014",
@@ -55,7 +59,11 @@ export const JOBS: Job[] = [
     title: "UI Developer; UI Engineer",
     employer: "Galvin Technologies, Parse3, freelance",
     lanes: { design: {}, build: {} },
-    lines: ["First coding job: UI Developer at Galvin Technologies, about a year.", "UI Engineer at Parse3.", "Freelance design work."],
+    lines: [
+      "First coding job: UI Developer at Galvin Technologies, about a year.",
+      "UI Engineer at Parse3.",
+      "Freelance design work here and there.",
+    ],
     row: 1,
   },
   {
@@ -68,7 +76,10 @@ export const JOBS: Job[] = [
     title: "Graduate Teaching Assistant",
     employer: "IUPUI",
     lanes: { teach: {} },
-    lines: ["Taught web development and design courses."],
+    lines: [
+      "Started graduate school.",
+      "Taught web development and design courses.",
+    ],
     row: 0,
   },
   {
@@ -81,7 +92,12 @@ export const JOBS: Job[] = [
     title: "Frontend Engineer",
     employer: "Proofpoint (joined as Emerging Threats)",
     lanes: { design: {}, build: {} },
-    lines: ["First design and front-end hire, doing both jobs.", "Built the components and design framework.", "Designed data visualizations."],
+    lines: [
+      "First design and front-end hire, doing both jobs.",
+      "Built the components and design framework.",
+      "Designed data visualizations.",
+      "Emerging Threats (Startup) was acquired by Proofpoint.",
+    ],
     row: 1,
   },
   {
@@ -94,7 +110,9 @@ export const JOBS: Job[] = [
     title: "Software Engineer (Frontend)",
     employer: "SparkMeter",
     lanes: { design: {}, build: {} },
-    lines: ["Designed and built admin pages and dashboards that showed product data during fundraising."],
+    lines: [
+      "Designed and built admin pages and dashboards that showed product data during fundraising.",
+    ],
     row: 2,
   },
   {
@@ -121,14 +139,12 @@ export const JOBS: Job[] = [
     from: [2023, 1],
     to: [2024, 6],
     dates: "2023 – 2024",
-    role: "Led design engineers, still prototyping",
+    role: "Product design and design engineer",
     title: "Senior Technical Program Manager",
     employer: "Seismic",
     lanes: { design: {}, build: { side: true }, lead: {}, teach: {} },
     lines: [
-      "Managed 4 product designers and 2 design engineers.",
-      "Prototyped keyboard navigation with a junior design engineer.",
-      "Mentored two people into broader leadership roles.",
+      "Prototyped various inclusive navigation interface.",
       "Taught designers inclusive design.",
     ],
     row: 1,
@@ -145,9 +161,8 @@ export const JOBS: Job[] = [
     lanes: { design: {}, build: {}, lead: {}, teach: {} },
     lines: [
       "One of the lead design engineers on the MagentaA11y v2 rebuild.",
-      "Built a tool that catches design drift in CI.",
-      "Set shared visual foundations with 4 design teams.",
-      "Taught designers inclusive design.",
+      "Built Figma MCP servers for design team.",
+      "Lead AI design workshops",
     ],
     row: 0,
   },
@@ -165,15 +180,28 @@ export const JOBS: Job[] = [
       "Designed and built an AI video review tool alone, cutting feedback from 6 days to 2.",
       "Built a component configuration tool used by 3 engineering teams.",
       "Set technical direction for instructor-facing AI tools.",
+      "Built AI tooling for the Pando design system."
     ],
     row: 1,
   },
 ];
 
 export const EDUCATION = [
-  { degree: "M.S. Artificial Intelligence", school: "Purdue University", date: "Dec 2026" },
-  { degree: "M.S. Human-Computer Interaction", school: "Indiana University", date: "May 2017" },
-  { degree: "B.S. Media Arts & Sciences", school: "Indiana University", date: "Dec 2011" },
+  {
+    degree: "M.S. Artificial Intelligence",
+    school: "Purdue University",
+    date: "Dec 2026",
+  },
+  {
+    degree: "M.S. Human-Computer Interaction",
+    school: "Indiana University",
+    date: "May 2017",
+  },
+  {
+    degree: "B.S. Media Arts & Sciences",
+    school: "Indiana University",
+    date: "Dec 2011",
+  },
 ];
 
 /** The timeline runs from the start of the first year to the start of the second. */
@@ -183,7 +211,9 @@ export const YEARS = { from: 2009, to: 2027 } as const;
 export function at(date: YearMonth | null): number {
   if (!date) return 100;
   const [year, month] = date;
-  return ((year + (month - 1) / 12 - YEARS.from) / (YEARS.to - YEARS.from)) * 100;
+  return (
+    ((year + (month - 1) / 12 - YEARS.from) / (YEARS.to - YEARS.from)) * 100
+  );
 }
 
 /** The bars in one lane, oldest first. */

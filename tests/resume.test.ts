@@ -26,7 +26,7 @@ describe("the résumé timeline", () => {
   it("marks the side work and the late start", () => {
     const build = segments("build");
     expect(build.filter((s) => s.side).map((s) => s.job.id)).toEqual(["indiana-ag", "seismic"]);
-    expect(build[0].left).toBeCloseTo(at([2010, 10]));
+    expect(build[0].left).toBeCloseTo(at([2010, 5]));
     expect(segments("teach").find((s) => s.job.id === "medallia")!.left).toBeCloseTo(at([2020, 6]));
   });
 
