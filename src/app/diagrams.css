@@ -208,23 +208,11 @@
   box-shadow: 0 0 0 4px var(--paper);
 }
 
-.dg-triad li.origin {
-}
-
-.dg-triad li.origin::before {
-  background: var(--warm);
-  box-shadow: 0 0 0 4px var(--paper);
-}
-
 .dg-triad h3 {
   color: var(--ink);
   font: 900 26px/1.1 var(--display);
   font-stretch: 75%;
   text-transform: uppercase;
-}
-
-.dg-triad li.origin h3 {
-  color: var(--accent-text);
 }
 
 .paper .dg-triad p {
@@ -255,12 +243,7 @@
   background: color-mix(in oklab, var(--warm) 8%, transparent);
   color: var(--ink);
   font-size: 13.5px;
-  text-align: right;
-}
-
-.dg-spread span {
-  margin-right: 6px;
-  color: var(--accent-text);
+  text-align: center;
 }
 
 /* Two outputs */
@@ -393,17 +376,9 @@
     left: -5px;
   }
 
-  .dg-triad li.origin {
-  }
-
   .paper .dg .dg-spread {
     margin-top: 0;
     text-align: left;
-  }
-
-  .dg-spread span {
-    display: inline-block;
-    rotate: 90deg;
   }
 }
 
@@ -1793,6 +1768,139 @@
 }
 
 .paper .gu-trial .foot {
+  margin-top: 14px;
+  color: var(--muted);
+  font-size: 12.5px;
+}
+
+/* An assistant to rely on or check */
+.tr-trial .modes {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border: var(--rule) solid var(--ink);
+}
+
+.tr-trial .modes button {
+  padding: 10px 8px;
+  font: 500 12px/1.4 var(--mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.tr-trial .modes button + button {
+  border-left: var(--rule) solid var(--ink);
+}
+
+.tr-trial .modes button[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.paper .tr-trial .note {
+  min-height: 3em;
+  margin: 12px 0 18px;
+  font-size: 14px;
+}
+
+.tr-trial .desk {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.paper .tr-trial .count,
+.paper .tr-trial .hint {
+  color: var(--muted);
+  font: 11.5px/1.4 var(--mono);
+}
+
+/* The hint keeps room for two lines so the table does not jump when a result comes in. */
+.paper .tr-trial .hint {
+  min-height: 2.8em;
+}
+
+.paper .tr-trial .asked {
+  color: var(--ink);
+  font: 26px/1.15 var(--display);
+}
+
+.tr-trial .asked b {
+  font-weight: 900;
+  font-stretch: 75%;
+}
+
+.paper .tr-trial .reply {
+  align-self: stretch;
+  min-height: 3.9em;
+  padding: 14px 16px;
+  border-left: 4px solid var(--warm);
+  background: var(--wash);
+  color: var(--ink);
+  font-size: 17px;
+  line-height: 1.45;
+}
+
+.tr-trial .acts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  padding: 4px 5px 5px 0;
+}
+
+.tr-trial .acts button {
+  padding: 12px 18px;
+  background: var(--paper);
+  border: var(--rule) solid var(--ink);
+  box-shadow: 5px 5px 0 var(--ink);
+}
+
+.tr-trial .acts button:hover {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.paper .tr-trial .scores {
+  width: 100%;
+  margin-top: 24px;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.tr-trial .scores caption {
+  padding-bottom: 10px;
+  color: var(--muted);
+  font: 10.5px/1.4 var(--mono);
+  letter-spacing: 0.1em;
+  text-align: left;
+  text-transform: uppercase;
+}
+
+.tr-trial .scores th,
+.tr-trial .scores td {
+  padding: 8px 10px;
+  border-top: 1px solid var(--ink);
+  font-size: 13.5px;
+  text-align: right;
+}
+
+.tr-trial .scores thead :is(th, td) {
+  border-top: 0;
+  color: var(--muted);
+  font: 10.5px/1.4 var(--mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.tr-trial .scores th:first-child {
+  text-align: left;
+}
+
+.tr-trial .scores td {
+  font-family: var(--mono);
+}
+
+.paper .tr-trial .foot {
   margin-top: 14px;
   color: var(--muted);
   font-size: 12.5px;

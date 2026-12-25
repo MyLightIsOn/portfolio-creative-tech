@@ -37,7 +37,7 @@ export const body: Block[] = [
   { type: "p", text: "I was not trying to pick a winner myself. Leadership needed to decide whether an AI review tool would save money, and for that they needed to see how the models performed. I used Inference Lab to produce the reports they worked from. The result I care about is the speed. I could get data to the team quickly, and my experiments stopped interrupting other people's work." },
 
   { type: "h2", text: "Building it to be checked" },
-  { type: "p", text: "A report is only useful if the numbers in it are right, so the tool had to show its work. Around the same time I was writing [Trust as a resource AI products borrow and rarely repay](/work/trust-as-resource), which argues that an AI product should earn the trust it asks for by letting people see what it did. I applied that to my own tool." },
+  { type: "p", text: "A report is only useful if the numbers in it are right, so the tool had to show its work. Around the same time I was writing [AI products run on borrowed trust](/work/trust-as-resource), which argues that an AI product should earn the trust it asks for by letting people see what it did. I applied that to my own tool." },
   {
     type: "ul",
     items: [

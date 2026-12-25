@@ -25,7 +25,7 @@ export type Commit = [repoIndex: number, epochSeconds: number];
 /** Everything the browser receives. Commits are oldest first. */
 export type Dataset = { generatedAt: string; repos: Repo[]; commits: Commit[] };
 
-/** Long-form content for a project page, set in `src/content`. Text takes *italic* and [text](url) markup. */
+/** Long-form content for a project page, set in `src/content`. Text takes *italic*, **bold** and [text](url) markup. */
 export type Block =
   | { type: "h2" | "h3" | "p" | "ref" | "quote"; text: string }
   | { type: "ol" | "ul"; items: string[] }
