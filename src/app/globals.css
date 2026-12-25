@@ -664,6 +664,11 @@ button {
   inset: 0;
 }
 
+.work > li,
+.papers li {
+  cursor: pointer;
+}
+
 .work h3 a:focus-visible,
 .papers :is(h2, h3) a:focus-visible {
   outline: none;
