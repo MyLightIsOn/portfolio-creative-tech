@@ -1,6 +1,7 @@
 import type { Block } from "@/lib/types";
 import { body as designSystemsBody } from "./accessible-design-systems";
 import { body as axisBody } from "./axis-a11y";
+import { body as generativeBody } from "./generative-ui";
 import { body as loopBody } from "./human-in-the-loop";
 import { body as inferenceBody } from "./inference-lab";
 import { body as jewelryBody } from "./jewelry-app";
@@ -16,6 +17,7 @@ export const bodies: Record<string, Block[]> = {
   "kontexture-ui": kontextureBody,
   "trust-as-resource": trustBody,
   "tt-auditor": ttBody,
+  "generative-ui": generativeBody,
   "accessible-design-systems": designSystemsBody,
   "human-in-the-loop": loopBody,
 };

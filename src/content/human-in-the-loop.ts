@@ -107,7 +107,7 @@ export const body: Block[] = [
   { type: "h2", text: "The part the loop forgot" },
   {
     type: "p",
-    text: "[Lab Notes 002](/work/tt-auditor) ended with an architecture. The TT Auditor could handle roughly four fifths of a structured accessibility audit, and the remaining fifth required human expertise that was not optional. That division of labor is an honest version of human-in-the-loop, but it has a hidden dependency. It assumes the expert stays expert.",
+    text: "An earlier Lab Note, on an AI accessibility auditor called the TT Auditor, ended with an architecture. It could handle roughly four fifths of a structured accessibility audit, and the remaining fifth required human expertise that was not optional. That division of labor is an honest version of human-in-the-loop, but it has a hidden dependency. It assumes the expert stays expert.",
   },
   {
     type: "p",

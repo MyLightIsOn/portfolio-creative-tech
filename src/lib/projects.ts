@@ -80,13 +80,13 @@ export const writing: Project[] = [
     summary: "Most AI products are designed to maximize user confidence, but the research on automation trust says that is the wrong goal. Trust that outruns a system's actual capabilities does not last.",
   },
   {
-    id: "tt-auditor",
+    id: "generative-ui",
     hue: "blue",
-    title: "Can a machine apply a structured conformance method? Notes from training AI on Trusted Tester",
+    title: "The Interface That Won't Hold Still",
     kind: "paper",
     repos: [],
     summary:
-      "The DHS Trusted Tester method was designed for people. When you replace the person with an AI, the procedure survives, but the judgment does not transfer. What breaks, and where, turns out to be more instructive than what works.",
+      "Generative UI promises an interface written on the spot for every request. HCI spent twenty-five years testing a small version of that idea, with menus and toolbars that rearranged themselves. What helped, what hurt, and the one place generation clearly paid off are all on record.",
   },
   {
     id: "accessible-design-systems",

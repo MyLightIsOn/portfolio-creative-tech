@@ -1488,3 +1488,330 @@
   color: var(--ct);
   font-weight: 700;
 }
+
+/* ---------- Diagrams: generative UI ---------- */
+
+/* Four conditions side by side */
+.paper .gu-grid caption {
+  caption-side: top;
+  padding-bottom: 14px;
+}
+
+.paper .gu-grid thead th {
+  font: 10.5px/1.4 var(--mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  vertical-align: bottom;
+}
+
+.paper .gu-grid tbody th {
+  font-weight: 500;
+}
+
+.paper .gu-grid td {
+  font-family: var(--mono);
+  font-size: 13.5px;
+}
+
+.paper .dg .gu-read {
+  margin-top: 16px;
+  font-size: 13.5px;
+}
+
+/* One dialog for two people: schematic layouts, not screenshots */
+.gu-wire {
+  display: flex;
+  flex-direction: column;
+  height: 168px;
+  padding: 10px;
+  border: var(--rule) solid var(--ink);
+}
+
+.gu-wire .tab-row {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.gu-wire .tab-row i {
+  flex: 1;
+  height: 30px;
+  border: var(--rule) solid var(--ink);
+}
+
+.gu-wire .tab-row .on {
+  background: var(--ink);
+}
+
+.gu-wire .body {
+  flex: 1;
+  display: grid;
+  gap: 8px;
+}
+
+.gu-wire.tabs .body {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.gu-wire.dense .body {
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+}
+
+.gu-wire .body i {
+  background: var(--wash);
+  border: 1px solid var(--ink);
+}
+
+.paper .gu-ability .dg-stats {
+  margin-top: 22px;
+}
+
+/* How often the layout changed */
+.gu-pace .head,
+.paper .gu-pace ol li {
+  display: grid;
+  grid-template-columns: 0.8fr 1.3fr 1fr;
+  gap: 8px 22px;
+}
+
+.gu-pace .head {
+  padding-bottom: 10px;
+  color: var(--muted);
+  font: 10.5px/1.4 var(--mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.paper .gu-pace ol li {
+  align-items: start;
+  padding: 16px 0;
+  border-top: 1px solid var(--line);
+}
+
+.paper .gu-pace ol li:last-child {
+  border-top: var(--rule) dashed var(--ink);
+}
+
+.paper .gu-pace .pace {
+  color: var(--ink);
+  font: 19px/1.25 var(--display);
+  text-wrap: balance;
+}
+
+.paper .gu-pace .what {
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.gu-pace .what span {
+  display: block;
+  margin-top: 4px;
+  color: var(--muted);
+  font: 11.5px/1.4 var(--mono);
+}
+
+.gu-pace .tag {
+  display: inline-block;
+  font-size: 10.5px;
+  line-height: 1.5;
+}
+
+/* Three menus to try */
+.gu-trial .modes {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border: var(--rule) solid var(--ink);
+}
+
+.gu-trial .modes button {
+  padding: 10px 8px;
+  font: 500 12px/1.4 var(--mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.gu-trial .modes button + button {
+  border-left: var(--rule) solid var(--ink);
+}
+
+.gu-trial .modes button[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.paper .gu-trial .note {
+  min-height: 3em;
+  margin: 12px 0 18px;
+  font-size: 14px;
+}
+
+.gu-trial .bench {
+  display: grid;
+  grid-template-columns: 1fr 240px;
+  gap: 24px;
+  align-items: start;
+}
+
+.gu-trial .desk {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.paper .gu-trial .count,
+.paper .gu-trial .hint {
+  color: var(--muted);
+  font: 11.5px/1.4 var(--mono);
+}
+
+.paper .gu-trial .find {
+  color: var(--ink);
+  font: 30px/1.1 var(--display);
+}
+
+.gu-trial .find b {
+  font-weight: 900;
+  font-stretch: 75%;
+}
+
+.gu-trial .find .word {
+  text-transform: uppercase;
+}
+
+.gu-trial .open {
+  padding: 12px 18px;
+  background: var(--paper);
+  border: var(--rule) solid var(--ink);
+  box-shadow: 5px 5px 0 var(--ink);
+}
+
+.gu-trial .open:hover {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.gu-trial .open[aria-disabled="true"] {
+  translate: 5px 5px;
+  box-shadow: none;
+  background: var(--wash);
+  color: var(--muted);
+  text-decoration: none;
+  cursor: default;
+}
+
+/* The frame keeps its height so the page does not jump as the menu opens and closes. */
+.gu-trial .menu {
+  height: 424px;
+  border: var(--rule) solid var(--ink);
+  background: var(--paper);
+}
+
+.paper .gu-trial .closed {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  color: var(--muted);
+  font: 11.5px/1.4 var(--mono);
+}
+
+.gu-trial .menu button {
+  display: block;
+  width: 100%;
+  height: 34px;
+  padding: 0 14px;
+  color: var(--ink);
+  font-size: 15px;
+  text-align: left;
+}
+
+.gu-trial .menu button:hover {
+  background: var(--ink);
+  color: var(--paper);
+  text-decoration: none;
+}
+
+.gu-trial .menu button.wrong {
+  text-decoration: line-through;
+}
+
+.paper .gu-trial .menu .split {
+  height: 0;
+  margin: 5px 0;
+  border-top: var(--rule) solid var(--ink);
+}
+
+.gu-trial .menu .late {
+  animation: gu-fade 500ms linear both;
+}
+
+@keyframes gu-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+.paper .gu-trial .scores {
+  width: 100%;
+  margin-top: 24px;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.gu-trial .scores caption {
+  padding-bottom: 10px;
+  color: var(--muted);
+  font: 10.5px/1.4 var(--mono);
+  letter-spacing: 0.1em;
+  text-align: left;
+  text-transform: uppercase;
+}
+
+.gu-trial .scores th,
+.gu-trial .scores td {
+  padding: 8px 10px;
+  border-top: 1px solid var(--ink);
+  font-size: 13.5px;
+  text-align: right;
+}
+
+.gu-trial .scores thead :is(th, td) {
+  border-top: 0;
+  color: var(--muted);
+  font: 10.5px/1.4 var(--mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.gu-trial .scores th:first-child {
+  text-align: left;
+}
+
+.gu-trial .scores td {
+  font-family: var(--mono);
+}
+
+.paper .gu-trial .foot {
+  margin-top: 14px;
+  color: var(--muted);
+  font-size: 12.5px;
+}
+
+@media (max-width: 720px) {
+  .gu-pace .head {
+    display: none;
+  }
+
+  .paper .gu-pace ol li {
+    grid-template-columns: 1fr;
+  }
+
+  .gu-trial .bench {
+    grid-template-columns: 1fr;
+  }
+
+  .paper .gu-grid {
+    overflow-x: auto;
+  }
+}
