@@ -64,7 +64,7 @@ export const body: Block[] = [
   { type: "p", text: "I had initially built a logger for an individual, shaped by how I work. The people I tested with work in teams, inside companies, with a ticket system they do not control. A11y Logger's data model and screens assumed none of that. Adding all that on top would have meant fighting my own foundation, so I started over. The new product is called Axis." },
 
   { type: "h2", text: "The research in between" },
-  { type: "p", text: "While this was happening I was writing [Trust as a resource AI products borrow and rarely repay](/work/trust-as-resource). Its argument is that AI products are designed to make people confident, and that confidence beyond what the system can do does not last." },
+  { type: "p", text: "While this was happening I was writing [AI products run on borrowed trust](/work/trust-as-resource). Its argument is that AI products are designed to make people confident, and that confidence beyond what the system can do does not last." },
   { type: "p", text: "My study had just shown me that 6 of 8 professionals accepted AI-written conformance text without changing a word. In a usability test that is a good result. In a legal document that a company hands to its customers, it is the exact risk the paper describes. So the paper set the rules for every AI feature in Axis:" },
   {
     type: "ul",

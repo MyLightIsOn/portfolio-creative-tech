@@ -1,9 +1,9 @@
 import Link from "next/link";
 import { Fragment } from "react";
 
-const INLINE = /(\*[^*]+\*|\[[^\]]+\]\([^)]+\))/g;
+const INLINE = /(\*\*[^*]+\*\*|\*[^*]+\*|\[[^\]]+\]\([^)]+\))/g;
 
-/** Renders *italic* and [text](url) without ever treating the text as HTML. */
+/** Renders *italic*, **bold** and [text](url) without ever treating the text as HTML. */
 export function RichText({ text }: { text: string }) {
   return (
     <>
@@ -17,6 +17,7 @@ export function RichText({ text }: { text: string }) {
             </a>
           );
         }
+        if (/^\*\*[^*]+\*\*$/.test(part)) return <strong key={i}>{part.slice(2, -2)}</strong>;
         if (/^\*[^*]+\*$/.test(part)) return <em key={i}>{part.slice(1, -1)}</em>;
         return <Fragment key={i}>{part}</Fragment>;
       })}

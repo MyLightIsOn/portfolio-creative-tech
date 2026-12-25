@@ -8,6 +8,7 @@ import { MysteryCompletions } from "./mystery";
 import { PanoplyBook } from "./panoply";
 import { ShadowBoundary } from "./shadow";
 import { TrustCalibration, TrustComponents, TrustLedger, TrustOutputs } from "./trust";
+import { TrustTrial } from "./trust-trial";
 import { TtFailures, TtHandoff, TtLayers, TtProgress, TtSpectrum } from "./tt";
 
 /** Diagrams drawn in code. A content block picks one by name. */
@@ -21,6 +22,7 @@ export const diagrams = {
   "trust-components": TrustComponents,
   "trust-ledger": TrustLedger,
   "trust-outputs": TrustOutputs,
+  "trust-trial": TrustTrial,
   "tt-layers": TtLayers,
   "tt-progress": TtProgress,
   "tt-failures": TtFailures,

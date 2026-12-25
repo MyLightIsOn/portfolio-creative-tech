@@ -43,7 +43,7 @@ export function TrustCalibration() {
   );
 }
 
-/** Mayer et al. (1995), with the spread of a clear failure from Baughan et al. (2023). */
+/** Mayer et al. (1995), with the finding from Baughan et al. (2023) that one failure lowered all three ratings. */
 export function TrustComponents() {
   const parts = [
     { name: "Ability", asks: "Can it do this particular task?", fails: "Trust earned in one domain gets spent in another." },
@@ -53,8 +53,8 @@ export function TrustComponents() {
   return (
     <div className="dg dg-triad">
       <ol>
-        {parts.map((part, i) => (
-          <li key={part.name} className={i === 2 ? "origin" : undefined}>
+        {parts.map((part) => (
+          <li key={part.name}>
             <h3>{part.name}</h3>
             <p className="asks">{part.asks}</p>
             <p className="fails">
@@ -65,7 +65,7 @@ export function TrustComponents() {
         ))}
       </ol>
       <p className="dg-spread">
-        <span aria-hidden="true">←</span> A clear failure here does not stay here. It rewrites how the user reads the other two.
+        In Baughan et al. (2023), a failure to respond correctly lowered ratings on all three at once.
       </p>
     </div>
   );
@@ -77,7 +77,7 @@ export function TrustLedger() {
     <div
       className="dg dg-ledger"
       role="img"
-      aria-label="An illustrative line chart of trust over repeated interactions, against a flat dashed line for what the system can actually do. Trust starts above that line, climbs slowly through reliable outputs, then drops almost vertically after one visible error to well below the line. It recovers slowly and stays below both its earlier peak and the system's actual capability. The area where trust sits above capability is marked borrowed. The area where it sits below is marked unused."
+      aria-label="An illustrative line chart of trust over repeated interactions, against a flat dashed line for what the system can actually do. Trust starts above that line, climbs slowly through reliable outputs, then drops almost vertically after one visible error to well below the line. It then recovers slowly, and by the end of the chart it is still below what the system can actually do. The area where trust sits above capability is marked borrowed. The area where it sits below is marked unused."
     >
       <p className="dg-axis y">Trust ↑</p>
       <div className="dg-plot">

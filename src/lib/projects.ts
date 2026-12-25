@@ -74,10 +74,10 @@ export const writing: Project[] = [
   {
     id: "trust-as-resource",
     hue: "red",
-    title: "Trust as a resource AI products borrow and rarely repay",
+    title: "AI products run on borrowed trust",
     kind: "paper",
     repos: [],
-    summary: "Most AI products are designed to maximize user confidence, but the research on automation trust says that is the wrong goal. Trust that outruns a system's actual capabilities does not last.",
+    summary: "People trust a new AI product before it has earned it, and the research on automation shows that trust falls hard at the first visible error. The design goal is trust that matches what the system can do, not more of it.",
   },
   {
     id: "generative-ui",
